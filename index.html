@@ -8,8 +8,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=barlow:400,500,600|barlow-condensed:600,700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: practical kitchen-office tool, direct, no fluff
    IDEA: the chef's order ticket on the pass: one big number shouting where money goes
@@ -108,6 +108,37 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:
 .ihead{display:none}.ml{display:block}.ro{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){.fill{transition:none}}
+/* ---- look: warm paper, tomato hero, soft cards */
+body{background:radial-gradient(1100px 520px at 105% -8%,light-dark(#fbd9c8,#3b1a12) 0,transparent 62%),radial-gradient(900px 480px at -12% 18%,light-dark(#f2e6cc,#2a2217) 0,transparent 60%),radial-gradient(light-dark(#0000000a,#ffffff08) 1px,transparent 1.4px) 0 0/22px 22px,var(--bg);background-attachment:fixed}
+.brand{position:relative;z-index:6;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);flex-wrap:wrap}
+.top{position:relative;overflow:hidden}
+.top .deco{position:absolute;right:max(3vw,8px);top:8px;width:min(34vw,300px);opacity:.9;pointer-events:none}
+.hero{background:radial-gradient(circle at 86% 18%,#ffffff24 0 118px,transparent 119px),radial-gradient(circle at 86% 18%,transparent 0 146px,#ffffff2e 147px 149px,transparent 150px),radial-gradient(circle at 8% 110%,#00000026 0 160px,transparent 161px),radial-gradient(#ffffff1f 1px,transparent 1.6px) 0 0/16px 16px,linear-gradient(135deg,#d64a32,#b5301d 60%,#9c2817);box-shadow:inset 0 -1px 0 #0003}
+nav.tabs{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);gap:6px;padding-block:6px}
+nav.tabs a{border-radius:999px;border-bottom:0;padding:10px 16px;min-height:44px;display:flex;align-items:center}
+nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+h2{position:relative;padding-left:16px}h2::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:6px;border-radius:3px;background:var(--red)}
+.card,.leak{box-shadow:0 1px 2px #0000000f,0 14px 30px -18px #0000004d;border-radius:16px}
+.card{background:color-mix(in srgb,var(--paper) 94%,transparent)}
+.ic{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--red);color:#fff;margin-right:10px;vertical-align:middle;flex:none}
+.ic svg{width:22px;height:22px}
+.chead{display:flex;align-items:center;margin-bottom:8px}
+button{border-radius:10px;transition:transform .08s}button:active{transform:scale(.98)}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+.pbar{display:flex;align-items:center;gap:6px;margin-left:auto}
+.pbar select{width:auto;max-width:44vw;min-height:40px;font-weight:600}
+.pbar button{min-height:40px;padding:6px 12px}
+@media(max-width:600px){.brand{padding-block:10px;row-gap:8px}.pbar{order:3;width:100%;margin-left:0}.pbar label{display:none}.pbar select{flex:1;max-width:none}.lang button{min-width:40px;padding:6px 8px}}
+.foot{background:#1d1a17;color:#d9d1c6;margin-top:40px}.foot a{color:#fff}.foot .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.legal p{max-width:70ch}.legal h3{margin:22px 0 8px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+#report{display:none}
+@media print{body{background:#fff!important}body>*:not(#report){display:none!important}#report{display:block!important;color:#111;font:12pt/1.45 Barlow,system-ui,sans-serif}
+#report h1{font:700 26pt "Barlow Condensed",sans-serif;margin:0}#report h2{font:700 15pt "Barlow Condensed",sans-serif;margin:18px 0 6px;padding:0}#report h2::before{display:none}
+#report table{width:100%;border-collapse:collapse;margin:6px 0 10px}#report th,#report td{border-bottom:1px solid #bbb;padding:5px 6px;text-align:left}#report td.n,#report th.n{text-align:right}
+#report .kpi{display:flex;gap:18px;margin:12px 0}#report .kpi div{flex:1;border:1px solid #bbb;border-radius:8px;padding:8px 10px}#report .kpi b{display:block;font:700 18pt "Barlow Condensed",sans-serif}
+#report .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #c83a25;padding-bottom:8px}#report .bad{color:#b3261e;font-weight:600}#report .warn{color:#8a5a00;font-weight:600}#report .ok{color:#1f6b3f}
+#report .ft{margin-top:18px;font-size:9pt;color:#555}@page{margin:14mm}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -116,9 +147,12 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <a class="logo" href="#analiza" aria-label="Margo">
 <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#c83a25"/><g transform="translate(-9 7)"><path d="M256 256 L398.66 302.35 A150 150 0 1 1 256 106 Z" fill="#fffdf8"/><path d="M362.52 290.61 A112 112 0 1 1 256 144" fill="none" stroke="#e8d6cb" stroke-width="5"/><path transform="translate(17.8 -12.9)" d="M256 256 L256 106 A150 150 0 0 1 398.66 302.35 Z" fill="#1d1a17"/></g></svg>
 <span><b>Margo</b><small data-t="tag"></small></span></a>
+<div class="pbar"><label for="prof" class="note" data-t="venue"></label><select id="prof"></select><button class="ghost" id="pNew" aria-label="+">+</button></div>
 <div class="lang" role="group" aria-label="Language"><button data-lang="de">DE</button><button data-lang="en">EN</button><button data-lang="ro">RO</button></div>
 </div>
-<header class="band top"><div class="wrap">
+<header class="band top">
+<svg class="deco" viewBox="0 0 300 150" aria-hidden="true"><g fill="none" stroke="#c83a25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".55"><circle cx="210" cy="78" r="52"/><circle cx="210" cy="78" r="36" stroke-dasharray="4 7"/><path d="M128 30v42a10 10 0 0 0 20 0V30M138 30v100"/><path d="M290 28c-14 6-20 22-20 40v18h14v44"/><path d="M60 120c18-30 46-40 70-36-6 24-30 44-70 36zM62 118c20-16 36-24 58-30"/></g></svg>
+<div class="wrap">
 <h1 data-t="h1"></h1>
 <p data-t="sub"></p>
 <p class="note" data-t="note"></p>
@@ -129,7 +163,8 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </nav>
 <main>
 <section class="band" id="analiza"><div class="wrap">
-<h2 data-t="hAn"></h2>
+<div class="row" style="justify-content:space-between;align-items:center;margin:0 0 8px"><h2 data-t="hAn" style="margin:0"></h2><button class="pri" id="repBtn" data-t="repBtn"></button></div>
+<p class="note" id="repHint" data-t="repHint" style="margin-top:0"></p>
 <div id="bars"></div>
 <p class="note" data-t="anNote"></p>
 <div class="grid2"><div><h3 style="margin-bottom:14px" data-t="hFix"></h3><div id="leaks"></div></div>
@@ -152,39 +187,55 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <p class="note" data-t="aiHelp"></p>
 <label for="aiT" data-t="aiTL"></label>
 <textarea id="aiT"></textarea>
-<label for="aiK" style="margin-top:12px"><span data-t="aiKey"></span><input id="aiK" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..."></label>
+<label for="aiK" style="margin-top:12px"><span data-t="aiKey"></span><input id="aiK" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-… / MARGO-…"></label>
 <p class="note" data-t="aiKeyNote"></p>
-<div class="row"><button id="aiGo" data-t="aiGo"></button><button class="ghost" id="aiX" data-t="aiX"></button></div>
+<div class="row"><button class="pri" id="aiGo" data-t="aiGo"></button><button class="ghost" id="aiX" data-t="aiX"></button></div>
 <p id="aiMsg" class="note" aria-live="polite"></p>
 </div>
 <p id="aiDone" class="note" aria-live="polite"></p>
 </div></section>
 <section class="band" id="ai" hidden><div class="wrap form">
 <h2 data-t="hAI"></h2>
-<label for="aiK2"><span data-t="aiKey"></span><input id="aiK2" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..."></label>
+<label for="aiK2"><span data-t="aiKey"></span><input id="aiK2" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-… / MARGO-…"></label>
 <p class="note" data-t="aiKeyNote"></p>
 <div class="card" style="margin-top:20px">
-<h3 data-t="invH"></h3>
+<div class="chead"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg></span><h3 data-t="invH"></h3></div>
 <p class="note" data-t="invHelp"></p>
 <label for="invF" data-t="invF"></label>
 <input id="invF" type="file" accept="image/*,application/pdf" multiple>
-<div class="row"><button id="invGo" data-t="invGo"></button></div>
+<div class="row"><button class="pri" id="invGo" data-t="invGo"></button></div>
 <p id="invMsg" class="note" aria-live="polite"></p>
 <div id="invRes"></div>
 </div>
 <div class="card">
-<h3 data-t="menH"></h3>
+<div class="chead"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0zM2 11h20M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/></svg></span><h3 data-t="menH"></h3></div>
 <p class="note" data-t="menHelp"></p>
 <label for="menT" data-t="menTL"></label>
 <textarea id="menT"></textarea>
 <label for="menN" style="margin-top:12px;max-width:220px"><span data-t="menN"></span><span class="in"><input id="menN" inputmode="numeric" value="3"></span></label>
-<div class="row"><button id="menGo" data-t="menGo"></button></div>
+<div class="row"><button class="pri" id="menGo" data-t="menGo"></button></div>
 <p id="menMsg" class="note" aria-live="polite"></p>
 <div id="menRes"></div>
 </div>
 </div></section>
 <section class="band" id="date" hidden><div class="wrap form">
-<h2 data-t="hData"></h2>
+<h2 data-t="hVen"></h2>
+<div class="card">
+<div class="grid3">
+<label for="pName"><span data-t="venName"></span><input id="pName" autocomplete="off"></label>
+<label for="pCty"><span data-t="venCty"></span><select id="pCty"></select></label>
+</div>
+<p class="note" data-t="venNote"></p>
+<div class="row"><button class="ghost" id="pNew2" data-t="venNew"></button><button class="ghost x" id="pDel" data-t="venDel"></button></div>
+<p id="pMsg" class="note" aria-live="polite"></p>
+</div>
+<h2 data-t="hBack" style="margin-top:28px"></h2>
+<div class="card">
+<p style="margin-top:0" data-t="backP"></p>
+<div class="row"><button class="pri" id="bDown" data-t="bDown"></button><label class="add" style="display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer"><span data-t="bUp"></span><input id="bFile" type="file" accept="application/json,.json" style="position:absolute;opacity:0;width:1px;height:1px"></label></div>
+<p id="bMsg" class="note" aria-live="polite"></p>
+</div>
+<h2 data-t="hData" style="margin-top:28px"></h2>
 <p data-t="dataP"></p>
 <div class="row"><button id="copy" data-t="copy"></button><span id="copied" class="note" style="align-self:center"></span></div>
 <label for="imp" data-t="impL"></label>
@@ -192,13 +243,20 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div class="row"><button id="doImp" data-t="doImp"></button><button class="ghost" id="ex" data-t="ex"></button><button class="ghost x" id="clr" data-t="clr"></button></div>
 <p id="msg" class="note"></p>
 </div></section>
+<section class="band legal" id="legal" hidden><div class="wrap form">
+<h2 data-t="lgH"></h2>
+<div id="lgBody"></div>
+</div></section>
 </main>
+<footer class="band foot"><div class="wrap"><span>Margo · <span data-t="tag"></span></span><span><a href="#legal" data-t="lgLink"></a></span></div></footer>
+<div id="report"></div>
 <script>
 {
 const $=s=>document.querySelector(s);
 const num=v=>{const x=parseFloat(String(v??'').replace(/\s/g,'').replace(',','.'));return isFinite(x)?x:0};
-const fe=new Intl.NumberFormat('de-AT',{style:'currency',currency:'EUR',maximumFractionDigits:0});
-const fe2=new Intl.NumberFormat('de-AT',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2});
+// țări: moneda, formatul, TVA implicit la mâncare în local, costuri angajator implicite (valori de pornire, editabile)
+const CTY={AT:{n:'Österreich',cur:'EUR',loc:'de-AT',vat:10,tax:30},DE:{n:'Deutschland',cur:'EUR',loc:'de-DE',vat:7,tax:21},RO:{n:'România',cur:'RON',loc:'ro-RO',vat:11,tax:2.25},IT:{n:'Italia',cur:'EUR',loc:'it-IT',vat:10,tax:30},ES:{n:'España',cur:'EUR',loc:'es-ES',vat:10,tax:31},OTHER:{n:'Other / Andere / Altă țară',cur:'EUR',loc:'de-AT',vat:10,tax:30}};
+let fe,fe2,SYM='€';
 const fp=x=>isFinite(x)?x.toLocaleString('de-AT',{maximumFractionDigits:1})+' %':'–';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -216,12 +274,15 @@ grp:{s:'Nettoumsatz (ohne USt.)',f:'Ware Küche',b:'Getränke',p:'Personal',e:'E
 fld:{vm:'Umsatz Küche',vb:'Umsatz Getränke',fi:'Anfangsbestand',fa:'Einkauf im Monat',ff:'Endbestand',sal:'Bruttolöhne gesamt',tax:'Lohnnebenkosten auf brutto',cur:'Strom',gaz:'Gas',apa:'Wasser, Müll',chi:'Miete',alt:'Sonstiges (Leasing, Versicherungen, Karten- und Lieferprovisionen, Marketing)',ris:'Weggeworfene Ware, Wert'},
 hint:{f:'Verbrauch = Anfangsbestand + Einkauf − Endbestand. Inventur immer am gleichen Tag jedes Monats.',p:'Lohnnebenkosten (Sozialversicherung, Abgaben) liegen in Österreich meist bei rund 30 % auf brutto. Genauen Wert mit der Steuerberatung abklären.',w:'Aus dem Abfallprotokoll. Bereits im Warenverbrauch enthalten; hier separat sichtbar.'},
 dish:'Name des Gerichts',del:'Löschen',delI:'Zutat löschen',price:'Menüpreis inkl. USt.',vat:'USt.',sold:'Verkauft pro Monat',pcs:'Stk',ing:'Zutat',gr:'Gramm / Portion',grS:'Gramm',ppk:'Preis €/kg',yld:'Ausbeute %',cost:'Kosten',addI:'+ Zutat',cpp:'Kosten pro Portion',fc:'Wareneinsatz',mpp:'Marge pro Portion (netto)',pfor:x=>'Preis für '+x,none:'Noch keine Gerichte.',
-tAI:'KI-Assistent',hAI:'KI-Assistent',
+venue:'Betrieb',venName:'Name des Betriebs',venCty:'Land (Währung, USt.-Vorgabe)',venNote:'Jeder Betrieb hat eigene Rezepte, Kosten und Analysen. Wechseln oben neben dem Logo.',venNew:'+ Neuer Betrieb',venDel:'Diesen Betrieb löschen',venDel2:'Nochmals tippen zum Löschen',venDefault:'Mein Betrieb',venNewName:n=>'Betrieb '+n,venLast:'Der letzte Betrieb kann nicht gelöscht werden.',hVen:'Betriebe',
+hBack:'Sicherung',backP:'Speichert alle Betriebe in eine Datei. Bewahren Sie sie z. B. in Google Drive auf, damit nichts verloren geht, wenn das Handy kaputtgeht.',bDown:'⬇ Sicherung herunterladen',bUp:'⬆ Sicherung laden',bOk:n=>n+' Betrieb(e) geladen.',bBad:'Die Datei ist keine Margo-Sicherung.',
+repBtn:'📄 Bericht (PDF)',repHint:'Am Handy im Druckdialog „Als PDF speichern“ wählen.',rep:{title:'Bericht: Wareneinsatz und Kosten',for:'Betrieb',date:'Datum',cat:'Kategorie',val:'Betrag/Monat',sh:'Anteil',ref:'Richtwert',st:{ok:'im Richtwert',warn:'knapp darüber',bad:'zu hoch',na:'–'},fix:'Was zuerst beheben',rec:'Gerichte',price:'Menüpreis',recp:'Empfohlener Preis',ft:'Erstellt mit Margo. Richtwerte sind Orientierungswerte der Branche und ersetzen keine Steuerberatung.',none:'Keine Rezepte erfasst.'},
+lgLink:'Impressum & Datenschutz',lgH:'Impressum & Datenschutz',aiNoServer:'Für einen Margo-Zugangscode ist der KI-Server noch nicht eingerichtet. Bitte einen eigenen Claude-API-Schlüssel (sk-ant-…) verwenden.',tAI:'KI-Assistent',hAI:'KI-Assistent',
 invH:'📄 Rechnung lesen',invHelp:'Foto oder PDF der Lieferantenrechnung (Metro, Transgourmet …). Die KI liest Produkte und Preise, rechnet in €/kg netto um und schlägt vor, welche Zutat in Ihren Rezepten aktualisiert wird. Sie prüfen vor dem Übernehmen.',invF:'Rechnung (Foto oder PDF, auch mehrere Seiten)',invGo:'Rechnung lesen',invWait:'Die KI liest die Rechnung… (kann 20–40 Sekunden dauern)',invNoF:'Bitte zuerst ein Foto oder PDF wählen.',
 invTop:(s,d,n)=>[s,d].filter(Boolean).join(' · ')+(n?' · netto '+n:''),invUse:'Übernehmen',invProd:'Produkt auf der Rechnung',invPr:'Preis netto',invTo:'Zutat aktualisieren',invSkip:'— nicht übernehmen —',invPer:{kg:'€/kg',l:'€/l',pcs:'€/Stk'},invPcsNote:'Preise pro Stück: Margo rechnet in €/kg. Nur übernehmen, wenn die Zutat im Rezept auch so gerechnet ist.',
 invAddP:x=>'Netto-Summe ('+x+') zu „Einkauf im Monat“ addieren (nur Küchenware)',invApply:'Preise übernehmen',invDone:(n,r)=>n+' Zutat(en) in '+r+' Rezept(en) aktualisiert.',invNoMatch:'Kein Produkt passt zu Ihren Zutaten. Wählen Sie die Zutat in der Liste.',
 menH:'🍲 Tagesmenü aus dem Lager',menHelp:'Schreiben Sie, was Sie auf Lager haben und was bald abläuft. Die KI schlägt ein Tagesmenü vor, das zuerst diese Ware verbraucht, mit Kosten pro Portion aus Ihren Preisen.',menTL:'Lager und Ablaufdaten',menPh:'Läuft morgen ab: 3 kg Hühnerkeulen, 2 l Obers\nDiese Woche: 5 kg Zucchini, Paprika, 1 kg Feta\nGenug: Reis, Nudeln, Kartoffeln',menN:'Anzahl Gerichte',menGo:'Menü vorschlagen',menWait:'Die KI plant das Menü…',menNoT:'Bitte zuerst das Lager beschreiben.',
-menCost:'Kosten/Portion',menMiss:m=>' ('+m+' ohne Preis)',menRec:x=>'Preis bei '+x,menAdd:'+ Zu Rezepten',menAdded:'In Rezepten ✓',menTips:'Weitere Tipps',aiR:'🤖 Rezept aus Text (KI)',aiH:'Rezept aus Text erstellen',aiHelp:'Schreiben oder einfügen, wie Sie wollen. Die KI erkennt die Zutaten, rechnet in Gramm pro Portion um und übernimmt Preise von Zutaten, die Sie schon haben. Fehlende Preise tragen Sie danach ein.',aiTL:'Rezept',aiPh:'Gulasch für 10 Portionen:\n2 kg Rindswade\n1,5 kg Zwiebel\n3 EL Paprikapulver\n...',aiKey:'Claude-API-Schlüssel',aiKeyNote:'Von console.anthropic.com. Er wird nur auf diesem Gerät gespeichert und direkt an Anthropic gesendet. Ein Rezept kostet unter 1 Cent, eine Rechnung ein paar Cent.',aiGo:'Rezept erstellen',aiX:'Schließen',aiWait:'Die KI liest das Rezept…',aiNoKey:'Bitte zuerst den API-Schlüssel eintragen.',aiNoT:'Bitte zuerst das Rezept eintragen.',aiOk:(n,m)=>'Hinzugefügt: '+n+'.'+(m?' Bei '+m+' Zutat(en) fehlt noch der Preis €/kg.':''),aiErr:e=>'Hat nicht geklappt: '+e,aiBadKey:'Der API-Schlüssel ist ungültig.',
+menCost:'Kosten/Portion',menMiss:m=>' ('+m+' ohne Preis)',menRec:x=>'Preis bei '+x,menAdd:'+ Zu Rezepten',menAdded:'In Rezepten ✓',menTips:'Weitere Tipps',aiR:'🤖 Rezept aus Text (KI)',aiH:'Rezept aus Text erstellen',aiHelp:'Schreiben oder einfügen, wie Sie wollen. Die KI erkennt die Zutaten, rechnet in Gramm pro Portion um und übernimmt Preise von Zutaten, die Sie schon haben. Fehlende Preise tragen Sie danach ein.',aiTL:'Rezept',aiPh:'Gulasch für 10 Portionen:\n2 kg Rindswade\n1,5 kg Zwiebel\n3 EL Paprikapulver\n...',aiKey:'Claude-API-Schlüssel oder Margo-Zugangscode',aiKeyNote:'Von console.anthropic.com. Er wird nur auf diesem Gerät gespeichert und direkt an Anthropic gesendet. Ein Rezept kostet unter 1 Cent, eine Rechnung ein paar Cent.',aiGo:'Rezept erstellen',aiX:'Schließen',aiWait:'Die KI liest das Rezept…',aiNoKey:'Bitte zuerst den API-Schlüssel eintragen.',aiNoT:'Bitte zuerst das Rezept eintragen.',aiOk:(n,m)=>'Hinzugefügt: '+n+'.'+(m?' Bei '+m+' Zutat(en) fehlt noch der Preis €/kg.':''),aiErr:e=>'Hat nicht geklappt: '+e,aiBadKey:'Der API-Schlüssel ist ungültig.',
 mh:['Gericht','Wareneinsatz','Marge/Portion','Verkauft','Deckungsbeitrag/Monat','Bewertung'],vd:['Star: behalten','Beliebt, geringe Marge: Preis erhöhen oder Kosten senken','Profitabel, wenig verkauft: bewerben','Kandidat zum Streichen'],newDish:'Neues Gericht',
 T:{food:['Portionen wiegen: Waage am Pass und Rezeptkarte mit Grammatur für jedes Gericht.','Wöchentliche Inventur bei teuren Produkten (Fleisch, Käse, Fisch).','Preise monatlich bei 2–3 Lieferanten vergleichen und Mengenrabatt verhandeln.','Menüpreise im Tab Rezepte neu kalkulieren.','FIFO im Kühlraum und Datumsetiketten, damit nichts abläuft.'],
 bev:['Ausschankmaße oder Dosierer für Spirituosen.','Bar-Inventur bei jedem Schichtwechsel oder mindestens wöchentlich.','Getränke mit niedriger Marge prüfen (offener Wein, Cocktails).','Jedes Gratisgetränk notieren (Personal, Einladungen).'],
@@ -245,12 +306,15 @@ grp:{s:'Net sales (excl. VAT)',f:'Food stock',b:'Beverages',p:'Staff',e:'Energy 
 fld:{vm:'Food sales',vb:'Beverage sales',fi:'Opening stock',fa:'Purchases this month',ff:'Closing stock',sal:'Gross wages (total)',tax:'Employer costs on top of gross',cur:'Electricity',gaz:'Gas',apa:'Water, waste collection',chi:'Rent',alt:'Other (leasing, insurance, card and delivery fees, marketing)',ris:'Food thrown away, value'},
 hint:{f:'Usage = opening stock + purchases − closing stock. Count stock on the same day each month.',p:'In Austria, employer costs (social insurance, payroll levies) usually add around 30 % on top of gross. Check the exact figure with your accountant.',w:'From your waste log. Already included in food usage; shown here separately.'},
 dish:'Dish name',del:'Delete',delI:'Delete ingredient',price:'Menu price incl. VAT',vat:'VAT',sold:'Sold per month',pcs:'pcs',ing:'Ingredient',gr:'Grams / portion',grS:'Grams',ppk:'Price €/kg',yld:'Yield %',cost:'Cost',addI:'+ Ingredient',cpp:'Cost per portion',fc:'Food cost',mpp:'Margin per portion (net)',pfor:x=>'Price for '+x,none:'No dishes yet.',
-tAI:'AI assistant',hAI:'AI assistant',
+venue:'Venue',venName:'Venue name',venCty:'Country (currency, VAT default)',venNote:'Each venue has its own recipes, costs and analysis. Switch at the top next to the logo.',venNew:'+ New venue',venDel:'Delete this venue',venDel2:'Tap again to delete',venDefault:'My venue',venNewName:n=>'Venue '+n,venLast:'The last venue can’t be deleted.',hVen:'Venues',
+hBack:'Backup',backP:'Saves all venues to one file. Keep it somewhere safe, e.g. Google Drive, so nothing is lost if the phone breaks.',bDown:'⬇ Download backup',bUp:'⬆ Load backup',bOk:n=>n+' venue(s) loaded.',bBad:'This file is not a Margo backup.',
+repBtn:'📄 Report (PDF)',repHint:'On a phone, choose “Save as PDF” in the print dialog.',rep:{title:'Report: food cost and expenses',for:'Venue',date:'Date',cat:'Category',val:'Amount/month',sh:'Share',ref:'Benchmark',st:{ok:'within range',warn:'slightly above',bad:'too high',na:'–'},fix:'What to fix first',rec:'Dishes',price:'Menu price',recp:'Recommended price',ft:'Made with Margo. Benchmarks are industry rules of thumb and are not tax advice.',none:'No recipes entered.'},
+lgLink:'Legal notice & privacy',lgH:'Legal notice & privacy',aiNoServer:'The AI server for Margo access codes isn’t set up yet. Please use your own Claude API key (sk-ant-…).',tAI:'AI assistant',hAI:'AI assistant',
 invH:'📄 Read an invoice',invHelp:'Photo or PDF of a supplier invoice (Metro, Transgourmet …). The AI reads products and prices, converts them to net €/kg and suggests which ingredient in your recipes to update. You check before applying.',invF:'Invoice (photo or PDF, several pages OK)',invGo:'Read invoice',invWait:'The AI is reading the invoice… (can take 20–40 seconds)',invNoF:'Choose a photo or PDF first.',
 invTop:(s,d,n)=>[s,d].filter(Boolean).join(' · ')+(n?' · net '+n:''),invUse:'Apply',invProd:'Product on invoice',invPr:'Net price',invTo:'Update ingredient',invSkip:'— don’t apply —',invPer:{kg:'€/kg',l:'€/l',pcs:'€/pc'},invPcsNote:'Prices per piece: Margo works in €/kg. Only apply if the ingredient is costed that way in the recipe.',
 invAddP:x=>'Add the net total ('+x+') to “Purchases this month” (food goods only)',invApply:'Apply prices',invDone:(n,r)=>'Updated '+n+' ingredient(s) in '+r+' recipe(s).',invNoMatch:'No product matched your ingredients. Pick the ingredient in the list.',
 menH:'🍲 Today’s menu from your stock',menHelp:'Write what you have in stock and what expires soon. The AI suggests a daily menu that uses that food first, with cost per portion from your prices.',menTL:'Stock and expiry dates',menPh:'Expires tomorrow: 3 kg chicken legs, 2 l cream\nThis week: 5 kg courgettes, peppers, 1 kg feta\nPlenty of: rice, pasta, potatoes',menN:'Number of dishes',menGo:'Suggest menu',menWait:'The AI is planning the menu…',menNoT:'Describe your stock first.',
-menCost:'Cost/portion',menMiss:m=>' ('+m+' without price)',menRec:x=>'Price at '+x,menAdd:'+ Add to recipes',menAdded:'In recipes ✓',menTips:'More tips',aiR:'🤖 Recipe from text (AI)',aiH:'Create a recipe from text',aiHelp:'Type or paste it any way you like. The AI picks out the ingredients, converts them to grams per portion and reuses prices of ingredients you already have. Add any missing prices afterwards.',aiTL:'Recipe',aiPh:'Goulash for 10 portions:\n2 kg beef shin\n1.5 kg onions\n3 tbsp paprika\n...',aiKey:'Claude API key',aiKeyNote:'From console.anthropic.com. It is stored only on this device and sent straight to Anthropic. A recipe costs under 1 cent, an invoice a few cents.',aiGo:'Create recipe',aiX:'Close',aiWait:'The AI is reading the recipe…',aiNoKey:'Enter your API key first.',aiNoT:'Enter the recipe first.',aiOk:(n,m)=>'Added: '+n+'.'+(m?' '+m+' ingredient(s) still need a price €/kg.':''),aiErr:e=>'That didn’t work: '+e,aiBadKey:'The API key is not valid.',
+menCost:'Cost/portion',menMiss:m=>' ('+m+' without price)',menRec:x=>'Price at '+x,menAdd:'+ Add to recipes',menAdded:'In recipes ✓',menTips:'More tips',aiR:'🤖 Recipe from text (AI)',aiH:'Create a recipe from text',aiHelp:'Type or paste it any way you like. The AI picks out the ingredients, converts them to grams per portion and reuses prices of ingredients you already have. Add any missing prices afterwards.',aiTL:'Recipe',aiPh:'Goulash for 10 portions:\n2 kg beef shin\n1.5 kg onions\n3 tbsp paprika\n...',aiKey:'Claude API key or Margo access code',aiKeyNote:'From console.anthropic.com. It is stored only on this device and sent straight to Anthropic. A recipe costs under 1 cent, an invoice a few cents.',aiGo:'Create recipe',aiX:'Close',aiWait:'The AI is reading the recipe…',aiNoKey:'Enter your API key first.',aiNoT:'Enter the recipe first.',aiOk:(n,m)=>'Added: '+n+'.'+(m?' '+m+' ingredient(s) still need a price €/kg.':''),aiErr:e=>'That didn’t work: '+e,aiBadKey:'The API key is not valid.',
 mh:['Dish','Food cost','Margin/portion','Sold','Contribution/month','Verdict'],vd:['Star: keep it','Popular, low margin: raise price or cut cost','Profitable, sells little: promote it','Candidate to drop'],newDish:'New dish',
 T:{food:['Weigh portions: a scale at the pass and a spec sheet with grams for every dish.','Weekly stock count on expensive items (meat, cheese, fish).','Compare prices with 2–3 suppliers every month and negotiate volume discounts.','Recalculate menu prices in the Recipes tab.','FIFO in the fridges and date labels so nothing expires.'],
 bev:['Fixed measures or pourers for spirits.','Bar stock count at every shift change, or at least weekly.','Check low-margin drinks (wine by the glass, cocktails).','Record every free drink (staff, guests on the house).'],
@@ -274,12 +338,15 @@ grp:{s:'Vânzări nete (fără TVA)',f:'Marfă mâncare',b:'Băuturi',p:'Persona
 fld:{vm:'Vânzări mâncare',vb:'Vânzări băuturi',fi:'Stoc inițial',fa:'Achiziții în lună',ff:'Stoc final',sal:'Salarii brute (total)',tax:'Costuri angajator peste brut',cur:'Curent',gaz:'Gaz',apa:'Apă, gunoi',chi:'Chirie',alt:'Altele (leasing, asigurări, comisioane card și livrare, marketing)',ris:'Marfă aruncată, valoare'},
 hint:{f:'Consum = stoc inițial + achiziții − stoc final. Fă inventarul în aceeași zi a fiecărei luni.',p:'Costurile angajatorului (asigurări, contribuții) adaugă de obicei în jur de 30 % peste brut în Austria. Verifică cifra exactă cu contabilul.',w:'Din jurnalul de risipă. E deja inclusă în consumul de marfă; aici o vezi separat.'},
 dish:'Nume preparat',del:'Șterge',delI:'Șterge ingredientul',price:'Preț în meniu, cu TVA',vat:'TVA',sold:'Vândute pe lună',pcs:'buc',ing:'Ingredient',gr:'Gram / porție',grS:'Gram',ppk:'Preț €/kg',yld:'Randament %',cost:'Cost',addI:'+ Ingredient',cpp:'Cost pe porție',fc:'Food cost',mpp:'Marjă pe porție (net)',pfor:x=>'Preț pentru '+x,none:'Niciun preparat încă.',
-tAI:'Asistent AI',hAI:'Asistent AI',
+venue:'Local',venName:'Numele localului',venCty:'Țara (moneda, TVA implicit)',venNote:'Fiecare local are rețetele, costurile și analiza lui. Schimbi localul sus, lângă logo.',venNew:'+ Local nou',venDel:'Șterge acest local',venDel2:'Apasă din nou ca să-l ștergi',venDefault:'Localul meu',venNewName:n=>'Local '+n,venLast:'Ultimul local nu poate fi șters.',hVen:'Localuri',
+hBack:'Backup',backP:'Salvează toate localurile într-un singur fișier. Păstrează-l undeva sigur, de exemplu în Google Drive, ca să nu pierzi nimic dacă se strică telefonul.',bDown:'⬇ Descarcă backup',bUp:'⬆ Încarcă backup',bOk:n=>'Am încărcat '+n+' local(uri).',bBad:'Fișierul nu e un backup Margo.',
+repBtn:'📄 Raport (PDF)',repHint:'Pe telefon, alege „Salvează ca PDF” la imprimantă.',rep:{title:'Raport: food cost și cheltuieli',for:'Local',date:'Data',cat:'Categorie',val:'Sumă/lună',sh:'Procent',ref:'Reper',st:{ok:'în reper',warn:'puțin peste',bad:'prea mare',na:'–'},fix:'Ce să repari întâi',rec:'Preparate',price:'Preț meniu',recp:'Preț recomandat',ft:'Creat cu Margo. Reperele sunt orientative pentru branșă și nu înlocuiesc sfatul contabilului.',none:'Nicio rețetă introdusă.'},
+lgLink:'Impressum și confidențialitate',lgH:'Impressum și confidențialitate',aiNoServer:'Serverul AI pentru codurile de acces Margo nu e încă pornit. Folosește o cheie API Claude proprie (sk-ant-…).',tAI:'Asistent AI',hAI:'Asistent AI',
 invH:'📄 Citește o factură',invHelp:'Poză sau PDF cu factura de la furnizor (Metro, Transgourmet …). AI-ul citește produsele și prețurile, le transformă în €/kg net și îți propune ce ingredient din rețete să actualizeze. Verifici tu înainte să aplici.',invF:'Factura (poză sau PDF, merg și mai multe pagini)',invGo:'Citește factura',invWait:'AI-ul citește factura… (poate dura 20–40 de secunde)',invNoF:'Alege mai întâi o poză sau un PDF.',
 invTop:(s,d,n)=>[s,d].filter(Boolean).join(' · ')+(n?' · net '+n:''),invUse:'Aplică',invProd:'Produs pe factură',invPr:'Preț net',invTo:'Actualizează ingredientul',invSkip:'— nu aplica —',invPer:{kg:'€/kg',l:'€/l',pcs:'€/buc'},invPcsNote:'Prețuri pe bucată: Margo calculează în €/kg. Aplică-le doar dacă ingredientul e calculat la fel în rețetă.',
 invAddP:x=>'Adaugă totalul net ('+x+') la „Achiziții în lună” (doar marfă de bucătărie)',invApply:'Aplică prețurile',invDone:(n,r)=>'Prețuri actualizate: '+n+' ingrediente, în '+r+' rețete.',invNoMatch:'Niciun produs nu se potrivește cu ingredientele tale. Alege ingredientul din listă.',
 menH:'🍲 Meniul zilei din ce ai în stoc',menHelp:'Scrie ce ai în stoc și ce expiră curând. AI-ul îți propune meniul zilei care folosește întâi marfa asta, cu costul pe porție din prețurile tale.',menTL:'Stoc și date de expirare',menPh:'Expiră mâine: 3 kg pulpe de pui, 2 l smântână\nSăptămâna asta: 5 kg dovlecei, ardei, 1 kg feta\nAm destul: orez, paste, cartofi',menN:'Câte preparate',menGo:'Propune meniul',menWait:'AI-ul face meniul…',menNoT:'Scrie mai întâi ce ai în stoc.',
-menCost:'Cost/porție',menMiss:m=>' ('+m+' fără preț)',menRec:x=>'Preț la '+x,menAdd:'+ Adaugă la rețete',menAdded:'În rețete ✓',menTips:'Alte sfaturi',aiR:'🤖 Rețetă din text (AI)',aiH:'Fă o rețetă din text',aiHelp:'Scrie sau lipește rețeta cum vrei. AI-ul găsește ingredientele, le transformă în grame pe porție și ia prețurile ingredientelor pe care le ai deja. Prețurile care lipsesc le completezi după.',aiTL:'Rețeta',aiPh:'Gulaș pentru 10 porții:\n2 kg pulpă vită\n1,5 kg ceapă\n3 linguri boia\n...',aiKey:'Cheie API Claude',aiKeyNote:'De pe console.anthropic.com. Se salvează doar pe acest dispozitiv și se trimite direct la Anthropic. O rețetă costă sub un cent, o factură câțiva cenți.',aiGo:'Fă rețeta',aiX:'Închide',aiWait:'AI-ul citește rețeta…',aiNoKey:'Pune mai întâi cheia API.',aiNoT:'Scrie mai întâi rețeta.',aiOk:(n,m)=>'Adăugat: '+n+'.'+(m?' La '+m+' ingredient(e) lipsește încă prețul €/kg.':''),aiErr:e=>'N-a mers: '+e,aiBadKey:'Cheia API nu e validă.',
+menCost:'Cost/porție',menMiss:m=>' ('+m+' fără preț)',menRec:x=>'Preț la '+x,menAdd:'+ Adaugă la rețete',menAdded:'În rețete ✓',menTips:'Alte sfaturi',aiR:'🤖 Rețetă din text (AI)',aiH:'Fă o rețetă din text',aiHelp:'Scrie sau lipește rețeta cum vrei. AI-ul găsește ingredientele, le transformă în grame pe porție și ia prețurile ingredientelor pe care le ai deja. Prețurile care lipsesc le completezi după.',aiTL:'Rețeta',aiPh:'Gulaș pentru 10 porții:\n2 kg pulpă vită\n1,5 kg ceapă\n3 linguri boia\n...',aiKey:'Cheie API Claude sau cod de acces Margo',aiKeyNote:'De pe console.anthropic.com. Se salvează doar pe acest dispozitiv și se trimite direct la Anthropic. O rețetă costă sub un cent, o factură câțiva cenți.',aiGo:'Fă rețeta',aiX:'Închide',aiWait:'AI-ul citește rețeta…',aiNoKey:'Pune mai întâi cheia API.',aiNoT:'Scrie mai întâi rețeta.',aiOk:(n,m)=>'Adăugat: '+n+'.'+(m?' La '+m+' ingredient(e) lipsește încă prețul €/kg.':''),aiErr:e=>'N-a mers: '+e,aiBadKey:'Cheia API nu e validă.',
 mh:['Preparat','Food cost','Marjă/porție','Vândute','Contribuție/lună','Verdict'],vd:['Vedetă: păstrează','Popular, marjă mică: crește prețul sau scade costul','Profitabil, se vinde puțin: promovează-l','Candidat la scos din meniu'],newDish:'Preparat nou',
 T:{food:['Cântărește porțiile: cântar la pass și fișă tehnică cu gramaj pentru fiecare preparat.','Inventar săptămânal la produsele scumpe (carne, brânzeturi, pește).','Compară lunar prețurile la 2–3 furnizori și negociază la volum.','Recalculează prețurile din meniu în tab-ul Rețete.','FIFO în frigidere și etichete cu data, ca să nu expire marfa.'],
 bev:['Măsuri fixe sau dozatoare la bar pentru spirtoase.','Inventar la bar la fiecare schimb de tură sau măcar săptămânal.','Verifică băuturile cu marjă mică (vin la pahar, cocktailuri).','Notează fiecare consumație gratuită (personal, protocol).'],
@@ -299,10 +366,21 @@ const EXN=[{p:'16.90',t:'10',v:'420',i:[['180','9.50','90'],['90','3.20','100'],
 {p:'11.90',t:'10',v:'500',i:[['250','0.90','100'],['90','2.50','100'],['120','7.50','100'],['12','14.00','100']]}];
 const EX=()=>({tf:'30',m:{vm:'48000',vb:'17000',fi:'6000',fa:'17500',ff:'5800',bi:'3000',ba:'4200',bf:'3100',sal:'15000',tax:'30',cur:'1900',gaz:'1100',apa:'350',chi:'4800',alt:'5500',ris:'900'},
 r:EXN.map((d,k)=>({n:t().ex[k][0],p:d.p,t:d.t,v:d.v,i:d.i.map((x,j)=>({n:t().ex[k][1][j],q:x[0],pr:x[1],y:x[2]}))}))});
+// ---- localuri (profiluri): fiecare local are datele lui; datele vechi (foodcost1) devin primul local
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const pkey=id=>'margo-p-'+id;
+const newId=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const blank=c=>({tf:'30',m:{tax:String(CTY[c]?.tax??30)},r:[],cfg:{c}});
+let P=LS.get('margo-profiles');
+if(!P||!Array.isArray(P.list)||!P.list.length){const id=newId(),old=LS.get('foodcost1');
+P={cur:id,list:[{id,name:t().venDefault}]};LS.set(pkey(id),old&&old.m&&Array.isArray(old.r)?old:EX());LS.set('margo-profiles',P)}
+if(!P.list.some(x=>x.id===P.cur))P.cur=P.list[0].id;
 let S=null;
-try{const d=JSON.parse(localStorage.getItem('foodcost1'));if(d&&d.m&&Array.isArray(d.r))S=d}catch(e){}
-if(!S)S=EX();
-const save=()=>{try{localStorage.setItem('foodcost1',JSON.stringify(S))}catch(e){}};
+function loadS(){const d=LS.get(pkey(P.cur));S=d&&d.m&&Array.isArray(d.r)?d:blank('AT');if(!S.cfg)S.cfg={c:'AT'};if(!CTY[S.cfg.c])S.cfg.c='AT';setFmt()}
+function setFmt(){const c=CTY[S.cfg.c];fe=new Intl.NumberFormat(c.loc,{style:'currency',currency:c.cur,maximumFractionDigits:0});fe2=new Intl.NumberFormat(c.loc,{style:'currency',currency:c.cur,minimumFractionDigits:2,maximumFractionDigits:2});SYM=c.cur==='EUR'?'€':'lei'}
+const save=()=>{LS.set(pkey(P.cur),S)};
+const saveP=()=>LS.set('margo-profiles',P);
+loadS();
 
 const F=[['s',['vm','vb']],['f',['fi','fa','ff'],'f'],['b',['bi','ba','bf']],['p',['sal','tax'],'p'],['e',['cur','gaz','apa']],['o',['chi','alt']],['w',['ris'],'w']];
 const lab=k=>t().fld[k]||t().fld[{bi:'fi',ba:'fa',bf:'ff'}[k]];
@@ -341,18 +419,18 @@ if(isFinite(th)&&isFinite(real)){const gap=real-th;
 $('#theo').innerHTML=`<p>${T.thTh}: <b>${fp(th)}</b><br>${T.thReal}: <b>${fp(real)}</b></p>${gap>1?`<div class="fig-n">≈ ${fe.format(gap/100*c.vm)}${T.perMo}</div><p>${T.thGap(fp(gap))}</p>`:`<p>${T.thOk}</p>`}<p class="note">${T.thNote}</p>`}
 else $('#theo').innerHTML=`<p>${T.thEmpty}</p>`}
 
-function renderForm(){const T=t();$('#mform').innerHTML=F.map(([g,fs,hk])=>`<fieldset><legend>${T.grp[g]}</legend>${fs.map(k=>`<label for="m_${k}">${lab(k)}<span class="in"><input id="m_${k}" inputmode="decimal" data-m="${k}" value="${esc(S.m[k])}"><em>${k==='tax'?'%':'€'}</em></span></label>`).join('')}${hk?`<p class="hint">${T.hint[hk]}</p>`:''}</fieldset>`).join('')}
+function renderForm(){const T=t();$('#mform').innerHTML=F.map(([g,fs,hk])=>`<fieldset><legend>${T.grp[g]}</legend>${fs.map(k=>`<label for="m_${k}">${lab(k)}<span class="in"><input id="m_${k}" inputmode="decimal" data-m="${k}" value="${esc(S.m[k])}"><em>${k==='tax'?'%':SYM}</em></span></label>`).join('')}${hk?`<p class="hint">${T.hint[hk]}</p>`:''}</fieldset>`).join('')}
 
 function renderRecipes(){const T=t();$('#tf').value=S.tf??'30';
 $('#rlist').innerHTML=S.r.map((r,ri)=>`<article class="card" data-r="${ri}">
 <div class="rh"><input class="rn" data-k="n" value="${esc(r.n)}" aria-label="${T.dish}"><button class="x" data-del-r="${ri}">${T.del}</button></div>
-<div class="rf"><label>${T.price}<span class="in"><input inputmode="decimal" data-k="p" value="${esc(r.p)}"><em>€</em></span></label>
+<div class="rf"><label>${T.price}<span class="in"><input inputmode="decimal" data-k="p" value="${esc(r.p)}"><em>${SYM}</em></span></label>
 <label>${T.vat}<span class="in"><input inputmode="decimal" data-k="t" value="${esc(r.t)}"><em>%</em></span></label>
 <label>${T.sold}<span class="in"><input inputmode="decimal" data-k="v" value="${esc(r.v)}"><em>${T.pcs}</em></span></label></div>
-<div class="irow ihead"><span>${T.ing}</span><span>${T.gr}</span><span>${T.ppk}</span><span>${T.yld}</span><span class="num">${T.cost}</span><span></span></div>
+<div class="irow ihead"><span>${T.ing}</span><span>${T.gr}</span><span>${T.ppk.replace('€',SYM)}</span><span>${T.yld}</span><span class="num">${T.cost}</span><span></span></div>
 ${(r.i||[]).map((x,ii)=>`<div class="irow" data-i="${ii}"><input class="iname" data-k="n" value="${esc(x.n)}" aria-label="${T.ing}" placeholder="${T.ing}">
 <label><span class="ml">${T.grS}</span><input inputmode="decimal" data-k="q" value="${esc(x.q)}" aria-label="${T.gr}"></label>
-<label><span class="ml">€/kg</span><input inputmode="decimal" data-k="pr" value="${esc(x.pr)}" aria-label="${T.ppk}"></label>
+<label><span class="ml">${SYM}/kg</span><input inputmode="decimal" data-k="pr" value="${esc(x.pr)}" aria-label="${T.ppk}"></label>
 <label><span class="ml">${T.yld}</span><input inputmode="decimal" data-k="y" value="${esc(x.y)}" aria-label="${T.yld}"></label>
 <span class="num icost" id="ic${ri}_${ii}"></span><button class="x idel" data-del-i="${ri}_${ii}" aria-label="${T.delI}">×</button></div>`).join('')}
 <button class="add" data-add-i="${ri}">${T.addI}</button>
@@ -370,7 +448,11 @@ $('#menu').innerHTML=rows.length?`<table class="stack"><thead><tr><th>${H[0]}</t
 function renderStatic(){const T=t();document.documentElement.lang=lang;
 document.querySelectorAll('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(typeof v==='string')e.textContent=v});
 document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false'));
-$('#aiT').placeholder=T.aiPh;$('#menT').placeholder=T.menPh;renderInv();renderMenu()}
+$('#aiT').placeholder=T.aiPh;$('#menT').placeholder=T.menPh;renderVenues();renderLegal();renderInv();renderMenu()}
+function renderVenues(){$('#prof').innerHTML=P.list.map(x=>`<option value="${x.id}"${x.id===P.cur?' selected':''}>${esc(x.name)}</option>`).join('');
+$('#prof').setAttribute('aria-label',t().venue);
+const cur=P.list.find(x=>x.id===P.cur);$('#pName').value=cur?cur.name:'';
+$('#pCty').innerHTML=Object.entries(CTY).map(([k,c])=>`<option value="${k}"${k===S.cfg.c?' selected':''}>${esc(c.n)} · ${c.cur}</option>`).join('')}
 function renderAll(){renderStatic();renderForm();renderRecipes();renderTop()}
 
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('margo-lang',lang)}catch(e){}renderAll()}));
@@ -383,12 +465,12 @@ if(d.delR!==undefined)S.r.splice(+d.delR,1);
 else if(d.delI){const[a,i]=d.delI.split('_').map(Number);S.r[a].i.splice(i,1)}
 else if(d.addI!==undefined)S.r[+d.addI].i.push({n:'',q:'',pr:'',y:'100'});else return;
 save();renderRecipes();renderTop()});
-$('#addR').addEventListener('click',()=>{S.r.push({n:t().newDish,p:'',t:'10',v:'',i:[{n:'',q:'',pr:'',y:'100'}]});save();renderRecipes();renderTop()});
+$('#addR').addEventListener('click',()=>{S.r.push({n:t().newDish,p:'',t:String(CTY[S.cfg.c].vat),v:'',i:[{n:'',q:'',pr:'',y:'100'}]});save();renderRecipes();renderTop()});
 $('#copy').addEventListener('click',async()=>{const s=JSON.stringify(S);try{await navigator.clipboard.writeText(s);$('#copied').textContent=t().copied}catch(e){$('#imp').value=s;$('#copied').textContent=t().copyFail}});
-$('#doImp').addEventListener('click',()=>{try{const d=JSON.parse($('#imp').value);if(!d.m||!Array.isArray(d.r))throw 0;S=d;save();renderAll();$('#msg').textContent=t().imported}catch(e){$('#msg').textContent=t().badImp}});
-$('#ex').addEventListener('click',()=>{S=EX();save();renderAll();$('#msg').textContent=t().exDone});
+$('#doImp').addEventListener('click',()=>{try{const d=JSON.parse($('#imp').value);if(!d.m||!Array.isArray(d.r))throw 0;S=d;if(!S.cfg||!CTY[S.cfg.c])S.cfg={c:'AT'};setFmt();save();renderAll();$('#msg').textContent=t().imported}catch(e){$('#msg').textContent=t().badImp}});
+$('#ex').addEventListener('click',()=>{S=EX();S.cfg={c:'AT'};setFmt();save();renderAll();$('#msg').textContent=t().exDone});
 let arm=0;$('#clr').addEventListener('click',e=>{if(!arm){arm=1;e.target.textContent=t().clr2;return}
-arm=0;e.target.textContent=t().clr;S={tf:'30',m:{tax:'30'},r:[]};save();renderAll();$('#msg').textContent=t().cleared});
+arm=0;e.target.textContent=t().clr;S=blank(S.cfg.c);save();renderAll();$('#msg').textContent=t().cleared});
 
 // ---- AI (Claude API, direct din browser, cu cheia utilizatorului)
 const AI_TEXT='claude-haiku-5-5';   // rețete și meniu: ieftin și rapid
@@ -399,11 +481,16 @@ const aiKey=()=>{for(const k of KEYS){const v=$(k).value.trim();if(v)return v}re
 try{const k=localStorage.getItem('margo-ai-key')||'';KEYS.forEach(s=>$(s).value=k)}catch(e){}
 KEYS.forEach(s=>$(s).addEventListener('change',e=>{const v=e.target.value.trim();KEYS.forEach(o=>$(o).value=v);try{localStorage.setItem('margo-ai-key',v)}catch(x){}}));
 
+// Serverul AI Margo (Cloudflare Worker din worker/margo-ai.js). Gol = încă nepornit: merge doar cu cheie proprie.
+const MARGO_AI_URL='';
 async function aiCall(content,model,max){const T=t(),key=aiKey();
 if(!key)throw new Error(T.aiNoKey);
 try{localStorage.setItem('margo-ai-key',key)}catch(e){}
-const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-body:JSON.stringify({model,max_tokens:max,messages:[{role:'user',content}]})});
+const own=key.startsWith('sk-ant-');
+if(!own&&!MARGO_AI_URL)throw new Error(T.aiNoServer);
+const body=JSON.stringify({model,max_tokens:max,messages:[{role:'user',content}]});
+const res=own?await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body})
+:await fetch(MARGO_AI_URL,{method:'POST',headers:{'content-type':'application/json','x-margo-code':key},body});
 if(res.status===401)throw new Error(T.aiBadKey);
 const data=await res.json().catch(()=>({}));
 if(!res.ok)throw new Error(data?.error?.message||('HTTP '+res.status));
@@ -421,7 +508,7 @@ const items=(list||[]).filter(x=>x&&x.name).map(x=>{const n=String(x.name).trim(
 return{n,q:String(Math.round(num(x.grams_per_portion)*10)/10),pr:String(pr),y:'100'}});
 return{items,missing}}
 function costOf(items){return items.reduce((a,x)=>a+num(x.q)/1000*num(x.pr)/(Math.max(num(x.y),1)/100),0)}
-function addRecipe(name,items){S.r.push({n:name,p:'',t:'10',v:'',i:items.map(x=>({...x}))});save();renderRecipes();renderTop()}
+function addRecipe(name,items){S.r.push({n:name,p:'',t:String(CTY[S.cfg.c].vat),v:'',i:items.map(x=>({...x}))});save();renderRecipes();renderTop()}
 
 // ---- 1. Rețetă din text
 const aiOpen=o=>{$('#aiP').hidden=!o;$('#aiR').setAttribute('aria-expanded',o?'true':'false');if(o)$('#aiT').focus()};
@@ -471,7 +558,7 @@ const invPrompt=names=>`These are the pages of one supplier invoice (Austria, e.
 {"supplier":"<name or null>","date":"<YYYY-MM-DD or null>","net_total":<invoice total WITHOUT VAT, number or null>,"items":[{"product":"<product as written on the invoice>","pack":"<quantity and pack size, short>","price":<net price per kg, per litre or per piece>,"per":"kg|l|pcs","match":"<exact name from the known list, or null>"}]}
 
 Rules:
-- Use NET prices (without VAT/USt.), after line discounts.
+- Use NET prices (without VAT/USt./TVA), after line discounts, in the invoice currency.
 - Work out the price per kg (solids) or per litre (liquids) from the pack size in the product name, e.g. "Mozzarella 125 g x 10 Stk" for 14.90 € = 11.92 €/kg. If the weight can't be known (e.g. eggs, lemons per piece), give the price per piece with per "pcs".
 - Skip deposit (Pfand), delivery fees and non-food lines in items.
 - "match": only if the product is clearly the same ingredient as one in the known list (any language); otherwise null.
@@ -499,7 +586,7 @@ box.innerHTML=`<p><b>${esc(T.invTop(d.supplier,d.date,net?fe2.format(net):''))}<
 <div class="it ihead"><span>${T.invUse}</span><span>${T.invProd}</span><span>${T.invPr}</span><span>${T.invTo}</span></div>
 ${d.items.map((x,i)=>`<div class="it" data-v="${i}"><input type="checkbox" data-f="use"${x.use?' checked':''} aria-label="${T.invUse}">
 <span>${esc(x.product)}<small>${esc(x.pack||'')}</small></span>
-<label><span class="ml">${T.invPr}</span><span class="in"><input inputmode="decimal" data-f="price" value="${esc(x.price)}"><em>${T.invPer[x.per]||'€/kg'}</em></span></label>
+<label><span class="ml">${T.invPr}</span><span class="in"><input inputmode="decimal" data-f="price" value="${esc(x.price)}"><em>${(T.invPer[x.per]||'€/kg').replace('€',SYM)}</em></span></label>
 <select data-f="to" aria-label="${T.invTo}">${opts(x.to)}</select></div>`).join('')}
 ${pcs?`<p class="note">${T.invPcsNote}</p>`:''}
 ${d.items.some(x=>x.to)?'':`<p class="note">${T.invNoMatch}</p>`}
@@ -545,7 +632,7 @@ const T=t(),tf=num(S.tf)||30;
 box.innerHTML=menuData.dishes.map((x,i)=>{const{items,missing}=toItems(x.ing),c=costOf(items);
 return`<div class="dish"><h3>${esc(x.name)}</h3><p class="note" style="margin:4px 0">${esc(x.why)}</p>
 <ul>${items.map(it=>`<li>${esc(it.n)} · ${esc(it.q)} g${it.pr?'':' <span class="note">(?)</span>'}</li>`).join('')}</ul>
-<div class="row" style="align-items:center"><span>${T.menCost}: <b>${fe2.format(c)}</b>${missing?`<span class="note">${T.menMiss(missing)}</span>`:''} · ${T.menRec(fp(tf))}: <b>${fe2.format(c/(tf/100)*1.1)}</b></span>
+<div class="row" style="align-items:center"><span>${T.menCost}: <b>${fe2.format(c)}</b>${missing?`<span class="note">${T.menMiss(missing)}</span>`:''} · ${T.menRec(fp(tf))}: <b>${fe2.format(c/(tf/100)*(1+CTY[S.cfg.c].vat/100))}</b></span>
 <button class="add" style="margin:0" data-madd="${i}"${x.added?' disabled':''}>${x.added?T.menAdded:T.menAdd}</button></div></div>`}).join('')
 +(menuData.tips.length?`<div class="dish"><h3>${T.menTips}</h3><ul>${menuData.tips.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>`:'')}
 
@@ -553,8 +640,76 @@ $('#menGo').addEventListener('click',suggestMenu);
 $('#menRes').addEventListener('click',e=>{const b=e.target.closest('[data-madd]');if(!b)return;const x=menuData.dishes[+b.dataset.madd];
 addRecipe(x.name,toItems(x.ing).items);x.added=true;renderMenu()});
 
-const views=['analiza','costuri','retete','ai','date'];
-function show(){const h=location.hash.slice(1),v=views.includes(h)?h:'analiza';views.forEach(x=>{$('#'+x).hidden=x!==v;$(`nav a[href="#${x}"]`).setAttribute('aria-current',x===v?'page':'false')})}
+// ---- localuri: schimbare, nou, redenumire, țară, ștergere
+function switchVenue(id){save();P.cur=id;saveP();loadS();invData=null;menuData=null;renderAll()}
+function addVenue(){save();const id=newId(),n=P.list.length+1;P.list.push({id,name:t().venNewName(n)});P.cur=id;saveP();LS.set(pkey(id),blank(S.cfg.c));loadS();renderAll()}
+$('#prof').addEventListener('change',e=>switchVenue(e.target.value));
+$('#pNew').addEventListener('click',()=>{addVenue();location.hash='#date';setTimeout(()=>{$('#pName').focus();$('#pName').select()},50)});
+$('#pNew2').addEventListener('click',()=>{addVenue();$('#pName').focus();$('#pName').select()});
+$('#pName').addEventListener('input',e=>{const v=P.list.find(x=>x.id===P.cur);if(!v)return;v.name=e.target.value.trim()||t().venDefault;saveP();
+const o=$(`#prof option[value="${P.cur}"]`);if(o)o.textContent=v.name});
+$('#pCty').addEventListener('change',e=>{S.cfg.c=e.target.value;setFmt();save();renderForm();renderRecipes();renderTop();renderInv();renderMenu()});
+let armV=0;$('#pDel').addEventListener('click',e=>{const T=t();
+if(P.list.length<2){$('#pMsg').textContent=T.venLast;return}
+if(!armV){armV=1;e.target.textContent=T.venDel2;return}
+armV=0;e.target.textContent=T.venDel;LS.del(pkey(P.cur));P.list=P.list.filter(x=>x.id!==P.cur);P.cur=P.list[0].id;saveP();loadS();renderAll()});
+
+// ---- backup ca fișier (toate localurile)
+$('#bDown').addEventListener('click',()=>{save();
+const all={app:'margo',v:2,at:new Date().toISOString(),cur:P.cur,profiles:P.list.map(x=>({id:x.id,name:x.name,data:LS.get(pkey(x.id))}))};
+const blob=new Blob([JSON.stringify(all,null,1)],{type:'application/json'}),a=document.createElement('a');
+a.href=URL.createObjectURL(blob);a.download='margo-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();
+setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)});
+$('#bFile').addEventListener('change',async e=>{const T=t(),f=e.target.files[0];if(!f)return;
+try{const d=JSON.parse(await f.text());let n=0;save();
+const put=(id,name,data)=>{if(!data||!data.m||!Array.isArray(data.r))return;if(!data.cfg||!CTY[data.cfg.c])data.cfg={c:'AT'};
+LS.set(pkey(id),data);const v=P.list.find(x=>x.id===id);if(v)v.name=name;else P.list.push({id,name});n++};
+if(d.app==='margo'&&Array.isArray(d.profiles))d.profiles.forEach(x=>put(String(x.id||newId()),String(x.name||T.venDefault),x.data));
+else if(d.m&&Array.isArray(d.r))put(newId(),T.venNewName(P.list.length+1),d);
+if(!n)throw 0;saveP();loadS();renderAll();$('#bMsg').textContent=T.bOk(n)}
+catch(x){$('#bMsg').textContent=T.bBad}
+e.target.value=''});
+
+// ---- raport pentru patron (se printează / salvează ca PDF)
+function buildReport(){const T=t(),R=T.rep,c=calc(),v=P.list.find(x=>x.id===P.cur);
+const fix=c.cats.filter(x=>!x.sum&&x.x>0).sort((a,b)=>b.x-a.x);
+const all=S.r.map(r=>({r,k:rc(r)})).sort((a,b)=>b.k.mg*b.k.sold-a.k.mg*a.k.sold);
+const rs=all.filter(x=>x.k.sold>0),tc=rs.reduce((a,x)=>a+x.k.cost*x.k.sold,0),tn=rs.reduce((a,x)=>a+x.k.net*x.k.sold,0),th=tn>0?tc/tn*100:NaN;
+return`<div class="hd"><div><h1>${R.title}</h1><div>${R.for}: <b>${esc(v?v.name:'')}</b></div></div><div>${R.date}: ${new Date().toLocaleDateString(CTY[S.cfg.c].loc)}<br><b>Margo</b></div></div>
+<div class="kpi"><div>${T.leakLab}<b>${fe.format(c.leak)}${T.perMo}</b>${c.leak>0?T.perYear(fe.format(c.leak*12)):''}</div><div>${T.profit}<b>${fe.format(c.profit)}</b>${fp(c.V?c.profit/c.V*100:NaN)}</div><div>${T.foodReal}<b>${fp(c.by('food').p)}</b>${isFinite(th)?T.thTh+': '+fp(th):''}</div></div>
+<h2>${T.hAn}</h2><table><thead><tr><th>${R.cat}</th><th class="n">${R.val}</th><th class="n">${R.sh}</th><th class="n">${R.ref}</th><th>&nbsp;</th></tr></thead><tbody>
+${c.cats.map(x=>`<tr><td>${T.cn[x.k]}</td><td class="n">${fe.format(x.v)}</td><td class="n">${fp(x.p)}</td><td class="n">${x.lo?x.lo+'–'+x.hi:T.under+' '+x.hi} %</td><td class="${x.s}">${R.st[x.s]}</td></tr>`).join('')}</tbody></table>
+${fix.length?`<h2>${R.fix}</h2>${fix.map(x=>`<p style="margin:6px 0 2px"><b>${T.cn[x.k]}: +${fe.format(x.x)}${T.perMo}</b></p><ul style="margin:0 0 6px">${T.T[x.k].slice(0,3).map(s=>`<li>${s}</li>`).join('')}</ul>`).join('')}`:`<h2>${T.allOk}</h2><p>${T.allOkP}</p>`}
+<h2>${R.rec}</h2>${all.length?`<table><thead><tr><th>${T.mh[0]}</th><th class="n">${T.cpp}</th><th class="n">${T.fc}</th><th class="n">${R.price}</th><th class="n">${R.recp}</th><th>${T.mh[5]}</th></tr></thead><tbody>
+${all.map(({r,k})=>`<tr><td>${esc(r.n)}</td><td class="n">${fe2.format(k.cost)}</td><td class="n ${st(k.fc)}">${fp(k.fc)}</td><td class="n">${num(r.p)?fe2.format(num(r.p)):'–'}</td><td class="n">${fe2.format(k.rec)}</td><td>${verdict(k,all)}</td></tr>`).join('')}</tbody></table>`:`<p>${R.none}</p>`}
+<p class="ft">${R.ft} · roadaos.github.io/foodcost</p>`}
+function verdict(k,all){const T=t(),sold=all.map(x=>x.k).filter(x=>x.sold>0),n=sold.length,ts=sold.reduce((a,x)=>a+x.sold,0),am=ts?sold.reduce((a,x)=>a+x.mg*x.sold,0)/ts:0;
+if(!n||!k.sold)return'–';const pop=k.sold>=.7*ts/n,pro=k.mg>=am;return T.vd[pop&&pro?0:pop?1:pro?2:3]}
+$('#repBtn').addEventListener('click',()=>{$('#report').innerHTML=buildReport();const v=P.list.find(x=>x.id===P.cur),old=document.title;
+document.title='Margo – '+(v?v.name:'')+' – '+new Date().toISOString().slice(0,10);window.print();setTimeout(()=>{document.title=old},500)});
+
+// ---- Impressum și confidențialitate (de completat datele din [paranteze])
+const LG={
+de:`<h3>Impressum</h3><p>[Vor- und Nachname]<br>[Adresse]<br>E-Mail: [E-Mail]<br>Unternehmensgegenstand: [Gewerbe]<br>UID: [falls vorhanden] · Gewerbebehörde: [Bezirkshauptmannschaft]<br>Mitglied der Wirtschaftskammer Oberösterreich</p>
+<h3>Datenschutz</h3><p>Margo speichert Ihre Daten (Rezepte, Kosten, Betriebe) nur im Browser dieses Geräts. Es gibt kein Benutzerkonto und kein Tracking.</p>
+<p>Nur wenn Sie eine KI-Funktion nutzen (Rezept aus Text, Rechnung lesen, Tagesmenü), werden der eingegebene Text bzw. das Rechnungsfoto an Anthropic (Claude) zur Verarbeitung gesendet – direkt mit Ihrem eigenen API-Schlüssel oder über den Margo-Server mit Zugangscode. Rechnungen können Namen und Adressen enthalten: übermitteln Sie nur, was nötig ist.</p>
+<p>Die App wird über GitHub Pages bereitgestellt; dabei verarbeitet GitHub technisch notwendige Zugriffsdaten (z. B. IP-Adresse). Schriften werden über Bunny Fonts (EU) geladen, ohne Cookies.</p>
+<p>Verantwortlich und Kontakt für Auskunft, Berichtigung und Löschung: siehe Impressum. Beschwerden: Österreichische Datenschutzbehörde.</p>`,
+en:`<h3>Legal notice</h3><p>[First and last name]<br>[Address]<br>Email: [email]<br>Business: [trade licence]<br>VAT ID: [if any]</p>
+<h3>Privacy</h3><p>Margo stores your data (recipes, costs, venues) only in this device’s browser. There is no user account and no tracking.</p>
+<p>Only when you use an AI feature (recipe from text, read invoice, daily menu) is the text or invoice photo you provide sent to Anthropic (Claude) for processing – directly with your own API key, or via the Margo server with an access code. Invoices can contain names and addresses: only send what is needed.</p>
+<p>The app is served via GitHub Pages, which processes technically necessary access data (e.g. IP address). Fonts are loaded from Bunny Fonts (EU), without cookies.</p>
+<p>Controller and contact for access, correction and deletion: see legal notice.</p>`,
+ro:`<h3>Impressum</h3><p>[Nume și prenume]<br>[Adresă]<br>E-mail: [e-mail]<br>Activitate: [Gewerbe]<br>UID: [dacă există]</p>
+<h3>Confidențialitate</h3><p>Margo păstrează datele tale (rețete, costuri, localuri) doar în browserul acestui dispozitiv. Nu există cont de utilizator și nici urmărire (tracking).</p>
+<p>Doar când folosești o funcție AI (rețetă din text, citire factură, meniul zilei), textul sau poza facturii sunt trimise la Anthropic (Claude) pentru prelucrare – direct cu cheia ta API sau prin serverul Margo, cu cod de acces. Facturile pot conține nume și adrese: trimite doar ce e necesar.</p>
+<p>Aplicația e găzduită pe GitHub Pages, care prelucrează datele tehnice necesare (de ex. adresa IP). Fonturile se încarcă de la Bunny Fonts (UE), fără cookie-uri.</p>
+<p>Operator și contact pentru acces, corectare și ștergere: vezi Impressum.</p>`};
+function renderLegal(){$('#lgBody').innerHTML=LG[lang]}
+
+const views=['analiza','costuri','retete','ai','date','legal'];
+function show(){const h=location.hash.slice(1),v=views.includes(h)?h:'analiza';views.forEach(x=>{$('#'+x).hidden=x!==v;$(`nav a[href="#${x}"]`)?.setAttribute('aria-current',x===v?'page':'false')});
+const a=$(`nav a[href="#${v}"]`);if(a){const n=$('nav.tabs');n.scrollTo({left:Math.max(0,a.offsetLeft-16),behavior:'smooth'})}}
 addEventListener('hashchange',show);
 renderAll();show();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

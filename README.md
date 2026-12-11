@@ -7,7 +7,7 @@ Aplicație web (PWA) în germană, engleză și română: https://roadaos.github
 - **Rețete**: cost pe porție, food cost %, marjă, preț recomandat, analiza meniului (vedete / de scos).
 - **Mai multe localuri**: fiecare restaurant cu datele lui; țară și monedă pe local (EUR / RON, TVA implicit).
 - **Raport PDF** pentru patron (butonul din Analiză → „Salvează ca PDF”).
-- **Inventar**: stoc pe produs, împărțit pe Bucătărie și Bar, cu − / +, stoc minim cu listă „de comandat”, marfă primită pe rânduri (nume; cantitate; unitate) sau citită de AI din poză (Lieferschein, factură, listă scrisă de mână), istoric și listă de inventar de printat; stocul trece direct în „meniul zilei”.
+- **Inventar**: stoc pe produs, împărțit pe Bucătărie și Bar, cu − / +, stoc minim cu listă „de comandat”, marfă primită pe rânduri (nume; cantitate; unitate) sau citită de AI din poză (Lieferschein, factură, listă scrisă de mână), istoric și listă de inventar de printat; vânzările din casa de marcat (CSV sau poză cu Z-Bericht) se scad din stoc după ce legi o dată fiecare articol; stocul trece direct în „meniul zilei”.
 - **Asistent AI**: rețetă din text, factură citită din poză/PDF, meniul zilei din stoc.
 - **Backup** ca fișier (toate localurile) și restaurare.
 - Datele stau doar pe dispozitiv; fără cont, fără tracking.

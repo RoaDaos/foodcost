@@ -114,6 +114,10 @@ select{font:16px Barlow,sans-serif;color:var(--ink);background:var(--paper);bord
 .pr input[type=checkbox]{width:24px;height:24px;min-height:0}.pr small{display:block;font-size:12px;color:var(--mute);margin-top:2px}.pr small.nw{color:var(--gold)}
 .pr input:not([type=checkbox]),.pr select{min-height:40px;padding:6px 8px}.pr input[data-f=q]{text-align:right}
 @media(max-width:600px){.pr{grid-template-columns:32px minmax(0,1fr) minmax(0,1fr)}.pr>div{grid-column:2/-1}.pr input[data-f=q]{grid-column:2}.pr select[data-f=c]{grid-column:2/-1}}
+.kr{border-top:1px solid var(--line);padding:12px 0}.kh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.kh span{white-space:nowrap;font-weight:600}
+.kr small{display:block;font-size:12px;margin:2px 0 6px}.kr small.nw{color:var(--gold)}.kr small.ok{color:var(--ok)}
+.kp{display:grid;grid-template-columns:minmax(0,1fr) 8em 44px;gap:8px;align-items:center;margin-top:6px}.kp .in{margin:0}.kp select{min-height:44px}
+@media(max-width:600px){.kp{grid-template-columns:minmax(0,1fr) 44px}.kp .in{grid-column:1;grid-row:2}}
 .dish{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.dish ul{margin:8px 0;padding-left:20px}
 @media(max-width:600px){.it{grid-template-columns:36px minmax(0,1fr) 6.5em}.it select{grid-column:2/-1}}
 pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
@@ -244,6 +248,14 @@ button.pri{background:var(--red);border-color:var(--red);color:#fff}
 <div class="row"><button class="pri" id="iPGo" data-t="iPGo"></button></div>
 <p id="iPMsg" class="note" aria-live="polite"></p>
 <div id="iPRes"></div>
+</div>
+<div class="card">
+<div class="chead"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M7 9V4h10v5M7 14h2M11 14h2M15 14h2M7 17h10"/></svg></span><h3 id="kH" data-t="kH"></h3></div>
+<p class="note" data-t="kHelp"></p>
+<input id="kF" type="file" accept=".csv,.txt,text/csv,text/plain,image/*,application/pdf" multiple aria-labelledby="kH">
+<div class="row"><button class="pri" id="kGo" data-t="kGo"></button></div>
+<p id="kMsg" class="note" aria-live="polite"></p>
+<div id="kRes"></div>
 </div>
 <h3 data-t="iLogH" style="margin:24px 0 8px"></h3>
 <div id="iLog"></div>
@@ -421,6 +433,9 @@ iRecvH:'Wareneingang',iRecvHelp:'Eine Zeile pro Artikel: Name; Menge; Einheit. V
 iRecvGo:'Zum Bestand buchen',iRecvDone:(a,b)=>a+' Artikel aufgestockt, '+b+' neu angelegt.',iRecvBad:n=>' Nicht erkannte Zeilen: '+n+'.',iRecvEmpty:'Bitte zuerst Zeilen eingeben.',
 iLogH:'Letzte Bewegungen',iLogNone:'Noch keine Bewegungen.',iPrint:'Inventurliste drucken / PDF',iRepT:'Inventurliste',iCount:'Gezählt',iChk:'Geprüft von',iSig:'Unterschrift',
 iDel:'Löschen',iDel2:'Nochmals tippen',iToMenu:'Aus dem Inventar übernehmen',iToMenuNone:'Im Inventar ist nichts auf Lager.',
+kH:'Verkäufe aus der Kassa',kHelp:'Am Tagesende den Artikelbericht der Kassa als CSV exportieren oder den Z-Bericht fotografieren. Margo zieht die verkaufte Ware vom Bestand ab. Jeden Kassa-Artikel verknüpfen Sie nur einmal; danach geht es automatisch.',kGo:'Bericht lesen',kWait:'Lese den Bericht …',kNoF:'Bitte zuerst eine Datei oder ein Foto wählen.',kNone:'Im Bericht wurden keine verkauften Artikel gefunden.',
+kSold:'verkauft',kPick:'– Inventar-Artikel wählen –',kPer:'Menge pro Verkauf',kPerNote:'Menge pro Verkauf in der Einheit des Inventar-Artikels: z. B. 1 Dose pro Cola, 0,125 l Wein pro Spritzer.',kAddPart:'+ Zutat',kSkip:'Nicht abziehen (z. B. Speisen ohne Inventar)',kNew:'neu – einmal verknüpfen',kSaved:'verknüpft',
+kApply:'Vom Bestand abziehen',kDone:(n,m)=>n+' Kassa-Artikel abgezogen'+(m?', '+m+' ohne Verknüpfung übersprungen':'')+'.',kDup:'Dieser Bericht wurde schon gebucht. Nochmals tippen, um ihn trotzdem abzuziehen.',
 iAll:'Alle',iCat:'Bereich',CAT:{k:'Küche',b:'Bar'},iPH:'Oder aus einem Foto',iPHelp:'Foto vom Lieferschein, von der Rechnung oder von einer handgeschriebenen Liste. Die KI liest Artikel und Mengen; Sie prüfen und buchen.',iPGo:'Foto lesen',iPWait:'Lese das Foto … (10–30 Sekunden)',iPNoF:'Bitte zuerst ein Foto auswählen.',iPNoKey:'Tragen Sie zuerst im Tab KI-Assistent den API-Schlüssel oder Zugangscode ein.',
 iPNone:'Auf dem Foto wurden keine Artikel erkannt.',iPCheck:'Mengen und Namen prüfen, dann buchen.',iPTo:n=>'→ zu „'+n+'“',iPNew:'neuer Artikel',iPApply:'Zum Bestand buchen',
 iShare:'Einkaufsliste senden',iShareT:'Einkaufsliste',iShareH:'Nachbestellen',iCopied:'Liste kopiert – jetzt in WhatsApp, SMS oder E-Mail einfügen.',iHave:'vorhanden',
@@ -435,6 +450,9 @@ iRecvH:'Goods received',iRecvHelp:'One line per item: name; quantity; unit. Exis
 iRecvGo:'Add to stock',iRecvDone:(a,b)=>a+' item(s) topped up, '+b+' new.',iRecvBad:n=>' Lines not understood: '+n+'.',iRecvEmpty:'Enter some lines first.',
 iLogH:'Recent movements',iLogNone:'No movements yet.',iPrint:'Print stock list / PDF',iRepT:'Stock list',iCount:'Counted',iChk:'Checked by',iSig:'Signature',
 iDel:'Delete',iDel2:'Tap again',iToMenu:'Take from stock',iToMenuNone:'Nothing is in stock yet.',
+kH:'Sales from the till',kHelp:'At the end of the day, export the till’s item report as CSV or take a photo of the Z report. Margo takes what was sold out of stock. You link each till item only once; after that it’s automatic.',kGo:'Read report',kWait:'Reading the report …',kNoF:'Choose a file or photo first.',kNone:'No sold items found in the report.',
+kSold:'sold',kPick:'– choose stock item –',kPer:'Amount per sale',kPerNote:'Amount per sale in the stock item’s unit: e.g. 1 can per Coke, 0.125 l wine per spritzer.',kAddPart:'+ Ingredient',kSkip:'Don’t take out of stock (e.g. dishes without stock items)',kNew:'new – link it once',kSaved:'linked',
+kApply:'Take out of stock',kDone:(n,m)=>n+' till item(s) taken out of stock'+(m?', '+m+' skipped (not linked)':'')+'.',kDup:'This report was already booked. Tap again to take it out of stock anyway.',
 iAll:'All',iCat:'Section',CAT:{k:'Kitchen',b:'Bar'},iPH:'Or from a photo',iPHelp:'A photo of the delivery note, invoice or a handwritten list. The AI reads items and quantities; you check them and book.',iPGo:'Read photo',iPWait:'Reading the photo … (10–30 seconds)',iPNoF:'Choose a photo first.',iPNoKey:'First enter your API key or access code in the AI assistant tab.',
 iPNone:'No items found in the photo.',iPCheck:'Check quantities and names, then book.',iPTo:n=>'→ into “'+n+'”',iPNew:'new item',iPApply:'Add to stock',
 iShare:'Send shopping list',iShareT:'Shopping list',iShareH:'To reorder',iCopied:'List copied – paste it into WhatsApp, SMS or email.',iHave:'in stock',
@@ -449,6 +467,9 @@ iRecvH:'Marfă primită',iRecvHelp:'Câte un rând pe produs: nume; cantitate; u
 iRecvGo:'Adaugă în stoc',iRecvDone:(a,b)=>a+' produse completate, '+b+' noi.',iRecvBad:n=>' Rânduri neînțelese: '+n+'.',iRecvEmpty:'Scrie întâi rândurile.',
 iLogH:'Ultimele mișcări',iLogNone:'Încă nu sunt mișcări.',iPrint:'Printează lista de inventar / PDF',iRepT:'Listă de inventar',iCount:'Numărat',iChk:'Verificat de',iSig:'Semnătură',
 iDel:'Șterge',iDel2:'Apasă din nou',iToMenu:'Preia din inventar',iToMenuNone:'Nu ai nimic pe stoc în inventar.',
+kH:'Vânzări din casa de marcat',kHelp:'La sfârșitul zilei exporți raportul de articole din casă ca CSV sau faci poză la Z-Bericht. Margo scade din stoc ce s-a vândut. Fiecare articol de pe casă îl legi o singură dată, apoi merge automat.',kGo:'Citește raportul',kWait:'Citesc raportul …',kNoF:'Alege întâi un fișier sau o poză.',kNone:'N-am găsit articole vândute în raport.',
+kSold:'vândute',kPick:'– alege produsul din inventar –',kPer:'Cantitate pe vânzare',kPerNote:'Cantitatea pe vânzare e în unitatea produsului din inventar: de ex. 1 doză la o Cola, 0,125 l vin la un Spritzer.',kAddPart:'+ Ingredient',kSkip:'Nu scădea din stoc (de ex. mâncăruri fără produse în inventar)',kNew:'nou – leagă-l o dată',kSaved:'legat',
+kApply:'Scade din stoc',kDone:(n,m)=>n+' articole de pe casă scăzute din stoc'+(m?', '+m+' sărite (nelegate)':'')+'.',kDup:'Raportul ăsta a fost deja scăzut. Apasă din nou dacă vrei totuși să-l scazi.',
 iAll:'Toate',iCat:'Secțiune',CAT:{k:'Bucătărie',b:'Bar'},iPH:'Sau dintr-o poză',iPHelp:'Poză cu Lieferschein-ul, factura sau o listă scrisă de mână. AI-ul citește produsele și cantitățile, tu verifici și le adaugi.',iPGo:'Citește poza',iPWait:'Citesc poza … (10–30 de secunde)',iPNoF:'Alege întâi o poză.',iPNoKey:'Pune întâi cheia API sau codul de acces în tab-ul Asistent AI.',
 iPNone:'N-am găsit produse în poză.',iPCheck:'Verifică cantitățile și numele, apoi adaugă.',iPTo:n=>'→ la „'+n+'”',iPNew:'produs nou',iPApply:'Adaugă în stoc',
 iShare:'Trimite lista de cumpărături',iShareT:'Listă de cumpărături',iShareH:'De comandat',iCopied:'Lista e copiată: lipește-o acum în WhatsApp, SMS sau e-mail.',iHave:'pe stoc',
@@ -553,7 +574,7 @@ function renderVenues(){$('#prof').innerHTML=P.list.map(x=>`<option value="${x.i
 $('#prof').setAttribute('aria-label',t().venue);
 const cur=P.list.find(x=>x.id===P.cur);$('#pName').value=cur?cur.name:'';
 $('#pCty').innerHTML=Object.entries(CTY).map(([k,c])=>`<option value="${k}"${k===S.cfg.c?' selected':''}>${esc(c.n)} · ${c.cur}</option>`).join('')}
-function renderAll(){renderStatic();renderForm();renderRecipes();renderTop();renderUnits();renderStock();renderPhoto()}
+function renderAll(){renderStatic();renderForm();renderRecipes();renderTop();renderUnits();renderStock();renderPhoto();renderKassa()}
 
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('margo-lang',lang)}catch(e){}renderAll()}));
 $('#mform').addEventListener('input',e=>{const k=e.target.dataset.m;if(!k)return;S.m[k]=e.target.value;save();renderTop()});
@@ -926,6 +947,69 @@ $('#iPRes').addEventListener('click',e=>{if(e.target.id!=='iPApply')return;const
 ipData.filter(x=>x.use&&x.n&&x.q>0).forEach(x=>{const i=invFind(x.to||x.n);
 if(i>=0){invSet(i,num(S.inv[i].q)+x.q);up++}else{S.inv.push({n:x.n,u:x.u,c:x.c,q:String(x.q),min:''});invLog(x.n,x.q);nw++}});
 save();ipData=null;$('#iPF').value='';renderPhoto();$('#iPMsg').textContent=T.iRecvDone(up,nw);renderStock()});
+
+// ---- Vânzări din casa de marcat: raport CSV sau poză cu Z-Bericht -> se scade din stoc
+// S.pmap: articol casă (lowercase) -> {parts:[{to:produs inventar, q:cantitate pe vânzare}], skip}
+let kData=null,kArm='';
+const kOk=()=>{invOk();if(!S.pmap||typeof S.pmap!=='object')S.pmap={};if(!Array.isArray(S.pimp))S.pimp=[]};
+function csvRows(txt){const L=txt.replace(/\r/g,'').split('\n').filter(l=>l.trim());if(!L.length)return[];
+const h=L[0],d=[';','\t',','].sort((a,b)=>h.split(b).length-h.split(a).length)[0];
+const split=l=>{const o=[];let c='',q=false;for(const ch of l){if(ch==='"'){q=!q;continue}if(ch===d&&!q){o.push(c.trim());c=''}else c+=ch}o.push(c.trim());return o};
+return L.map(split)}
+function csvItems(txt){const R=csvRows(txt);if(R.length<2)return null;
+const H=R[0].map(x=>x.toLowerCase());
+const ni=H.findIndex(x=>/artikel|produkt|bezeichnung|name|item|product|denumire|produs/.test(x)&&!/nr|id|nummer|gruppe|group|kategorie|categ/.test(x));
+const qi=H.findIndex(x=>/menge|anzahl|stück|stueck|stk|qty|quantity|count|verkauft|sold|cantitate|buc/.test(x)&&!/preis|price|pre[tț]|betrag|summe|total|eur/.test(x));
+if(ni<0||qi<0)return null;
+const m=new Map();R.slice(1).forEach(r=>{const n=(r[ni]||'').trim(),q=num(r[qi]);if(!n||!q)return;const k=n.toLowerCase(),o=m.get(k);if(o)o.qty+=q;else m.set(k,{n,qty:q})});
+return[...m.values()]}
+async function fileText(f){const b=await f.arrayBuffer();let t=new TextDecoder('utf-8').decode(b);if(t.includes('�'))t=new TextDecoder('windows-1252').decode(b);return t}
+const kPrompt=`This is an end-of-day sales report from a restaurant till in Austria (Z-Bericht, Artikelbericht, Tagesabschluss or an export). List every article that was sold and how many. Reply with ONLY JSON, no other text:
+{"items":[{"name":"<article exactly as written on the report>","qty":<number sold>}]}
+Rules: skip totals, payment types (Bar, Karte), tax lines, tips and category sums; subtract cancellations (Storno) from their article.`;
+// sugestie: produsul din inventar al cărui nume apare în numele articolului de pe casă
+function kGuess(n){const a=n.toLowerCase();let best=null;S.inv.forEach(x=>{const b=x.n.toLowerCase().replace(/\(.*?\)/g,'').trim();if(b.length>2&&(a.includes(b)||b.includes(a))&&(!best||b.length>best.l))best={to:x.n,l:b.length}});return best?[{to:best.to,q:'1'}]:[]}
+async function readKassa(){kOk();const T=t(),files=[...$('#kF').files],msg=$('#kMsg');
+if(!files.length){msg.textContent=T.kNoF;return}
+const btn=$('#kGo');btn.disabled=true;msg.textContent=T.kWait;kData=null;kArm='';renderKassa();
+try{let items=[];const csv=files.filter(f=>/csv|text|excel/.test(f.type)||/\.(csv|txt)$/i.test(f.name)),other=files.filter(f=>!csv.includes(f));
+const texts=[];for(const f of csv){const tx=await fileText(f),it=csvItems(tx);if(it)items.push(...it);else texts.push(tx.slice(0,15000))}
+if(other.length||texts.length){if(!aiKey())throw new Error(T.iPNoKey);
+const blocks=[...await Promise.all(other.slice(0,10).map(fileBlock)),...texts.map(x=>({type:'text',text:x}))];
+const d=await aiCall([...blocks,{type:'text',text:kPrompt}],AI_VISION,4000);items.push(...(d.items||[]).filter(x=>x&&x.name).map(x=>({n:String(x.name).trim(),qty:num(x.qty)})))}
+const m=new Map();items.forEach(x=>{if(!x.qty)return;const k=x.n.toLowerCase(),o=m.get(k);if(o)o.qty+=x.qty;else m.set(k,{n:x.n,qty:x.qty})});
+kData=[...m.values()].map(x=>{const k=x.n.toLowerCase(),s=S.pmap[k];return{n:x.n,k,qty:r3(x.qty),parts:s?s.parts.map(p=>({...p})):kGuess(x.n),skip:!!(s&&s.skip),known:!!s}});
+kData.sort((a,b)=>(a.known-b.known)||a.n.localeCompare(b.n));
+msg.textContent=kData.length?'':T.kNone;renderKassa()}
+catch(e){msg.textContent=T.aiErr(e.message||e)}
+finally{btn.disabled=false}}
+function renderKassa(){const box=$('#kRes');if(!kData||!kData.length){box.innerHTML='';return}
+const T=t(),names=[...S.inv].map(x=>x.n).sort((a,b)=>a.localeCompare(b));
+const opt=sel=>`<option value="">${T.kPick}</option>`+names.map(n=>`<option${n===sel?' selected':''}>${esc(n)}</option>`).join('');
+box.innerHTML=kData.map((x,i)=>`<div class="kr" data-k="${i}"><div class="kh"><b>${esc(x.n)}</b><span>${qf(x.qty)} × ${T.kSold}</span></div>
+<small class="${x.known?'ok':'nw'}">${x.known?T.kSaved:T.kNew}</small>
+${x.skip?'':x.parts.map((p,j)=>{const it=S.inv[invFind(p.to)];return`<div class="kp" data-j="${j}"><select data-f="to" aria-label="${T.iName}">${opt(p.to)}</select><span class="in"><input data-f="q" inputmode="decimal" value="${esc(p.q)}" aria-label="${T.kPer}"><em>${it?T.U[it.u]:''}</em></span><button class="x" data-f="del" aria-label="${T.iDel}">✕</button></div>`}).join('')+`<button class="add" data-f="add" style="margin-top:4px">${T.kAddPart}</button>`}
+<label class="chk" style="margin:8px 0 0"><input type="checkbox" data-f="skip"${x.skip?' checked':''}>${T.kSkip}</label></div>`).join('')
++`<p class="note">${T.kPerNote}</p><div class="row"><button class="pri" id="kApply">${T.kApply}</button></div>`}
+$('#kGo').addEventListener('click',readKassa);
+$('#kRes').addEventListener('change',e=>{const el=e.target,f=el.dataset.f,r=el.closest('[data-k]');if(!f||!r)return;const x=kData[+r.dataset.k],p=el.closest('[data-j]');
+if(f==='skip'){x.skip=el.checked;renderKassa();return}
+if(!p)return;const part=x.parts[+p.dataset.j];if(f==='to'){part.to=el.value;renderKassa()}else if(f==='q')part.q=el.value.trim()});
+$('#kRes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const T=t();
+if(b.id==='kApply'){applyKassa();return}
+const r=b.closest('[data-k]');if(!r)return;const x=kData[+r.dataset.k];
+if(b.dataset.f==='add')x.parts.push({to:'',q:'1'});else if(b.dataset.f==='del')x.parts.splice(+b.closest('[data-j]').dataset.j,1);else return;renderKassa()});
+function applyKassa(){kOk();const T=t(),msg=$('#kMsg');
+const sig=kData.map(x=>x.k+':'+x.qty).sort().join('|');let h=0;for(const c of sig)h=(h*31+c.charCodeAt(0))|0;const hs=String(h);
+if(S.pimp.includes(hs)&&kArm!==hs){kArm=hs;msg.textContent=T.kDup;return}
+const tot=new Map();let done=0,miss=0;
+kData.forEach(x=>{const parts=x.parts.filter(p=>p.to&&num(p.q)>0);
+S.pmap[x.k]={parts:x.parts.filter(p=>p.to).map(p=>({to:p.to,q:String(num(p.q))})),skip:x.skip};
+if(x.skip)return;if(!parts.length){miss++;return}done++;
+parts.forEach(p=>{const i=invFind(p.to);if(i<0)return;tot.set(i,(tot.get(i)||0)+x.qty*num(p.q))})});
+tot.forEach((v,i)=>invSet(i,num(S.inv[i].q)-v));
+S.pimp.unshift(hs);if(S.pimp.length>60)S.pimp.length=60;
+save();kData=null;kArm='';$('#kF').value='';renderKassa();msg.textContent=T.kDone(done,miss);renderStock()}
 
 // ---- Impressum și confidențialitate (de completat datele din [paranteze])
 const LG={

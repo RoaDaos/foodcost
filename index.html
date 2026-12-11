@@ -95,6 +95,18 @@ textarea{min-height:140px;font-size:14px}
 .it small{display:block;color:var(--mute);font-size:12px}
 select{font:16px Barlow,sans-serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 8px;width:100%;min-height:44px}
 .chk{display:flex;gap:10px;align-items:center;margin:14px 0}.chk input{width:24px;height:24px;min-height:0;flex:none}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.sk b{display:block;font-size:17px}.sk.low b{color:var(--red)}
+.skm{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);margin-top:4px}
+.skm input{width:5.5em;min-height:36px;padding:4px 8px;text-align:right;font-size:14px}
+.skq{display:flex;gap:6px;align-items:center}.skq .in{width:9em;margin:0}.skq .in input{font-weight:600}
+.skq button{width:44px;padding:0;font-size:22px;line-height:1}
+.sk.low .skq .in{border-color:var(--red)}
+#iSearch{margin:8px 0 4px}
+.ilow{margin:6px 0 0;padding-left:20px}.ilow li{margin:3px 0}
+.ilog td{padding:6px 8px;font-size:14px}.ilog .up{color:var(--ok)}.ilog .dn{color:var(--red)}
+@media(max-width:600px){.sk{grid-template-columns:minmax(0,1fr) 44px}.skq{grid-column:1/-1;grid-row:2}.skq .in{flex:1;width:auto}}
 .dish{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.dish ul{margin:8px 0;padding-left:20px}
 @media(max-width:600px){.it{grid-template-columns:36px minmax(0,1fr) 6.5em}.it select{grid-column:2/-1}}
 pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
@@ -159,7 +171,7 @@ button.pri{background:var(--red);border-color:var(--red);color:#fff}
 </div></header>
 <section class="band hero" id="hero" aria-live="polite"></section>
 <nav class="tabs" aria-label="Menu">
-<a href="#analiza" data-t="tA"></a><a href="#costuri" data-t="tC"></a><a href="#retete" data-t="tR"></a><a href="#ai" data-t="tAI"></a><a href="#date" data-t="tD"></a>
+<a href="#analiza" data-t="tA"></a><a href="#costuri" data-t="tC"></a><a href="#retete" data-t="tR"></a><a href="#inventar" data-t="tI"></a><a href="#ai" data-t="tAI"></a><a href="#date" data-t="tD"></a>
 </nav>
 <main>
 <section class="band" id="analiza"><div class="wrap">
@@ -194,6 +206,33 @@ button.pri{background:var(--red);border-color:var(--red);color:#fff}
 </div>
 <p id="aiDone" class="note" aria-live="polite"></p>
 </div></section>
+<section class="band" id="inventar" hidden><div class="wrap form">
+<div class="row" style="justify-content:space-between;align-items:center;margin:0 0 8px"><h2 data-t="hInv" style="margin:0"></h2><button class="ghost" id="iPrint" data-t="iPrint"></button></div>
+<p class="note" style="margin-top:0" data-t="invNote"></p>
+<div class="card" id="iLow" aria-live="polite"></div>
+<input id="iSearch" type="search" autocomplete="off">
+<div id="iList"></div>
+<div class="card" style="margin-top:24px">
+<h3 data-t="iAddH" style="margin-bottom:10px"></h3>
+<div class="grid4">
+<label for="iN"><span data-t="iName"></span><input id="iN" autocomplete="off"></label>
+<label for="iQ"><span data-t="iQty"></span><input id="iQ" inputmode="decimal"></label>
+<label for="iU"><span data-t="iUnit"></span><select id="iU"></select></label>
+<label for="iM"><span data-t="iMin"></span><input id="iM" inputmode="decimal"></label>
+</div>
+<div class="row"><button class="pri" id="iAdd" data-t="iAdd"></button></div>
+<p id="iAddMsg" class="note" aria-live="polite"></p>
+</div>
+<div class="card">
+<h3 id="iRH" data-t="iRecvH" style="margin-bottom:6px"></h3>
+<p class="note" data-t="iRecvHelp"></p>
+<textarea id="iR" aria-labelledby="iRH"></textarea>
+<div class="row"><button class="pri" id="iRecv" data-t="iRecvGo"></button></div>
+<p id="iRecvMsg" class="note" aria-live="polite"></p>
+</div>
+<h3 data-t="iLogH" style="margin:24px 0 8px"></h3>
+<div id="iLog"></div>
+</div></section>
 <section class="band" id="ai" hidden><div class="wrap form">
 <h2 data-t="hAI"></h2>
 <label for="aiK2"><span data-t="aiKey"></span><input id="aiK2" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-… / MARGO-…"></label>
@@ -212,6 +251,7 @@ button.pri{background:var(--red);border-color:var(--red);color:#fff}
 <p class="note" data-t="menHelp"></p>
 <label for="menT" data-t="menTL"></label>
 <textarea id="menT"></textarea>
+<div class="row" style="margin-top:6px"><button class="ghost" id="menInv" data-t="iToMenu"></button></div>
 <label for="menN" style="margin-top:12px;max-width:220px"><span data-t="menN"></span><span class="in"><input id="menN" inputmode="numeric" value="3"></span></label>
 <div class="row"><button class="pri" id="menGo" data-t="menGo"></button></div>
 <p id="menMsg" class="note" aria-live="polite"></p>
@@ -356,6 +396,36 @@ chi:['Folosește spațiul mai mult: meniul zilei la prânz, catering, evenimente
 alt:['Verifică comisioanele platformelor de livrare: pune prețuri mai mari în aplicații.','Anulează abonamentele și leasingurile nefolosite.','Compară comisioanele la terminalul de card.'],
 ris:['Ține un jurnal zilnic de risipă: ce, cât și de ce.','Fă prep-ul după prognoza de vânzări, nu din ochi.','Folosește resturile curate în meniul zilei, supe sau masa personalului.']},
 ex:[['Schnitzel de porc cu salată de cartofi',['Cotlet porc','Pesmet, făină, ou','Ulei prăjit','Salată de cartofi','Lămâie']],['Gulaș de vită cu găluște',['Pulpă vită','Ceapă','Boia, condimente','Găluște']],['Pizza Margherita',['Aluat','Sos roșii','Mozzarella','Ulei măsline, busuioc']]]}};
+// ---- texte pentru tab-ul Inventar
+const LI={
+de:{tI:'Inventar',hInv:'Lagerbestand',invNote:'Mit − und + buchen Sie Entnahmen und Zugänge. Tippen Sie auf die Zahl, um den gezählten Bestand direkt einzutragen. Rot = unter dem Mindestbestand.',
+iAddH:'Neuer Artikel',iName:'Artikel',iUnit:'Einheit',iQty:'Bestand',iMin:'Mindestbestand',iAdd:'+ Hinzufügen',iNoName:'Bitte einen Namen eingeben.',iExists:n=>'„'+n+'“ ist schon im Inventar.',iAdded:n=>'„'+n+'“ hinzugefügt.',
+iSearch:'Artikel suchen',iEmpty:'Noch keine Artikel. Fügen Sie unten einen Artikel hinzu oder buchen Sie einen ganzen Wareneingang.',iNone:'Kein Artikel gefunden.',
+iLowH:'Nachbestellen',iLowNone:'Alles über dem Mindestbestand.',iOf:'von',
+iRecvH:'Wareneingang',iRecvHelp:'Eine Zeile pro Artikel: Name; Menge; Einheit. Vorhandene Artikel werden aufgestockt, neue werden angelegt.',iRecvPh:'Pizzamehl; 500; kg\nCoca-Cola; 10x24; Dosen\nOregano; 5; Beutel',
+iRecvGo:'Zum Bestand buchen',iRecvDone:(a,b)=>a+' Artikel aufgestockt, '+b+' neu angelegt.',iRecvBad:n=>' Nicht erkannte Zeilen: '+n+'.',iRecvEmpty:'Bitte zuerst Zeilen eingeben.',
+iLogH:'Letzte Bewegungen',iLogNone:'Noch keine Bewegungen.',iPrint:'Inventurliste drucken / PDF',iRepT:'Inventurliste',iCount:'Gezählt',iChk:'Geprüft von',iSig:'Unterschrift',
+iDel:'Löschen',iDel2:'Nochmals tippen',iToMenu:'Aus dem Inventar übernehmen',iToMenuNone:'Im Inventar ist nichts auf Lager.',
+U:{kg:'kg',l:'l',pcs:'Stk.',box:'Kartons',jar:'Gläser',bag:'Beutel',can:'Dosen'}},
+en:{tI:'Stock',hInv:'Stock on hand',invNote:'Use − and + to book what goes out and what comes in. Tap the number to type in a counted amount. Red = below the minimum.',
+iAddH:'New item',iName:'Item',iUnit:'Unit',iQty:'In stock',iMin:'Minimum',iAdd:'+ Add',iNoName:'Please enter a name.',iExists:n=>'“'+n+'” is already in stock.',iAdded:n=>'“'+n+'” added.',
+iSearch:'Search items',iEmpty:'No items yet. Add one below or book a whole delivery.',iNone:'No item found.',
+iLowH:'To reorder',iLowNone:'Everything is above its minimum.',iOf:'of',
+iRecvH:'Goods received',iRecvHelp:'One line per item: name; quantity; unit. Existing items are topped up, new ones are created.',iRecvPh:'Pizza flour; 500; kg\nCoca-Cola; 10x24; cans\nOregano; 5; bags',
+iRecvGo:'Add to stock',iRecvDone:(a,b)=>a+' item(s) topped up, '+b+' new.',iRecvBad:n=>' Lines not understood: '+n+'.',iRecvEmpty:'Enter some lines first.',
+iLogH:'Recent movements',iLogNone:'No movements yet.',iPrint:'Print stock list / PDF',iRepT:'Stock list',iCount:'Counted',iChk:'Checked by',iSig:'Signature',
+iDel:'Delete',iDel2:'Tap again',iToMenu:'Take from stock',iToMenuNone:'Nothing is in stock yet.',
+U:{kg:'kg',l:'l',pcs:'pcs',box:'boxes',jar:'jars',bag:'bags',can:'cans'}},
+ro:{tI:'Inventar',hInv:'Stoc',invNote:'Cu − și + scazi ce iei și adaugi ce intră. Apasă pe număr ca să scrii direct cât ai numărat. Roșu = sub stocul minim.',
+iAddH:'Produs nou',iName:'Produs',iUnit:'Unitate',iQty:'Stoc',iMin:'Stoc minim',iAdd:'+ Adaugă',iNoName:'Scrie un nume.',iExists:n=>'„'+n+'” e deja în inventar.',iAdded:n=>'„'+n+'” a fost adăugat.',
+iSearch:'Caută produs',iEmpty:'Încă nu ai produse. Adaugă unul mai jos sau trece toată marfa primită odată.',iNone:'N-am găsit produsul.',
+iLowH:'De comandat',iLowNone:'Totul e peste stocul minim.',iOf:'din',
+iRecvH:'Marfă primită',iRecvHelp:'Câte un rând pe produs: nume; cantitate; unitate. Produsele existente se completează, cele noi se creează.',iRecvPh:'Pizzamehl; 500; kg\nCoca-Cola; 10x24; doze\nOregano; 5; pungi',
+iRecvGo:'Adaugă în stoc',iRecvDone:(a,b)=>a+' produse completate, '+b+' noi.',iRecvBad:n=>' Rânduri neînțelese: '+n+'.',iRecvEmpty:'Scrie întâi rândurile.',
+iLogH:'Ultimele mișcări',iLogNone:'Încă nu sunt mișcări.',iPrint:'Printează lista de inventar / PDF',iRepT:'Listă de inventar',iCount:'Numărat',iChk:'Verificat de',iSig:'Semnătură',
+iDel:'Șterge',iDel2:'Apasă din nou',iToMenu:'Preia din inventar',iToMenuNone:'Nu ai nimic pe stoc în inventar.',
+U:{kg:'kg',l:'l',pcs:'buc.',box:'cutii',jar:'borcane',bag:'pungi',can:'doze'}}};
+for(const k in LI)Object.assign(L[k],LI[k]);
 
 let lang='de';
 try{const s=localStorage.getItem('margo-lang');const n=(navigator.language||'').slice(0,2);lang=L[s]?s:L[n]?n:'de'}catch(e){}
@@ -370,7 +440,7 @@ r:EXN.map((d,k)=>({n:t().ex[k][0],p:d.p,t:d.t,v:d.v,i:d.i.map((x,j)=>({n:t().ex[
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const pkey=id=>'margo-p-'+id;
 const newId=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const blank=c=>({tf:'30',m:{tax:String(CTY[c]?.tax??30)},r:[],cfg:{c}});
+const blank=c=>({tf:'30',m:{tax:String(CTY[c]?.tax??30)},r:[],cfg:{c},inv:[],ilog:[]});
 let P=LS.get('margo-profiles');
 if(!P||!Array.isArray(P.list)||!P.list.length){const id=newId(),old=LS.get('foodcost1');
 P={cur:id,list:[{id,name:t().venDefault}]};LS.set(pkey(id),old&&old.m&&Array.isArray(old.r)?old:EX());LS.set('margo-profiles',P)}
@@ -448,12 +518,12 @@ $('#menu').innerHTML=rows.length?`<table class="stack"><thead><tr><th>${H[0]}</t
 function renderStatic(){const T=t();document.documentElement.lang=lang;
 document.querySelectorAll('[data-t]').forEach(e=>{const v=T[e.dataset.t];if(typeof v==='string')e.textContent=v});
 document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false'));
-$('#aiT').placeholder=T.aiPh;$('#menT').placeholder=T.menPh;renderVenues();renderLegal();renderInv();renderMenu()}
+$('#aiT').placeholder=T.aiPh;$('#menT').placeholder=T.menPh;$('#iSearch').placeholder=T.iSearch;$('#iSearch').setAttribute('aria-label',T.iSearch);$('#iR').placeholder=T.iRecvPh;renderVenues();renderLegal();renderInv();renderMenu()}
 function renderVenues(){$('#prof').innerHTML=P.list.map(x=>`<option value="${x.id}"${x.id===P.cur?' selected':''}>${esc(x.name)}</option>`).join('');
 $('#prof').setAttribute('aria-label',t().venue);
 const cur=P.list.find(x=>x.id===P.cur);$('#pName').value=cur?cur.name:'';
 $('#pCty').innerHTML=Object.entries(CTY).map(([k,c])=>`<option value="${k}"${k===S.cfg.c?' selected':''}>${esc(c.n)} · ${c.cur}</option>`).join('')}
-function renderAll(){renderStatic();renderForm();renderRecipes();renderTop()}
+function renderAll(){renderStatic();renderForm();renderRecipes();renderTop();renderUnits();renderStock()}
 
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('margo-lang',lang)}catch(e){}renderAll()}));
 $('#mform').addEventListener('input',e=>{const k=e.target.dataset.m;if(!k)return;S.m[k]=e.target.value;save();renderTop()});
@@ -648,7 +718,7 @@ $('#pNew').addEventListener('click',()=>{addVenue();location.hash='#date';setTim
 $('#pNew2').addEventListener('click',()=>{addVenue();$('#pName').focus();$('#pName').select()});
 $('#pName').addEventListener('input',e=>{const v=P.list.find(x=>x.id===P.cur);if(!v)return;v.name=e.target.value.trim()||t().venDefault;saveP();
 const o=$(`#prof option[value="${P.cur}"]`);if(o)o.textContent=v.name});
-$('#pCty').addEventListener('change',e=>{S.cfg.c=e.target.value;setFmt();save();renderForm();renderRecipes();renderTop();renderInv();renderMenu()});
+$('#pCty').addEventListener('change',e=>{S.cfg.c=e.target.value;setFmt();save();renderForm();renderRecipes();renderTop();renderInv();renderMenu();renderStock()});
 let armV=0;$('#pDel').addEventListener('click',e=>{const T=t();
 if(P.list.length<2){$('#pMsg').textContent=T.venLast;return}
 if(!armV){armV=1;e.target.textContent=T.venDel2;return}
@@ -688,6 +758,75 @@ if(!n||!k.sold)return'–';const pop=k.sold>=.7*ts/n,pro=k.mg>=am;return T.vd[po
 $('#repBtn').addEventListener('click',()=>{$('#report').innerHTML=buildReport();const v=P.list.find(x=>x.id===P.cur),old=document.title;
 document.title='Margo – '+(v?v.name:'')+' – '+new Date().toISOString().slice(0,10);window.print();setTimeout(()=>{document.title=old},500)});
 
+// ---- Inventar: stoc pe produs, − / +, stoc minim, marfă primită, istoric
+const UN=['kg','l','pcs','box','jar','bag','can'];
+const UW={kg:'kg',kilo:'kg',kilogramm:'kg',l:'l',lt:'l',ltr:'l',liter:'l',litre:'l',litri:'l',litru:'l',stk:'pcs','stück':'pcs',stueck:'pcs',pcs:'pcs',pc:'pcs',buc:'pcs','bucăți':'pcs',bucati:'pcs',
+kart:'box',karton:'box',kartons:'box',box:'box',boxes:'box',cutie:'box',cutii:'box',bax:'box',baxuri:'box',glas:'jar','gläser':'jar',glaeser:'jar',jar:'jar',jars:'jar',borcan:'jar',borcane:'jar',
+beutel:'bag',bag:'bag',bags:'bag','pungă':'bag',punga:'bag',pungi:'bag',dose:'can',dosen:'can',can:'can',cans:'can','doză':'can',doza:'can',doze:'can'};
+const invOk=()=>{if(!Array.isArray(S.inv))S.inv=[];if(!Array.isArray(S.ilog))S.ilog=[]};
+const r3=v=>Math.round(v*1000)/1000;
+const qf=v=>r3(v).toLocaleString(CTY[S.cfg.c].loc,{maximumFractionDigits:3});
+const isLow=x=>num(x.min)>0&&num(x.q)<=num(x.min);
+const invFind=n=>{const k=String(n).trim().toLowerCase();return S.inv.findIndex(x=>x.n.trim().toLowerCase()===k)};
+function invLog(n,dq){dq=r3(dq);if(!dq)return;S.ilog.unshift({d:new Date().toISOString(),n,dq});if(S.ilog.length>300)S.ilog.length=300}
+function invSet(i,q){const x=S.inv[i],nq=r3(Math.max(0,q));invLog(x.n,nq-num(x.q));x.q=String(nq)}
+let iQ='';
+function renderUnits(){const T=t(),v=$('#iU').value||'kg';$('#iU').innerHTML=UN.map(u=>`<option value="${u}"${u===v?' selected':''}>${T.U[u]}</option>`).join('')}
+function renderStock(){invOk();const T=t(),U=T.U,q=iQ.trim().toLowerCase();
+const rows=S.inv.map((x,i)=>({x,i})).filter(({x})=>!q||x.n.toLowerCase().includes(q));
+$('#iList').innerHTML=!S.inv.length?`<p class="note">${T.iEmpty}</p>`:!rows.length?`<p class="note">${T.iNone}</p>`:rows.map(({x,i})=>`<div class="sk${isLow(x)?' low':''}" data-s="${i}">
+<div><b>${esc(x.n)}</b><label class="skm"><span>${T.iMin}</span><input data-f="min" inputmode="decimal" value="${esc(x.min||'')}"><span>${U[x.u]||''}</span></label></div>
+<div class="skq"><button class="ghost" data-d="-1" aria-label="−1 ${esc(x.n)}">−</button><span class="in"><input data-f="q" inputmode="decimal" value="${esc(qf(num(x.q)))}" aria-label="${T.iQty} ${esc(x.n)}"><em>${U[x.u]||''}</em></span><button class="ghost" data-d="1" aria-label="+1 ${esc(x.n)}">+</button></div>
+<button class="x" data-del="${i}" aria-label="${T.iDel} ${esc(x.n)}">✕</button></div>`).join('');
+renderLow();renderLog()}
+function renderLow(){const T=t(),lo=S.inv.filter(isLow);
+$('#iLow').hidden=!S.inv.length;
+$('#iLow').innerHTML=`<h3>${T.iLowH}</h3>`+(lo.length?`<ul class="ilow">${lo.map(x=>`<li><b>${esc(x.n)}</b>: ${qf(num(x.q))} ${T.iOf} ${qf(num(x.min))} ${T.U[x.u]||''}</li>`).join('')}</ul>`:`<p class="note" style="margin:6px 0 0">${T.iLowNone}</p>`)}
+function renderLog(){const T=t(),L15=S.ilog.slice(0,15),loc=CTY[S.cfg.c].loc;
+$('#iLog').innerHTML=L15.length?`<table class="ilog"><tbody>${L15.map(e=>{const x=S.inv[invFind(e.n)],d=new Date(e.d);
+return`<tr><td class="note">${d.toLocaleDateString(loc,{day:'2-digit',month:'2-digit'})} ${d.toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'})}</td><td>${esc(e.n)}</td><td class="n ${e.dq>0?'up':'dn'}">${e.dq>0?'+':'−'}${qf(Math.abs(e.dq))} ${x?T.U[x.u]:''}</td></tr>`}).join('')}</tbody></table>`:`<p class="note">${T.iLogNone}</p>`}
+
+$('#iSearch').addEventListener('input',e=>{iQ=e.target.value;renderStock()});
+$('#iList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const row=b.closest('[data-s]'),i=+row.dataset.s,T=t();
+if(b.dataset.d){invSet(i,num(S.inv[i].q)+num(b.dataset.d));save();renderStock();row.isConnected||$(`[data-s="${i}"] [data-d="${b.dataset.d}"]`)?.focus();return}
+if(b.dataset.del!==undefined){if(!b.dataset.arm){b.dataset.arm='1';b.textContent='?';b.setAttribute('aria-label',T.iDel2);return}
+S.inv.splice(i,1);save();renderStock()}});
+$('#iList').addEventListener('change',e=>{const el=e.target,f=el.dataset.f,row=el.closest('[data-s]');if(!f||!row)return;const i=+row.dataset.s,x=S.inv[i];
+if(f==='q')invSet(i,num(el.value));else x.min=el.value.trim()?String(r3(Math.max(0,num(el.value)))):'';
+save();renderStock()});
+$('#iAdd').addEventListener('click',()=>{invOk();const T=t(),n=$('#iN').value.trim(),msg=$('#iAddMsg');
+if(!n){msg.textContent=T.iNoName;$('#iN').focus();return}
+if(invFind(n)>=0){msg.textContent=T.iExists(n);return}
+const q=r3(Math.max(0,num($('#iQ').value))),m=$('#iM').value.trim();
+S.inv.push({n,u:$('#iU').value||'kg',q:String(q),min:m?String(r3(Math.max(0,num(m)))):''});invLog(n,q);save();
+$('#iN').value='';$('#iQ').value='';$('#iM').value='';msg.textContent=T.iAdded(n);renderStock();$('#iN').focus()});
+// rânduri „nume; cantitate; unitate” (merge și „nume 500 kg”, „10x24”)
+function parseLine(line){let n,qs,us;const p=line.split(/[;\t|]/).map(s=>s.trim()).filter(Boolean);
+if(p.length>=2){n=p[0];qs=p[1];us=p[2]||'';const m=qs.match(/^(.*?)\s*([a-zA-ZäöüßăâîșțÄÖÜĂÂÎȘȚ.]+)$/);if(!us&&m&&/\d/.test(m[1])){qs=m[1];us=m[2]}}
+else{const m=line.match(/^(.+?)\s+(\d+(?:[.,]\d+)?(?:\s*[x×*]\s*\d+(?:[.,]\d+)?)?)\s*([^\d\s]*)\s*$/);if(!m)return null;n=m[1];qs=m[2];us=m[3]}
+const qm=String(qs).match(/^(\d+(?:[.,]\d+)?)(?:\s*[x×*]\s*(\d+(?:[.,]\d+)?))?$/);if(!n||!qm)return null;
+const q=num(qm[1])*(qm[2]?num(qm[2]):1),u=UW[String(us).toLowerCase().replace(/\.$/,'')]||(us?'pcs':'');
+return q>0?{n:n.trim(),q:r3(q),u}:null}
+$('#iRecv').addEventListener('click',()=>{invOk();const T=t(),msg=$('#iRecvMsg'),lines=$('#iR').value.split('\n').map(s=>s.trim()).filter(Boolean);
+if(!lines.length){msg.textContent=T.iRecvEmpty;$('#iR').focus();return}
+let up=0,nw=0;const bad=[];
+lines.forEach(l=>{const r=parseLine(l);if(!r){bad.push(l);return}const i=invFind(r.n);
+if(i>=0){invSet(i,num(S.inv[i].q)+r.q);up++}else{S.inv.push({n:r.n,u:r.u||'pcs',q:String(r.q),min:''});invLog(r.n,r.q);nw++}});
+save();$('#iR').value=bad.join('\n');msg.textContent=T.iRecvDone(up,nw)+(bad.length?T.iRecvBad(bad.length):'');renderStock()});
+$('#iPrint').addEventListener('click',()=>{invOk();const T=t(),R=T.rep,v=P.list.find(x=>x.id===P.cur),loc=CTY[S.cfg.c].loc;
+const all=[...S.inv].sort((a,b)=>a.n.localeCompare(b.n,loc)),lo=all.filter(isLow);
+$('#report').innerHTML=`<div class="hd"><div><h1>${T.iRepT}</h1><div>${R.for}: <b>${esc(v?v.name:'')}</b></div></div><div>${R.date}: ${new Date().toLocaleDateString(loc)}<br><b>Margo</b></div></div>
+${lo.length?`<h2>${T.iLowH}</h2><table><tbody>${lo.map(x=>`<tr><td>${esc(x.n)}</td><td class="n">${qf(num(x.q))} ${T.iOf} ${qf(num(x.min))} ${T.U[x.u]||''}</td></tr>`).join('')}</tbody></table>`:''}
+<h2>${T.hInv}</h2><table><thead><tr><th>${T.iName}</th><th class="n">${T.iQty}</th><th>${T.iUnit}</th><th class="n">${T.iMin}</th><th>${T.iCount}</th><th>✓</th></tr></thead><tbody>
+${all.map(x=>`<tr><td>${esc(x.n)}</td><td class="n">${qf(num(x.q))}</td><td>${T.U[x.u]||''}</td><td class="n">${x.min?qf(num(x.min)):''}</td><td style="width:18%"></td><td style="width:5%">☐</td></tr>`).join('')}</tbody></table>
+<p style="margin-top:28px">${T.iChk}: ______________________ &nbsp; ${T.iSig}: ______________________</p>
+<p class="ft">Margo · roadaos.github.io/foodcost</p>`;
+const old=document.title;document.title='Margo – '+T.iRepT+' – '+(v?v.name:'')+' – '+new Date().toISOString().slice(0,10);window.print();setTimeout(()=>{document.title=old},500)});
+// meniul zilei: stocul din inventar în căsuța de stoc
+$('#menInv').addEventListener('click',()=>{invOk();const T=t(),have=S.inv.filter(x=>num(x.q)>0);
+if(!have.length){$('#menMsg').textContent=T.iToMenuNone;return}
+$('#menT').value=have.map(x=>`${x.n}: ${qf(num(x.q))} ${T.U[x.u]||''}`).join('\n');$('#menMsg').textContent='';$('#menT').focus()});
+
 // ---- Impressum și confidențialitate (de completat datele din [paranteze])
 const LG={
 de:`<h3>Impressum</h3><p>[Vor- und Nachname]<br>[Adresse]<br>E-Mail: [E-Mail]<br>Unternehmensgegenstand: [Gewerbe]<br>UID: [falls vorhanden] · Gewerbebehörde: [Bezirkshauptmannschaft]<br>Mitglied der Wirtschaftskammer Oberösterreich</p>
@@ -707,7 +846,7 @@ ro:`<h3>Impressum</h3><p>[Nume și prenume]<br>[Adresă]<br>E-mail: [e-mail]<br>
 <p>Operator și contact pentru acces, corectare și ștergere: vezi Impressum.</p>`};
 function renderLegal(){$('#lgBody').innerHTML=LG[lang]}
 
-const views=['analiza','costuri','retete','ai','date','legal'];
+const views=['analiza','costuri','retete','inventar','ai','date','legal'];
 function show(){const h=location.hash.slice(1),v=views.includes(h)?h:'analiza';views.forEach(x=>{$('#'+x).hidden=x!==v;$(`nav a[href="#${x}"]`)?.setAttribute('aria-current',x===v?'page':'false')});
 const a=$(`nav a[href="#${v}"]`);if(a){const n=$('nav.tabs');n.scrollTo({left:Math.max(0,a.offsetLeft-16),behavior:'smooth'})}}
 addEventListener('hashchange',show);

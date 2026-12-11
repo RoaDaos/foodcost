@@ -107,6 +107,10 @@ select{font:16px Barlow,sans-serif;color:var(--ink);background:var(--paper);bord
 .ilow{margin:6px 0 0;padding-left:20px}.ilow li{margin:3px 0}
 .ilog td{padding:6px 8px;font-size:14px}.ilog .up{color:var(--ok)}.ilog .dn{color:var(--red)}
 @media(max-width:600px){.sk{grid-template-columns:minmax(0,1fr) 44px}.skq{grid-column:1/-1;grid-row:2}.skq .in{flex:1;width:auto}}
+.pr{display:grid;grid-template-columns:36px minmax(0,1fr) 6.5em 7.5em;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.pr input[type=checkbox]{width:24px;height:24px;min-height:0}.pr small{display:block;font-size:12px;color:var(--mute);margin-top:2px}.pr small.nw{color:var(--gold)}
+.pr input:not([type=checkbox]),.pr select{min-height:40px;padding:6px 8px}.pr input[data-f=q]{text-align:right}
+@media(max-width:600px){.pr{grid-template-columns:32px minmax(0,1fr) minmax(0,1fr)}.pr>div{grid-column:2/-1}.pr input[data-f=q]{grid-column:2}}
 .dish{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.dish ul{margin:8px 0;padding-left:20px}
 @media(max-width:600px){.it{grid-template-columns:36px minmax(0,1fr) 6.5em}.it select{grid-column:2/-1}}
 pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
@@ -229,6 +233,12 @@ button.pri{background:var(--red);border-color:var(--red);color:#fff}
 <textarea id="iR" aria-labelledby="iRH"></textarea>
 <div class="row"><button class="pri" id="iRecv" data-t="iRecvGo"></button></div>
 <p id="iRecvMsg" class="note" aria-live="polite"></p>
+<h3 id="iPH" data-t="iPH" style="margin:22px 0 6px;font-size:19px"></h3>
+<p class="note" data-t="iPHelp"></p>
+<input id="iPF" type="file" accept="image/*,application/pdf" multiple aria-labelledby="iPH">
+<div class="row"><button class="pri" id="iPGo" data-t="iPGo"></button></div>
+<p id="iPMsg" class="note" aria-live="polite"></p>
+<div id="iPRes"></div>
 </div>
 <h3 data-t="iLogH" style="margin:24px 0 8px"></h3>
 <div id="iLog"></div>
@@ -406,6 +416,8 @@ iRecvH:'Wareneingang',iRecvHelp:'Eine Zeile pro Artikel: Name; Menge; Einheit. V
 iRecvGo:'Zum Bestand buchen',iRecvDone:(a,b)=>a+' Artikel aufgestockt, '+b+' neu angelegt.',iRecvBad:n=>' Nicht erkannte Zeilen: '+n+'.',iRecvEmpty:'Bitte zuerst Zeilen eingeben.',
 iLogH:'Letzte Bewegungen',iLogNone:'Noch keine Bewegungen.',iPrint:'Inventurliste drucken / PDF',iRepT:'Inventurliste',iCount:'Gezählt',iChk:'Geprüft von',iSig:'Unterschrift',
 iDel:'Löschen',iDel2:'Nochmals tippen',iToMenu:'Aus dem Inventar übernehmen',iToMenuNone:'Im Inventar ist nichts auf Lager.',
+iPH:'Oder aus einem Foto',iPHelp:'Foto vom Lieferschein, von der Rechnung oder von einer handgeschriebenen Liste. Die KI liest Artikel und Mengen; Sie prüfen und buchen.',iPGo:'Foto lesen',iPWait:'Lese das Foto … (10–30 Sekunden)',iPNoF:'Bitte zuerst ein Foto auswählen.',iPNoKey:'Tragen Sie zuerst im Tab KI-Assistent den API-Schlüssel oder Zugangscode ein.',
+iPNone:'Auf dem Foto wurden keine Artikel erkannt.',iPCheck:'Mengen und Namen prüfen, dann buchen.',iPTo:n=>'→ zu „'+n+'“',iPNew:'neuer Artikel',iPApply:'Zum Bestand buchen',
 iShare:'Einkaufsliste senden',iShareT:'Einkaufsliste',iShareH:'Nachbestellen',iCopied:'Liste kopiert – jetzt in WhatsApp, SMS oder E-Mail einfügen.',iHave:'vorhanden',
 iNotif:'Benachrichtigen, wenn ein Artikel den Mindestbestand erreicht',iNotifNo:'Benachrichtigungen sind für diese Seite blockiert. Erlauben Sie sie in den Browser-Einstellungen.',iNotifNA:'Dieser Browser unterstützt keine Benachrichtigungen.',
 iNotifT:'Mindestbestand erreicht',iNotifB:(n,q,m,u)=>n+': noch '+q+' '+u+' (Minimum '+m+'). Tippen für die Einkaufsliste.',
@@ -418,6 +430,8 @@ iRecvH:'Goods received',iRecvHelp:'One line per item: name; quantity; unit. Exis
 iRecvGo:'Add to stock',iRecvDone:(a,b)=>a+' item(s) topped up, '+b+' new.',iRecvBad:n=>' Lines not understood: '+n+'.',iRecvEmpty:'Enter some lines first.',
 iLogH:'Recent movements',iLogNone:'No movements yet.',iPrint:'Print stock list / PDF',iRepT:'Stock list',iCount:'Counted',iChk:'Checked by',iSig:'Signature',
 iDel:'Delete',iDel2:'Tap again',iToMenu:'Take from stock',iToMenuNone:'Nothing is in stock yet.',
+iPH:'Or from a photo',iPHelp:'A photo of the delivery note, invoice or a handwritten list. The AI reads items and quantities; you check them and book.',iPGo:'Read photo',iPWait:'Reading the photo … (10–30 seconds)',iPNoF:'Choose a photo first.',iPNoKey:'First enter your API key or access code in the AI assistant tab.',
+iPNone:'No items found in the photo.',iPCheck:'Check quantities and names, then book.',iPTo:n=>'→ into “'+n+'”',iPNew:'new item',iPApply:'Add to stock',
 iShare:'Send shopping list',iShareT:'Shopping list',iShareH:'To reorder',iCopied:'List copied – paste it into WhatsApp, SMS or email.',iHave:'in stock',
 iNotif:'Notify me when an item reaches its minimum',iNotifNo:'Notifications are blocked for this site. Allow them in your browser settings.',iNotifNA:'This browser does not support notifications.',
 iNotifT:'Minimum reached',iNotifB:(n,q,m,u)=>n+': '+q+' '+u+' left (minimum '+m+'). Tap for the shopping list.',
@@ -430,6 +444,8 @@ iRecvH:'Marfă primită',iRecvHelp:'Câte un rând pe produs: nume; cantitate; u
 iRecvGo:'Adaugă în stoc',iRecvDone:(a,b)=>a+' produse completate, '+b+' noi.',iRecvBad:n=>' Rânduri neînțelese: '+n+'.',iRecvEmpty:'Scrie întâi rândurile.',
 iLogH:'Ultimele mișcări',iLogNone:'Încă nu sunt mișcări.',iPrint:'Printează lista de inventar / PDF',iRepT:'Listă de inventar',iCount:'Numărat',iChk:'Verificat de',iSig:'Semnătură',
 iDel:'Șterge',iDel2:'Apasă din nou',iToMenu:'Preia din inventar',iToMenuNone:'Nu ai nimic pe stoc în inventar.',
+iPH:'Sau dintr-o poză',iPHelp:'Poză cu Lieferschein-ul, factura sau o listă scrisă de mână. AI-ul citește produsele și cantitățile, tu verifici și le adaugi.',iPGo:'Citește poza',iPWait:'Citesc poza … (10–30 de secunde)',iPNoF:'Alege întâi o poză.',iPNoKey:'Pune întâi cheia API sau codul de acces în tab-ul Asistent AI.',
+iPNone:'N-am găsit produse în poză.',iPCheck:'Verifică cantitățile și numele, apoi adaugă.',iPTo:n=>'→ la „'+n+'”',iPNew:'produs nou',iPApply:'Adaugă în stoc',
 iShare:'Trimite lista de cumpărături',iShareT:'Listă de cumpărături',iShareH:'De comandat',iCopied:'Lista e copiată: lipește-o acum în WhatsApp, SMS sau e-mail.',iHave:'pe stoc',
 iNotif:'Anunță-mă când un produs ajunge la stocul minim',iNotifNo:'Notificările sunt blocate pentru site. Permite-le din setările browserului.',iNotifNA:'Browserul ăsta nu suportă notificări.',
 iNotifT:'Stoc minim atins',iNotifB:(n,q,m,u)=>n+': au mai rămas '+q+' '+u+' (minim '+m+'). Apasă pentru lista de cumpărături.',
@@ -532,7 +548,7 @@ function renderVenues(){$('#prof').innerHTML=P.list.map(x=>`<option value="${x.i
 $('#prof').setAttribute('aria-label',t().venue);
 const cur=P.list.find(x=>x.id===P.cur);$('#pName').value=cur?cur.name:'';
 $('#pCty').innerHTML=Object.entries(CTY).map(([k,c])=>`<option value="${k}"${k===S.cfg.c?' selected':''}>${esc(c.n)} · ${c.cur}</option>`).join('')}
-function renderAll(){renderStatic();renderForm();renderRecipes();renderTop();renderUnits();renderStock()}
+function renderAll(){renderStatic();renderForm();renderRecipes();renderTop();renderUnits();renderStock();renderPhoto()}
 
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('margo-lang',lang)}catch(e){}renderAll()}));
 $('#mform').addEventListener('input',e=>{const k=e.target.dataset.m;if(!k)return;S.m[k]=e.target.value;save();renderTop()});
@@ -854,6 +870,46 @@ const old=document.title;document.title='Margo – '+T.iRepT+' – '+(v?v.name:'
 $('#menInv').addEventListener('click',()=>{invOk();const T=t(),have=S.inv.filter(x=>num(x.q)>0);
 if(!have.length){$('#menMsg').textContent=T.iToMenuNone;return}
 $('#menT').value=have.map(x=>`${x.n}: ${qf(num(x.q))} ${T.U[x.u]||''}`).join('\n');$('#menMsg').textContent='';$('#menT').focus()});
+
+
+// ---- Inventar din poză: Lieferschein, factură sau listă scrisă de mână -> produse + cantități
+let ipData=null;
+const ipPrompt=names=>`These photos show goods a restaurant received: a delivery note (Lieferschein), a supplier invoice or a handwritten list. List every product and how much of it arrived. Reply with ONLY JSON, no other text:
+{"items":[{"name":"<product, short and correctly spelled, in the document's language>","qty":<number of units received>,"unit":"kg|l|pcs|box|jar|bag|can","match":"<exact name from the known stock list if it is clearly the same product, else null>"}]}
+
+Rules:
+- qty is the amount received in the unit you give: "5x24 Dosen" = 120 can; "16 Kart." = 16 box; "36 Glas" = 36 jar; "500 kg" = 500 kg.
+- Pack sizes stay in the name, the count goes in qty: "Ketchup 10 kg 5 Stk" -> name "Ketchup (10 kg)", qty 5, unit pcs.
+- box = carton/Karton, jar = glass jar, bag = bag/Beutel/Sack, can = can/Dose; liquids sold by volume = l.
+- Skip deposit (Pfand), delivery fees, totals and crossed-out lines. If a handwritten number is unclear, give your best reading.
+
+Known stock items: ${names.join(', ')||'-'}`;
+async function readPhoto(){invOk();const T=t(),files=[...$('#iPF').files],msg=$('#iPMsg');
+if(!aiKey()){msg.textContent=T.iPNoKey;return}
+if(!files.length){msg.textContent=T.iPNoF;return}
+const btn=$('#iPGo');btn.disabled=true;msg.textContent=T.iPWait;ipData=null;renderPhoto();
+try{const blocks=await Promise.all(files.slice(0,10).map(fileBlock));
+const d=await aiCall([...blocks,{type:'text',text:ipPrompt(S.inv.map(x=>x.n))}],AI_VISION,4000);
+ipData=(d.items||[]).filter(x=>x&&x.name&&num(x.qty)>0).map(x=>{const m=x.match&&invFind(x.match)>=0?S.inv[invFind(x.match)].n:(invFind(x.name)>=0?S.inv[invFind(x.name)].n:'');
+return{n:String(x.name).trim(),q:r3(num(x.qty)),u:UN.includes(x.unit)?x.unit:'pcs',to:m,use:true}});
+msg.textContent=ipData.length?'':T.iPNone;renderPhoto()}
+catch(e){msg.textContent=T.aiErr(e.message||e)}
+finally{btn.disabled=false}}
+function renderPhoto(){const box=$('#iPRes');if(!ipData||!ipData.length){box.innerHTML='';return}
+const T=t();
+box.innerHTML=`<p class="note">${T.iPCheck}</p>`+ipData.map((x,i)=>`<div class="pr" data-p="${i}"><input type="checkbox" data-f="use"${x.use?' checked':''} aria-label="${esc(x.n)}">
+<div><input data-f="n" value="${esc(x.n)}" aria-label="${T.iName}"><small class="${x.to?'':'nw'}">${x.to?esc(T.iPTo(x.to)):T.iPNew}</small></div>
+<input data-f="q" inputmode="decimal" value="${esc(qf(x.q))}" aria-label="${T.iQty}">
+<select data-f="u" aria-label="${T.iUnit}"${x.to?' disabled':''}>${UN.map(u=>`<option value="${u}"${u===(x.to?S.inv[invFind(x.to)].u:x.u)?' selected':''}>${T.U[u]}</option>`).join('')}</select></div>`).join('')
++`<div class="row"><button class="pri" id="iPApply">${T.iPApply}</button></div>`}
+$('#iPGo').addEventListener('click',readPhoto);
+$('#iPRes').addEventListener('change',e=>{const el=e.target,f=el.dataset.f,row=el.closest('[data-p]');if(!f||!row)return;const x=ipData[+row.dataset.p];
+if(f==='use')x.use=el.checked;else if(f==='q')x.q=r3(Math.max(0,num(el.value)));else if(f==='u')x.u=el.value;
+else if(f==='n'){x.n=el.value.trim();const i=invFind(x.n);x.to=i>=0?S.inv[i].n:'';renderPhoto()}});
+$('#iPRes').addEventListener('click',e=>{if(e.target.id!=='iPApply')return;const T=t();let up=0,nw=0;
+ipData.filter(x=>x.use&&x.n&&x.q>0).forEach(x=>{const i=invFind(x.to||x.n);
+if(i>=0){invSet(i,num(S.inv[i].q)+x.q);up++}else{S.inv.push({n:x.n,u:x.u,q:String(x.q),min:''});invLog(x.n,x.q);nw++}});
+save();ipData=null;$('#iPF').value='';renderPhoto();$('#iPMsg').textContent=T.iRecvDone(up,nw);renderStock()});
 
 // ---- Impressum și confidențialitate (de completat datele din [paranteze])
 const LG={

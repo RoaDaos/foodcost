@@ -406,6 +406,9 @@ iRecvH:'Wareneingang',iRecvHelp:'Eine Zeile pro Artikel: Name; Menge; Einheit. V
 iRecvGo:'Zum Bestand buchen',iRecvDone:(a,b)=>a+' Artikel aufgestockt, '+b+' neu angelegt.',iRecvBad:n=>' Nicht erkannte Zeilen: '+n+'.',iRecvEmpty:'Bitte zuerst Zeilen eingeben.',
 iLogH:'Letzte Bewegungen',iLogNone:'Noch keine Bewegungen.',iPrint:'Inventurliste drucken / PDF',iRepT:'Inventurliste',iCount:'Gezählt',iChk:'Geprüft von',iSig:'Unterschrift',
 iDel:'Löschen',iDel2:'Nochmals tippen',iToMenu:'Aus dem Inventar übernehmen',iToMenuNone:'Im Inventar ist nichts auf Lager.',
+iShare:'Einkaufsliste senden',iShareT:'Einkaufsliste',iShareH:'Nachbestellen',iCopied:'Liste kopiert – jetzt in WhatsApp, SMS oder E-Mail einfügen.',iHave:'vorhanden',
+iNotif:'Benachrichtigen, wenn ein Artikel den Mindestbestand erreicht',iNotifNo:'Benachrichtigungen sind für diese Seite blockiert. Erlauben Sie sie in den Browser-Einstellungen.',iNotifNA:'Dieser Browser unterstützt keine Benachrichtigungen.',
+iNotifT:'Mindestbestand erreicht',iNotifB:(n,q,m,u)=>n+': noch '+q+' '+u+' (Minimum '+m+'). Tippen für die Einkaufsliste.',
 U:{kg:'kg',l:'l',pcs:'Stk.',box:'Kartons',jar:'Gläser',bag:'Beutel',can:'Dosen'}},
 en:{tI:'Stock',hInv:'Stock on hand',invNote:'Use − and + to book what goes out and what comes in. Tap the number to type in a counted amount. Red = below the minimum.',
 iAddH:'New item',iName:'Item',iUnit:'Unit',iQty:'In stock',iMin:'Minimum',iAdd:'+ Add',iNoName:'Please enter a name.',iExists:n=>'“'+n+'” is already in stock.',iAdded:n=>'“'+n+'” added.',
@@ -415,6 +418,9 @@ iRecvH:'Goods received',iRecvHelp:'One line per item: name; quantity; unit. Exis
 iRecvGo:'Add to stock',iRecvDone:(a,b)=>a+' item(s) topped up, '+b+' new.',iRecvBad:n=>' Lines not understood: '+n+'.',iRecvEmpty:'Enter some lines first.',
 iLogH:'Recent movements',iLogNone:'No movements yet.',iPrint:'Print stock list / PDF',iRepT:'Stock list',iCount:'Counted',iChk:'Checked by',iSig:'Signature',
 iDel:'Delete',iDel2:'Tap again',iToMenu:'Take from stock',iToMenuNone:'Nothing is in stock yet.',
+iShare:'Send shopping list',iShareT:'Shopping list',iShareH:'To reorder',iCopied:'List copied – paste it into WhatsApp, SMS or email.',iHave:'in stock',
+iNotif:'Notify me when an item reaches its minimum',iNotifNo:'Notifications are blocked for this site. Allow them in your browser settings.',iNotifNA:'This browser does not support notifications.',
+iNotifT:'Minimum reached',iNotifB:(n,q,m,u)=>n+': '+q+' '+u+' left (minimum '+m+'). Tap for the shopping list.',
 U:{kg:'kg',l:'l',pcs:'pcs',box:'boxes',jar:'jars',bag:'bags',can:'cans'}},
 ro:{tI:'Inventar',hInv:'Stoc',invNote:'Cu − și + scazi ce iei și adaugi ce intră. Apasă pe număr ca să scrii direct cât ai numărat. Roșu = sub stocul minim.',
 iAddH:'Produs nou',iName:'Produs',iUnit:'Unitate',iQty:'Stoc',iMin:'Stoc minim',iAdd:'+ Adaugă',iNoName:'Scrie un nume.',iExists:n=>'„'+n+'” e deja în inventar.',iAdded:n=>'„'+n+'” a fost adăugat.',
@@ -424,6 +430,9 @@ iRecvH:'Marfă primită',iRecvHelp:'Câte un rând pe produs: nume; cantitate; u
 iRecvGo:'Adaugă în stoc',iRecvDone:(a,b)=>a+' produse completate, '+b+' noi.',iRecvBad:n=>' Rânduri neînțelese: '+n+'.',iRecvEmpty:'Scrie întâi rândurile.',
 iLogH:'Ultimele mișcări',iLogNone:'Încă nu sunt mișcări.',iPrint:'Printează lista de inventar / PDF',iRepT:'Listă de inventar',iCount:'Numărat',iChk:'Verificat de',iSig:'Semnătură',
 iDel:'Șterge',iDel2:'Apasă din nou',iToMenu:'Preia din inventar',iToMenuNone:'Nu ai nimic pe stoc în inventar.',
+iShare:'Trimite lista de cumpărături',iShareT:'Listă de cumpărături',iShareH:'De comandat',iCopied:'Lista e copiată: lipește-o acum în WhatsApp, SMS sau e-mail.',iHave:'pe stoc',
+iNotif:'Anunță-mă când un produs ajunge la stocul minim',iNotifNo:'Notificările sunt blocate pentru site. Permite-le din setările browserului.',iNotifNA:'Browserul ăsta nu suportă notificări.',
+iNotifT:'Stoc minim atins',iNotifB:(n,q,m,u)=>n+': au mai rămas '+q+' '+u+' (minim '+m+'). Apasă pentru lista de cumpărături.',
 U:{kg:'kg',l:'l',pcs:'buc.',box:'cutii',jar:'borcane',bag:'pungi',can:'doze'}}};
 for(const k in LI)Object.assign(L[k],LI[k]);
 
@@ -769,7 +778,14 @@ const qf=v=>r3(v).toLocaleString(CTY[S.cfg.c].loc,{maximumFractionDigits:3});
 const isLow=x=>num(x.min)>0&&num(x.q)<=num(x.min);
 const invFind=n=>{const k=String(n).trim().toLowerCase();return S.inv.findIndex(x=>x.n.trim().toLowerCase()===k)};
 function invLog(n,dq){dq=r3(dq);if(!dq)return;S.ilog.unshift({d:new Date().toISOString(),n,dq});if(S.ilog.length>300)S.ilog.length=300}
-function invSet(i,q){const x=S.inv[i],nq=r3(Math.max(0,q));invLog(x.n,nq-num(x.q));x.q=String(nq)}
+function invSet(i,q){const x=S.inv[i],nq=r3(Math.max(0,q)),was=isLow(x);invLog(x.n,nq-num(x.q));x.q=String(nq);if(!was&&isLow(x))notifyLow(x)}
+// alertă când un produs coboară la stocul minim (notificare pe telefon, dacă e permisă)
+const notifOn=()=>{try{return localStorage.getItem('margo-inotif')==='1'&&'Notification' in window&&Notification.permission==='granted'}catch(e){return false}};
+async function notifyLow(x){if(!notifOn())return;const T=t(),v=P.list.find(y=>y.id===P.cur);
+const title=T.iNotifT+(v?' · '+v.name:''),o={body:T.iNotifB(x.n,qf(num(x.q)),qf(num(x.min)),T.U[x.u]||''),icon:'icon-192.png',badge:'icon-192.png',tag:'margo-low-'+x.n,data:{url:'./#inventar'}};
+try{const r=await navigator.serviceWorker?.getRegistration();if(r)r.showNotification(title,o);else new Notification(title,o)}catch(e){}}
+function shopText(){const T=t(),v=P.list.find(y=>y.id===P.cur),lo=S.inv.filter(isLow);
+return T.iShareT+(v?' – '+v.name:'')+' ('+new Date().toLocaleDateString(CTY[S.cfg.c].loc)+')\n'+lo.map(x=>'- '+x.n+' ('+T.iHave+': '+qf(num(x.q))+' '+(T.U[x.u]||'')+', min. '+qf(num(x.min))+')').join('\n')}
 let iQ='';
 function renderUnits(){const T=t(),v=$('#iU').value||'kg';$('#iU').innerHTML=UN.map(u=>`<option value="${u}"${u===v?' selected':''}>${T.U[u]}</option>`).join('')}
 function renderStock(){invOk();const T=t(),U=T.U,q=iQ.trim().toLowerCase();
@@ -781,7 +797,19 @@ $('#iList').innerHTML=!S.inv.length?`<p class="note">${T.iEmpty}</p>`:!rows.leng
 renderLow();renderLog()}
 function renderLow(){const T=t(),lo=S.inv.filter(isLow);
 $('#iLow').hidden=!S.inv.length;
-$('#iLow').innerHTML=`<h3>${T.iLowH}</h3>`+(lo.length?`<ul class="ilow">${lo.map(x=>`<li><b>${esc(x.n)}</b>: ${qf(num(x.q))} ${T.iOf} ${qf(num(x.min))} ${T.U[x.u]||''}</li>`).join('')}</ul>`:`<p class="note" style="margin:6px 0 0">${T.iLowNone}</p>`)}
+let nOn=false;try{nOn=localStorage.getItem('margo-inotif')==='1'}catch(e){}
+$('#iLow').innerHTML=`<h3>${T.iLowH}</h3>`+(lo.length?`<ul class="ilow">${lo.map(x=>`<li><b>${esc(x.n)}</b>: ${qf(num(x.q))} ${T.iOf} ${qf(num(x.min))} ${T.U[x.u]||''}</li>`).join('')}</ul>
+<div class="row"><button class="pri" id="iShare">${T.iShare}</button></div>`:`<p class="note" style="margin:6px 0 0">${T.iLowNone}</p>`)
++`<label class="chk"><input type="checkbox" id="iNotif"${nOn?' checked':''}>${T.iNotif}</label><p id="iShareMsg" class="note" aria-live="polite" style="margin:0"></p>`}
+$('#iLow').addEventListener('click',async e=>{if(e.target.id!=='iShare')return;const T=t(),txt=shopText(),msg=$('#iShareMsg');
+if(navigator.share){try{await navigator.share({title:T.iShareT,text:txt});return}catch(x){if(x&&x.name==='AbortError')return}}
+try{await navigator.clipboard.writeText(txt);msg.textContent=T.iCopied}catch(x){location.href='mailto:?subject='+encodeURIComponent(T.iShareT)+'&body='+encodeURIComponent(txt)}});
+$('#iLow').addEventListener('change',async e=>{if(e.target.id!=='iNotif')return;const T=t(),el=e.target,msg=$('#iShareMsg');
+if(!el.checked){try{localStorage.setItem('margo-inotif','0')}catch(x){}msg.textContent='';return}
+if(!('Notification' in window)){el.checked=false;msg.textContent=T.iNotifNA;return}
+let p=Notification.permission;if(p==='default')p=await Notification.requestPermission();
+if(p!=='granted'){el.checked=false;msg.textContent=T.iNotifNo;return}
+try{localStorage.setItem('margo-inotif','1')}catch(x){}msg.textContent=''});
 function renderLog(){const T=t(),L15=S.ilog.slice(0,15),loc=CTY[S.cfg.c].loc;
 $('#iLog').innerHTML=L15.length?`<table class="ilog"><tbody>${L15.map(e=>{const x=S.inv[invFind(e.n)],d=new Date(e.d);
 return`<tr><td class="note">${d.toLocaleDateString(loc,{day:'2-digit',month:'2-digit'})} ${d.toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'})}</td><td>${esc(e.n)}</td><td class="n ${e.dq>0?'up':'dn'}">${e.dq>0?'+':'−'}${qf(Math.abs(e.dq))} ${x?T.U[x.u]:''}</td></tr>`}).join('')}</tbody></table>`:`<p class="note">${T.iLogNone}</p>`}

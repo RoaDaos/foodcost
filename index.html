@@ -260,6 +260,7 @@ button.pri{background:var(--red);border-color:var(--red);color:#fff}
 <p class="note" data-t="iPHelp"></p>
 <input id="iPF" type="file" accept="image/*,application/pdf" multiple aria-labelledby="iPH">
 <div class="row"><button class="pri" id="iPGo" data-t="iPGo"></button></div>
+<details class="note"><summary data-t="iPCH"></summary><p data-t="iPCHelp"></p><textarea id="iPC" rows="4" aria-label="cod"></textarea><div class="row"><button id="iPCGo" data-t="iPCGo"></button></div></details>
 <p id="iPMsg" class="note" aria-live="polite"></p>
 <div id="iPRes"></div>
 </div>
@@ -467,7 +468,7 @@ kH:'Verkäufe aus der Kassa',kHelp:'Am Tagesende den Artikelbericht der Kassa al
 kSold:'verkauft',kPick:'– Inventar-Artikel wählen –',kPer:'Menge pro Verkauf',kPerNote:'Menge pro Verkauf in der Einheit des Inventar-Artikels: z. B. 1 Dose pro Cola, 0,125 l Wein pro Spritzer.',kAddPart:'+ Zutat',kSkip:'Nicht abziehen (z. B. Speisen ohne Inventar)',kNew:'neu – einmal verknüpfen',kSaved:'verknüpft',
 kApply:'Vom Bestand abziehen',kDone:(n,m)=>n+' Kassa-Artikel abgezogen'+(m?', '+m+' ohne Verknüpfung übersprungen':'')+'.',kDup:'Dieser Bericht wurde schon gebucht. Nochmals tippen, um ihn trotzdem abzuziehen.',
 iAll:'Alle',iCat:'Bereich',CAT:{k:'Küche',b:'Bar'},iPH:'Oder aus einem Foto',iPHelp:'Foto vom Lieferschein, von der Rechnung oder von einer handgeschriebenen Liste. Die KI liest Artikel und Mengen; Sie prüfen und buchen.',iPGo:'Foto lesen',iPWait:'Lese das Foto … (10–30 Sekunden)',iPNoF:'Bitte zuerst ein Foto auswählen.',iPNoKey:'Tragen Sie zuerst im Tab KI-Assistent den API-Schlüssel oder Zugangscode ein.',
-iPNone:'Auf dem Foto wurden keine Artikel erkannt.',iPCheck:'Mengen und Namen prüfen, dann buchen.',iPTo:n=>'→ zu „'+n+'“',iPNew:'neuer Artikel',iPApply:'Zum Bestand buchen',
+iPNone:'Auf dem Foto wurden keine Artikel erkannt.',iPCH:'📋 Rechnungscode einfügen (ohne API-Schlüssel)',iPCHelp:'Den Code einfügen, den Claude aus Ihrer Rechnung erstellt hat. Sie prüfen die Artikel und buchen wie beim Foto.',iPCGo:'Code lesen',iPCBad:'Der Code ist ungültig. Bitte den ganzen Text kopieren.',iPCheck:'Mengen und Namen prüfen, dann buchen.',iPTo:n=>'→ zu „'+n+'“',iPNew:'neuer Artikel',iPApply:'Zum Bestand buchen',
 iShare:'Einkaufsliste senden',iShareT:'Einkaufsliste',iShareH:'Nachbestellen',iCopied:'Liste kopiert – jetzt in WhatsApp, SMS oder E-Mail einfügen.',iHave:'vorhanden',
 iNotif:'Benachrichtigen, wenn ein Artikel den Mindestbestand erreicht',iNotifNo:'Benachrichtigungen sind für diese Seite blockiert. Erlauben Sie sie in den Browser-Einstellungen.',iNotifNA:'Dieser Browser unterstützt keine Benachrichtigungen.',
 iNotifT:'Mindestbestand erreicht',iNotifB:(n,q,m,u)=>n+': noch '+q+' '+u+' (Minimum '+m+'). Tippen für die Einkaufsliste.',
@@ -486,7 +487,7 @@ kH:'Sales from the till',kHelp:'At the end of the day, export the till’s item 
 kSold:'sold',kPick:'– choose stock item –',kPer:'Amount per sale',kPerNote:'Amount per sale in the stock item’s unit: e.g. 1 can per Coke, 0.125 l wine per spritzer.',kAddPart:'+ Ingredient',kSkip:'Don’t take out of stock (e.g. dishes without stock items)',kNew:'new – link it once',kSaved:'linked',
 kApply:'Take out of stock',kDone:(n,m)=>n+' till item(s) taken out of stock'+(m?', '+m+' skipped (not linked)':'')+'.',kDup:'This report was already booked. Tap again to take it out of stock anyway.',
 iAll:'All',iCat:'Section',CAT:{k:'Kitchen',b:'Bar'},iPH:'Or from a photo',iPHelp:'A photo of the delivery note, invoice or a handwritten list. The AI reads items and quantities; you check them and book.',iPGo:'Read photo',iPWait:'Reading the photo … (10–30 seconds)',iPNoF:'Choose a photo first.',iPNoKey:'First enter your API key or access code in the AI assistant tab.',
-iPNone:'No items found in the photo.',iPCheck:'Check quantities and names, then book.',iPTo:n=>'→ into “'+n+'”',iPNew:'new item',iPApply:'Add to stock',
+iPNone:'No items found in the photo.',iPCH:'📋 Paste an invoice code (no API key)',iPCHelp:'Paste the code Claude made from your invoice. You check the items and book them, same as with a photo.',iPCGo:'Read code',iPCBad:'The code is not valid. Make sure you copied all of it.',iPCheck:'Check quantities and names, then book.',iPTo:n=>'→ into “'+n+'”',iPNew:'new item',iPApply:'Add to stock',
 iShare:'Send shopping list',iShareT:'Shopping list',iShareH:'To reorder',iCopied:'List copied – paste it into WhatsApp, SMS or email.',iHave:'in stock',
 iNotif:'Notify me when an item reaches its minimum',iNotifNo:'Notifications are blocked for this site. Allow them in your browser settings.',iNotifNA:'This browser does not support notifications.',
 iNotifT:'Minimum reached',iNotifB:(n,q,m,u)=>n+': '+q+' '+u+' left (minimum '+m+'). Tap for the shopping list.',
@@ -505,7 +506,7 @@ kH:'Vânzări din casa de marcat',kHelp:'La sfârșitul zilei exporți raportul 
 kSold:'vândute',kPick:'– alege produsul din inventar –',kPer:'Cantitate pe vânzare',kPerNote:'Cantitatea pe vânzare e în unitatea produsului din inventar: de ex. 1 doză la o Cola, 0,125 l vin la un Spritzer.',kAddPart:'+ Ingredient',kSkip:'Nu scădea din stoc (de ex. mâncăruri fără produse în inventar)',kNew:'nou – leagă-l o dată',kSaved:'legat',
 kApply:'Scade din stoc',kDone:(n,m)=>n+' articole de pe casă scăzute din stoc'+(m?', '+m+' sărite (nelegate)':'')+'.',kDup:'Raportul ăsta a fost deja scăzut. Apasă din nou dacă vrei totuși să-l scazi.',
 iAll:'Toate',iCat:'Secțiune',CAT:{k:'Bucătărie',b:'Bar'},iPH:'Sau dintr-o poză',iPHelp:'Poză cu Lieferschein-ul, factura sau o listă scrisă de mână. AI-ul citește produsele și cantitățile, tu verifici și le adaugi.',iPGo:'Citește poza',iPWait:'Citesc poza … (10–30 de secunde)',iPNoF:'Alege întâi o poză.',iPNoKey:'Pune întâi cheia API sau codul de acces în tab-ul Asistent AI.',
-iPNone:'N-am găsit produse în poză.',iPCheck:'Verifică cantitățile și numele, apoi adaugă.',iPTo:n=>'→ la „'+n+'”',iPNew:'produs nou',iPApply:'Adaugă în stoc',
+iPNone:'N-am găsit produse în poză.',iPCH:'📋 Lipește codul facturii (fără cheie API)',iPCHelp:'Lipește codul făcut de Claude din factura ta. Verifici produsele și le adaugi, la fel ca la poză.',iPCGo:'Citește codul',iPCBad:'Codul nu e valid. Verifică să fi copiat tot textul.',iPCheck:'Verifică cantitățile și numele, apoi adaugă.',iPTo:n=>'→ la „'+n+'”',iPNew:'produs nou',iPApply:'Adaugă în stoc',
 iShare:'Trimite lista de cumpărături',iShareT:'Listă de cumpărături',iShareH:'De comandat',iCopied:'Lista e copiată: lipește-o acum în WhatsApp, SMS sau e-mail.',iHave:'pe stoc',
 iNotif:'Anunță-mă când un produs ajunge la stocul minim',iNotifNo:'Notificările sunt blocate pentru site. Permite-le din setările browserului.',iNotifNA:'Browserul ăsta nu suportă notificări.',
 iNotifT:'Stoc minim atins',iNotifB:(n,q,m,u)=>n+': au mai rămas '+q+' '+u+' (minim '+m+'). Apasă pentru lista de cumpărături.',
@@ -990,11 +991,14 @@ if(!files.length){msg.textContent=T.iPNoF;return}
 const btn=$('#iPGo');btn.disabled=true;msg.textContent=T.iPWait;ipData=null;renderPhoto();
 try{const blocks=await Promise.all(files.slice(0,10).map(fileBlock));
 const d=await aiCall([...blocks,{type:'text',text:ipPrompt(S.inv.map(x=>x.n))}],AI_VISION,4000);
-ipMeta={s:d.supplier||'',d:d.date||''};ipData=(d.items||[]).filter(x=>x&&x.name&&num(x.qty)>0).map(x=>{const m=x.match&&invFind(x.match)>=0?S.inv[invFind(x.match)].n:(invFind(x.name)>=0?S.inv[invFind(x.name)].n:'');
-const u=UN.includes(x.unit)?x.unit:'pcs';return{pr:num(x.price),per:x.per,n:String(x.name).trim(),q:r3(num(x.qty)),u,c:x.cat==='bar'?'b':x.cat==='kitchen'?'k':guessCat(String(x.name),u),to:m,use:true}});
-msg.textContent=ipData.length?'':T.iPNone;renderPhoto()}
+ipLoad(d);msg.textContent=ipData.length?'':T.iPNone;renderPhoto()}
 catch(e){msg.textContent=T.aiErr(e.message||e)}
 finally{btn.disabled=false}}
+function ipLoad(d){ipMeta={s:d.supplier||'',d:d.date||''};ipData=(d.items||[]).filter(x=>x&&x.name&&num(x.qty)>0).map(x=>{const m=x.match&&invFind(x.match)>=0?S.inv[invFind(x.match)].n:(invFind(x.name)>=0?S.inv[invFind(x.name)].n:'');
+const u=UN.includes(x.unit)?x.unit:'pcs';return{pr:num(x.price),per:x.per,n:String(x.name).trim(),q:r3(num(x.qty)),u,c:x.cat==='bar'?'b':x.cat==='kitchen'?'k':guessCat(String(x.name),u),to:m,use:true}})}
+$('#iPCGo').addEventListener('click',()=>{invOk();const T=t(),msg=$('#iPMsg');
+try{const v=$('#iPC').value.trim();const d=JSON.parse(v.slice(v.indexOf('{'),v.lastIndexOf('}')+1));if(!Array.isArray(d.items))throw 0;
+ipLoad(d);$('#iPC').value='';msg.textContent=ipData.length?'':T.iPNone;renderPhoto()}catch(e){msg.textContent=T.iPCBad}});
 function renderPhoto(){const box=$('#iPRes');if(!ipData||!ipData.length){box.innerHTML='';return}
 const T=t();
 box.innerHTML=`<p class="note">${T.iPCheck}</p>`+ipData.map((x,i)=>`<div class="pr" data-p="${i}"><input type="checkbox" data-f="use"${x.use?' checked':''} aria-label="${esc(x.n)}">

@@ -38,6 +38,8 @@ h1{font-size:clamp(32px,5vw,48px)}h2{font-size:32px;margin-bottom:16px}h3{font-s
 .top{padding-bottom:20px}.top p{margin:8px 0 0;color:var(--mute);max-width:60ch}
 .note{font-size:13px;color:var(--mute)}
 .hero{background:var(--red);color:#fff}
+.bkban{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px max(5vw,16px);background:light-dark(#fff4d6,#3a2f12);border-bottom:1px solid var(--gold)}
+.bkban[hidden]{display:none}.bkban p{margin:0;flex:1 1 280px}.bkban .row{margin:0}
 .hwrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
 .big .lab{display:block;font-size:17px;opacity:.9}
 .big b{display:block;font:700 clamp(64px,13vw,140px)/.95 "Barlow Condensed",sans-serif;margin:6px 0;white-space:nowrap}
@@ -185,6 +187,7 @@ button.pri{background:var(--red);border-color:var(--red);color:#fff}
 <p data-t="sub"></p>
 <p class="note" data-t="note"></p>
 </div></header>
+<div class="bkban" id="bkBan" role="status" hidden><p id="bkTxt"></p><div class="row"><button class="pri" id="bkNow" data-t="bkNow"></button><button class="ghost" id="bkLater" data-t="bkLater"></button></div></div>
 <section class="band hero" id="hero" aria-live="polite"></section>
 <nav class="tabs" aria-label="Menu">
 <a href="#analiza" data-t="tA"></a><a href="#costuri" data-t="tC"></a><a href="#retete" data-t="tR"></a><a href="#inventar" data-t="tI"></a><a href="#ai" data-t="tAI"></a><a href="#date" data-t="tD"></a>
@@ -328,7 +331,8 @@ button.pri{background:var(--red);border-color:var(--red);color:#fff}
 <h2 data-t="hBack" style="margin-top:28px"></h2>
 <div class="card">
 <p style="margin-top:0" data-t="backP"></p>
-<div class="row"><button class="pri" id="bDown" data-t="bDown"></button><label class="add" style="display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer"><span data-t="bUp"></span><input id="bFile" type="file" accept="application/json,.json" style="position:absolute;opacity:0;width:1px;height:1px"></label></div>
+<div class="row"><button class="pri" id="bDown" data-t="bDown"></button><label class="add" style="display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer"><span data-t="bUp"></span><input id="bFile" type="file" accept="application/json,.json" style="position:absolute;opacity:0;width:1px;height:1px"></label><button class="ghost" id="xDown" data-t="xDown"></button></div>
+<p id="bkLast" class="note"></p>
 <p id="bMsg" class="note" aria-live="polite"></p>
 </div>
 <h2 data-t="hData" style="margin-top:28px"></h2>
@@ -371,7 +375,7 @@ fld:{vm:'Umsatz Küche',vb:'Umsatz Getränke',fi:'Anfangsbestand',fa:'Einkauf im
 hint:{f:'Verbrauch = Anfangsbestand + Einkauf − Endbestand. Inventur immer am gleichen Tag jedes Monats.',p:'Lohnnebenkosten (Sozialversicherung, Abgaben) liegen in Österreich meist bei rund 30 % auf brutto. Genauen Wert mit der Steuerberatung abklären.',w:'Aus dem Abfallprotokoll. Bereits im Warenverbrauch enthalten; hier separat sichtbar.'},
 dish:'Name des Gerichts',del:'Löschen',delI:'Zutat löschen',price:'Menüpreis inkl. USt.',vat:'USt.',sold:'Verkauft pro Monat',pcs:'Stk',ing:'Zutat',gr:'Gramm / Portion',grS:'Gramm',ppk:'Preis €/kg',yld:'Ausbeute %',cost:'Kosten',addI:'+ Zutat',cpp:'Kosten pro Portion',fc:'Wareneinsatz',mpp:'Marge pro Portion (netto)',pfor:x=>'Preis für '+x,none:'Noch keine Gerichte.',
 venue:'Betrieb',venName:'Name des Betriebs',venCty:'Land (Währung, USt.-Vorgabe)',venNote:'Jeder Betrieb hat eigene Rezepte, Kosten und Analysen. Wechseln oben neben dem Logo.',venNew:'+ Neuer Betrieb',venDel:'Diesen Betrieb löschen',venDel2:'Nochmals tippen zum Löschen',venDefault:'Mein Betrieb',venNewName:n=>'Betrieb '+n,venLast:'Der letzte Betrieb kann nicht gelöscht werden.',hVen:'Betriebe',
-hBack:'Sicherung',backP:'Speichert alle Betriebe in eine Datei. Bewahren Sie sie z. B. in Google Drive auf, damit nichts verloren geht, wenn das Handy kaputtgeht.',bDown:'⬇ Sicherung herunterladen',bUp:'⬆ Sicherung laden',bOk:n=>n+' Betrieb(e) geladen.',bBad:'Die Datei ist keine Margo-Sicherung.',
+hBack:'Sicherung',bkNow:'Jetzt sichern',bkLater:'Später',bkNone:'Noch keine Sicherung: Ihre Daten liegen nur auf diesem Gerät. Sichern Sie sie jetzt, z. B. in Google Drive.',bkOld:n=>'Letzte Sicherung vor '+n+' Tagen. Jetzt sichern, damit nichts verloren geht.',bkLast:d=>'Letzte Sicherung: '+d,bkNever:'Noch keine Sicherung auf diesem Gerät.',xDown:'⬇ Excel-Export (.xlsx)',xOk:'Excel-Datei erstellt.',xs:{r:'Rezepte',i:'Zutaten',v:'Inventur',a:'Analyse'},xh:{r:['Gericht','Menüpreis','MwSt. %','Kosten/Portion','Wareneinsatz %','Marge/Portion','Empf. Preis','Verkauft/Monat','Marge/Monat'],i:['Gericht','Zutat','Menge (g)','Preis/kg','Ausbeute %','Kosten'],v:['Artikel','Bereich','Bestand','Einheit','Mindestbestand','Nachbestellen'],a:['Kategorie','Kosten','Bezugsgröße','%','Richtwert min %','Richtwert max %','Verlust über Richtwert']},xYes:'ja',backP:'Speichert alle Betriebe in eine Datei. Bewahren Sie sie z. B. in Google Drive auf, damit nichts verloren geht, wenn das Handy kaputtgeht.',bDown:'⬇ Sicherung herunterladen',bUp:'⬆ Sicherung laden',bOk:n=>n+' Betrieb(e) geladen.',bBad:'Die Datei ist keine Margo-Sicherung.',
 repBtn:'📄 Bericht (PDF)',repHint:'Am Handy im Druckdialog „Als PDF speichern“ wählen.',rep:{title:'Bericht: Wareneinsatz und Kosten',for:'Betrieb',date:'Datum',cat:'Kategorie',val:'Betrag/Monat',sh:'Anteil',ref:'Richtwert',st:{ok:'im Richtwert',warn:'knapp darüber',bad:'zu hoch',na:'–'},fix:'Was zuerst beheben',rec:'Gerichte',price:'Menüpreis',recp:'Empfohlener Preis',ft:'Erstellt mit Margo. Richtwerte sind Orientierungswerte der Branche und ersetzen keine Steuerberatung.',none:'Keine Rezepte erfasst.'},
 lgLink:'Impressum & Datenschutz',lgH:'Impressum & Datenschutz',aiNoServer:'Für einen Margo-Zugangscode ist der KI-Server noch nicht eingerichtet. Bitte einen eigenen Claude-API-Schlüssel (sk-ant-…) verwenden.',tAI:'KI-Assistent',hAI:'KI-Assistent',
 invH:'📄 Rechnung lesen',invHelp:'Foto oder PDF der Lieferantenrechnung (Metro, Transgourmet …). Die KI liest Produkte und Preise, rechnet in €/kg netto um und schlägt vor, welche Zutat in Ihren Rezepten aktualisiert wird. Sie prüfen vor dem Übernehmen.',invF:'Rechnung (Foto oder PDF, auch mehrere Seiten)',invGo:'Rechnung lesen',invWait:'Die KI liest die Rechnung… (kann 20–40 Sekunden dauern)',invNoF:'Bitte zuerst ein Foto oder PDF wählen.',
@@ -403,7 +407,7 @@ fld:{vm:'Food sales',vb:'Beverage sales',fi:'Opening stock',fa:'Purchases this m
 hint:{f:'Usage = opening stock + purchases − closing stock. Count stock on the same day each month.',p:'In Austria, employer costs (social insurance, payroll levies) usually add around 30 % on top of gross. Check the exact figure with your accountant.',w:'From your waste log. Already included in food usage; shown here separately.'},
 dish:'Dish name',del:'Delete',delI:'Delete ingredient',price:'Menu price incl. VAT',vat:'VAT',sold:'Sold per month',pcs:'pcs',ing:'Ingredient',gr:'Grams / portion',grS:'Grams',ppk:'Price €/kg',yld:'Yield %',cost:'Cost',addI:'+ Ingredient',cpp:'Cost per portion',fc:'Food cost',mpp:'Margin per portion (net)',pfor:x=>'Price for '+x,none:'No dishes yet.',
 venue:'Venue',venName:'Venue name',venCty:'Country (currency, VAT default)',venNote:'Each venue has its own recipes, costs and analysis. Switch at the top next to the logo.',venNew:'+ New venue',venDel:'Delete this venue',venDel2:'Tap again to delete',venDefault:'My venue',venNewName:n=>'Venue '+n,venLast:'The last venue can’t be deleted.',hVen:'Venues',
-hBack:'Backup',backP:'Saves all venues to one file. Keep it somewhere safe, e.g. Google Drive, so nothing is lost if the phone breaks.',bDown:'⬇ Download backup',bUp:'⬆ Load backup',bOk:n=>n+' venue(s) loaded.',bBad:'This file is not a Margo backup.',
+hBack:'Backup',bkNow:'Back up now',bkLater:'Later',bkNone:'No backup yet: your data lives only on this device. Back it up now, e.g. to Google Drive.',bkOld:n=>'Last backup '+n+' days ago. Back up now so nothing gets lost.',bkLast:d=>'Last backup: '+d,bkNever:'No backup on this device yet.',xDown:'⬇ Excel export (.xlsx)',xOk:'Excel file created.',xs:{r:'Recipes',i:'Ingredients',v:'Inventory',a:'Analysis'},xh:{r:['Dish','Menu price','VAT %','Cost/portion','Food cost %','Margin/portion','Suggested price','Sold/month','Margin/month'],i:['Dish','Ingredient','Quantity (g)','Price/kg','Yield %','Cost'],v:['Item','Area','Stock','Unit','Minimum stock','Reorder'],a:['Category','Cost','Base','%','Benchmark min %','Benchmark max %','Loss above benchmark']},xYes:'yes',backP:'Saves all venues to one file. Keep it somewhere safe, e.g. Google Drive, so nothing is lost if the phone breaks.',bDown:'⬇ Download backup',bUp:'⬆ Load backup',bOk:n=>n+' venue(s) loaded.',bBad:'This file is not a Margo backup.',
 repBtn:'📄 Report (PDF)',repHint:'On a phone, choose “Save as PDF” in the print dialog.',rep:{title:'Report: food cost and expenses',for:'Venue',date:'Date',cat:'Category',val:'Amount/month',sh:'Share',ref:'Benchmark',st:{ok:'within range',warn:'slightly above',bad:'too high',na:'–'},fix:'What to fix first',rec:'Dishes',price:'Menu price',recp:'Recommended price',ft:'Made with Margo. Benchmarks are industry rules of thumb and are not tax advice.',none:'No recipes entered.'},
 lgLink:'Legal notice & privacy',lgH:'Legal notice & privacy',aiNoServer:'The AI server for Margo access codes isn’t set up yet. Please use your own Claude API key (sk-ant-…).',tAI:'AI assistant',hAI:'AI assistant',
 invH:'📄 Read an invoice',invHelp:'Photo or PDF of a supplier invoice (Metro, Transgourmet …). The AI reads products and prices, converts them to net €/kg and suggests which ingredient in your recipes to update. You check before applying.',invF:'Invoice (photo or PDF, several pages OK)',invGo:'Read invoice',invWait:'The AI is reading the invoice… (can take 20–40 seconds)',invNoF:'Choose a photo or PDF first.',
@@ -435,7 +439,7 @@ fld:{vm:'Vânzări mâncare',vb:'Vânzări băuturi',fi:'Stoc inițial',fa:'Achi
 hint:{f:'Consum = stoc inițial + achiziții − stoc final. Fă inventarul în aceeași zi a fiecărei luni.',p:'Costurile angajatorului (asigurări, contribuții) adaugă de obicei în jur de 30 % peste brut în Austria. Verifică cifra exactă cu contabilul.',w:'Din jurnalul de risipă. E deja inclusă în consumul de marfă; aici o vezi separat.'},
 dish:'Nume preparat',del:'Șterge',delI:'Șterge ingredientul',price:'Preț în meniu, cu TVA',vat:'TVA',sold:'Vândute pe lună',pcs:'buc',ing:'Ingredient',gr:'Gram / porție',grS:'Gram',ppk:'Preț €/kg',yld:'Randament %',cost:'Cost',addI:'+ Ingredient',cpp:'Cost pe porție',fc:'Food cost',mpp:'Marjă pe porție (net)',pfor:x=>'Preț pentru '+x,none:'Niciun preparat încă.',
 venue:'Local',venName:'Numele localului',venCty:'Țara (moneda, TVA implicit)',venNote:'Fiecare local are rețetele, costurile și analiza lui. Schimbi localul sus, lângă logo.',venNew:'+ Local nou',venDel:'Șterge acest local',venDel2:'Apasă din nou ca să-l ștergi',venDefault:'Localul meu',venNewName:n=>'Local '+n,venLast:'Ultimul local nu poate fi șters.',hVen:'Localuri',
-hBack:'Backup',backP:'Salvează toate localurile într-un singur fișier. Păstrează-l undeva sigur, de exemplu în Google Drive, ca să nu pierzi nimic dacă se strică telefonul.',bDown:'⬇ Descarcă backup',bUp:'⬆ Încarcă backup',bOk:n=>'Am încărcat '+n+' local(uri).',bBad:'Fișierul nu e un backup Margo.',
+hBack:'Backup',bkNow:'Fă backup acum',bkLater:'Mai târziu',bkNone:'Încă n-ai făcut backup: datele stau doar pe acest dispozitiv. Salvează-le acum, de exemplu în Google Drive.',bkOld:n=>'Ultimul backup a fost acum '+n+' zile. Fă unul nou, ca să nu pierzi nimic.',bkLast:d=>'Ultimul backup: '+d,bkNever:'Încă niciun backup pe acest dispozitiv.',xDown:'⬇ Export Excel (.xlsx)',xOk:'Am creat fișierul Excel.',xs:{r:'Rețete',i:'Ingrediente',v:'Inventar',a:'Analiză'},xh:{r:['Preparat','Preț meniu','TVA %','Cost/porție','Food cost %','Marjă/porție','Preț recomandat','Vândute/lună','Marjă/lună'],i:['Preparat','Ingredient','Cantitate (g)','Preț/kg','Randament %','Cost'],v:['Produs','Zonă','Cantitate','Unitate','Stoc minim','De comandat'],a:['Categorie','Cost','Raportat la','%','Reper min %','Reper max %','Pierdere peste reper']},xYes:'da',backP:'Salvează toate localurile într-un singur fișier. Păstrează-l undeva sigur, de exemplu în Google Drive, ca să nu pierzi nimic dacă se strică telefonul.',bDown:'⬇ Descarcă backup',bUp:'⬆ Încarcă backup',bOk:n=>'Am încărcat '+n+' local(uri).',bBad:'Fișierul nu e un backup Margo.',
 repBtn:'📄 Raport (PDF)',repHint:'Pe telefon, alege „Salvează ca PDF” la imprimantă.',rep:{title:'Raport: food cost și cheltuieli',for:'Local',date:'Data',cat:'Categorie',val:'Sumă/lună',sh:'Procent',ref:'Reper',st:{ok:'în reper',warn:'puțin peste',bad:'prea mare',na:'–'},fix:'Ce să repari întâi',rec:'Preparate',price:'Preț meniu',recp:'Preț recomandat',ft:'Creat cu Margo. Reperele sunt orientative pentru branșă și nu înlocuiesc sfatul contabilului.',none:'Nicio rețetă introdusă.'},
 lgLink:'Impressum și confidențialitate',lgH:'Impressum și confidențialitate',aiNoServer:'Serverul AI pentru codurile de acces Margo nu e încă pornit. Folosește o cheie API Claude proprie (sk-ant-…).',tAI:'Asistent AI',hAI:'Asistent AI',
 invH:'📄 Citește o factură',invHelp:'Poză sau PDF cu factura de la furnizor (Metro, Transgourmet …). AI-ul citește produsele și prețurile, le transformă în €/kg net și îți propune ce ingredient din rețete să actualizeze. Verifici tu înainte să aplici.',invF:'Factura (poză sau PDF, merg și mai multe pagini)',invGo:'Citește factura',invWait:'AI-ul citește factura… (poate dura 20–40 de secunde)',invNoF:'Alege mai întâi o poză sau un PDF.',
@@ -609,7 +613,7 @@ function renderVenues(){$('#prof').innerHTML=P.list.map(x=>`<option value="${x.i
 $('#prof').setAttribute('aria-label',t().venue);
 const cur=P.list.find(x=>x.id===P.cur);$('#pName').value=cur?cur.name:'';
 $('#pCty').innerHTML=Object.entries(CTY).map(([k,c])=>`<option value="${k}"${k===S.cfg.c?' selected':''}>${esc(c.n)} · ${c.cur}</option>`).join('')}
-function renderAll(){renderStatic();renderForm();renderRecipes();renderTop();renderUnits();renderStock();renderPhoto();renderKassa();renderPrices()}
+function renderAll(){renderStatic();renderForm();renderRecipes();renderTop();renderUnits();renderStock();renderPhoto();renderKassa();renderPrices();if(typeof renderBackup==='function')renderBackup()}
 
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('margo-lang',lang)}catch(e){}renderAll()}));
 $('#mform').addEventListener('input',e=>{const k=e.target.dataset.m;if(!k)return;S.m[k]=e.target.value;save();renderTop()});
@@ -840,7 +844,7 @@ armV=0;e.target.textContent=T.venDel;LS.del(pkey(P.cur));P.list=P.list.filter(x=
 $('#bDown').addEventListener('click',()=>{save();
 const all={app:'margo',v:2,at:new Date().toISOString(),cur:P.cur,profiles:P.list.map(x=>({id:x.id,name:x.name,data:LS.get(pkey(x.id))}))};
 const blob=new Blob([JSON.stringify(all,null,1)],{type:'application/json'}),a=document.createElement('a');
-a.href=URL.createObjectURL(blob);a.download='margo-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();
+bkMark();a.href=URL.createObjectURL(blob);a.download='margo-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();
 setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)});
 $('#bFile').addEventListener('change',async e=>{const T=t(),f=e.target.files[0];if(!f)return;
 try{const d=JSON.parse(await f.text());let n=0;save();
@@ -851,6 +855,56 @@ else if(d.m&&Array.isArray(d.r))put(newId(),T.venNewName(P.list.length+1),d);
 if(!n)throw 0;saveP();loadS();renderAll();$('#bMsg').textContent=T.bOk(n)}
 catch(x){$('#bMsg').textContent=T.bBad}
 e.target.value=''});
+
+// ---- reminder de backup (datele stau doar pe dispozitiv)
+const BK_DAYS=7,BK_SNOOZE=3,DAY=864e5;
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+if(!lsGet('margo-first'))lsSet('margo-first',new Date().toISOString());
+function bkMark(){lsSet('margo-lastbak',new Date().toISOString());lsSet('margo-baksnooze','');renderBackup()}
+function hasData(){return P.list.some(x=>{const d=LS.get(pkey(x.id));return d&&((d.r||[]).length||(d.inv||[]).length)})}
+function renderBackup(){const T=t(),now=Date.now(),last=Date.parse(lsGet('margo-lastbak')||''),first=Date.parse(lsGet('margo-first')||'')||now,snz=Date.parse(lsGet('margo-baksnooze')||'')||0;
+const el=$('#bkLast');if(el)el.textContent=isFinite(last)?T.bkLast(new Date(last).toLocaleDateString(CTY[S.cfg.c].loc)):T.bkNever;
+const age=isFinite(last)?Math.floor((now-last)/DAY):null;
+const due=hasData()&&now>=snz&&(age===null?now-first>=BK_DAYS*DAY:age>=BK_DAYS);
+$('#bkBan').hidden=!due;if(due)$('#bkTxt').textContent=age===null?T.bkNone:T.bkOld(age)}
+$('#bkNow').addEventListener('click',()=>$('#bDown').click());
+$('#bkLater').addEventListener('click',()=>{lsSet('margo-baksnooze',new Date(Date.now()+BK_SNOOZE*DAY).toISOString());renderBackup()});
+
+// ---- export Excel (.xlsx) fără biblioteci, merge și offline
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function zipStore(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+for(const[name,txt]of files){const nb=enc.encode(name),db=enc.encode(txt),crc=crc32(db);
+const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);lh.setUint16(10,0,true);lh.setUint16(12,0x21,true);lh.setUint32(14,crc,true);lh.setUint32(18,db.length,true);lh.setUint32(22,db.length,true);lh.setUint16(26,nb.length,true);lh.setUint16(28,0,true);
+parts.push(new Uint8Array(lh.buffer),nb,db);
+const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(10,0,true);ch.setUint16(12,0,true);ch.setUint16(14,0x21,true);ch.setUint32(16,crc,true);ch.setUint32(20,db.length,true);ch.setUint32(24,db.length,true);ch.setUint16(28,nb.length,true);ch.setUint32(42,off,true);
+cd.push(new Uint8Array(ch.buffer),nb);off+=30+nb.length+db.length}
+const cdLen=cd.reduce((a,x)=>a+x.length,0),end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cdLen,true);end.setUint32(16,off,true);
+return new Blob([...parts,...cd,new Uint8Array(end.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+const xe=v=>String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const xcol=i=>{let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=(i-1-m)/26}return s};
+function xSheet(rows,widths){const r=rows.map((row,ri)=>'<row r="'+(ri+1)+'">'+row.map((v,ci)=>{const ref=xcol(ci)+(ri+1),st=ri===0?' s="1"':'';
+if(typeof v==='number')return isFinite(v)?'<c r="'+ref+'"'+st+'><v>'+(Math.round(v*100)/100)+'</v></c>':'';
+if(v===''||v==null)return '';return '<c r="'+ref+'" t="inlineStr"'+st+'><is><t xml:space="preserve">'+xe(v)+'</t></is></c>'}).join('')+'</row>').join('');
+const cols='<cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols>';
+return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'+cols+'<sheetData>'+r+'</sheetData></worksheet>'}
+function buildXlsx(){const T=t(),H=T.xh,N=T.xs,c=calc();
+const rec=[H.r],ing=[H.i];
+S.r.forEach(r=>{const k=rc(r);rec.push([r.n||'',num(r.p),num(r.t),k.cost,k.fc,k.mg,k.rec,k.sold,k.mg*k.sold]);
+(r.i||[]).forEach(x=>{if(!x.n&&!num(x.q))return;ing.push([r.n||'',x.n||'',num(x.q),num(x.pr),num(x.y),num(x.q)/1000*num(x.pr)/(Math.max(num(x.y),1)/100)])})});
+const inv=[H.v];(S.inv||[]).forEach(x=>{const m=x.min===''||x.min==null?NaN:num(x.min);inv.push([x.n,(T.CAT||{})[x.c]||x.c,num(x.q),x.u||'',m,isFinite(m)&&num(x.q)<=m?T.xYes:''])});
+const an=[H.a];c.cats.forEach(x=>an.push([(T.cn||{})[x.k]||x.k,x.v,x.b,x.p,x.lo,x.hi,x.sum?NaN:x.x]));
+const sh=[[N.r,rec,[34,12,8,14,15,14,15,14,14]],[N.i,ing,[30,30,14,12,13,12]],[N.v,inv,[30,14,12,10,15,14]],[N.a,an,[34,14,14,10,15,15,22]]];
+const wb='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sh.map((x,i)=>'<sheet name="'+xe(x[0].slice(0,31))+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>';
+const wbr='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sh.map((x,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId'+(sh.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+const ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sh.map((x,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>';
+const rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+const sty='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+return zipStore([['[Content_Types].xml',ct],['_rels/.rels',rels],['xl/workbook.xml',wb],['xl/_rels/workbook.xml.rels',wbr],['xl/styles.xml',sty],...sh.map((x,i)=>['xl/worksheets/sheet'+(i+1)+'.xml',xSheet(x[1],x[2])])])}
+$('#xDown').addEventListener('click',()=>{save();const v=P.list.find(x=>x.id===P.cur),blob=buildXlsx(),a=document.createElement('a');
+const nm=String(v?v.name:'margo').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'')||'margo';
+a.href=URL.createObjectURL(blob);a.download='margo-'+nm+'-'+new Date().toISOString().slice(0,10)+'.xlsx';document.body.appendChild(a);a.click();
+setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);$('#bMsg').textContent=t().xOk});
 
 // ---- raport pentru patron (se printează / salvează ca PDF)
 function buildReport(){const T=t(),R=T.rep,c=calc(),v=P.list.find(x=>x.id===P.cur);

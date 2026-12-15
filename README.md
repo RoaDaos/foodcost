@@ -10,6 +10,8 @@ Aplicație web (PWA) în germană, engleză și română: https://roadaos.github
 - **Inventar**: stoc pe produs, împărțit pe Bucătărie și Bar, cu − / +, stoc minim cu listă „de comandat”, marfă primită pe rânduri (nume; cantitate; unitate) sau citită de AI din poză (Lieferschein, factură, listă scrisă de mână), istoric și listă de inventar de printat; vânzările din casa de marcat (CSV sau poză cu Z-Bericht) se scad din stoc după ce legi o dată fiecare articol; prețuri pe furnizor din facturi, cu cel mai ieftin furnizor pe lista de cumpărături și alertă la scumpiri; stocul trece direct în „meniul zilei”.
 - **Asistent AI**: rețetă din text, factură citită din poză/PDF, meniul zilei din stoc.
 - **Backup** ca fișier (toate localurile) și restaurare.
+- **Reminder de backup**: dacă n-ai făcut backup de 7 zile, apare un banner sus („Fă backup acum” / „Mai târziu”, amânare 3 zile).
+- **Export Excel (.xlsx)**: rețete, ingrediente, inventar și analiză, în foi separate (tab-ul Date → Backup). Merge și offline.
 - Datele stau doar pe dispozitiv; fără cont, fără tracking.
 
 ## Fișiere
@@ -38,7 +40,7 @@ Aplicație web (PWA) în germană, engleză și română: https://roadaos.github
 ## Pașii următori
 ### Acum (decembrie)
 - [ ] Completează datele din `[paranteze]` în pagina Impressum și confidențialitate (în `index.html`, căutare după `LG=`).
-- [ ] Șterge copiile duble din repo: `index (1).html`, `index .html`, `sw (1).js`, `sw .js`, `manifest (1).webmanifest`, `manifest .webmanifest`, `icon-* (1).png`, `icon-* .png`, `pt github*.png`.
+- [x] Copiile duble șterse din repo (15.12.2026).
 - [ ] Test cu facturi reale (Metro, Transgourmet) și 10 rețete proprii.
 - [ ] Primii 2–3 testeri gratuiți (flyer + vizite).
 

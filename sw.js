@@ -1,4 +1,4 @@
-const CACHE = 'foodcost-v17';
+const CACHE = 'foodcost-v18';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -18,6 +18,7 @@ self.addEventListener('fetch', e => {
   if (new URL(e.request.url).hostname.endsWith('open-meteo.com')) return; // prognoza vine mereu de pe internet
   if (new URL(e.request.url).href.startsWith(self.registration.scope + 'meteo/')) return; // aplicația meteo are propriul sw.js
   if (new URL(e.request.url).href.startsWith(self.registration.scope + 'start/')) return; // pagina de prezentare
+  if (new URL(e.request.url).href.startsWith(self.registration.scope + 'import/')) return; // rețete de importat: mereu de pe internet
   if (e.request.mode === 'navigate') {
     e.respondWith(fetch(e.request).then(r => {
       const copy = r.clone(); caches.open(CACHE).then(c => c.put('index.html', copy)); return r;

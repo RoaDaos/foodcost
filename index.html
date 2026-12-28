@@ -160,6 +160,10 @@ button.pri{background:var(--red);border-color:var(--red);color:#fff}
 .pbar button{min-height:40px;padding:6px 12px}
 @media(max-width:600px){.brand{padding-block:10px;row-gap:8px}.pbar{order:3;width:100%;margin-left:0}.pbar label{display:none}.pbar select{flex:1;max-width:none}.lang button{min-width:40px;padding:6px 8px}}
 .foot{background:#1d1a17;color:#d9d1c6;margin-top:40px}.foot a{color:#fff}.foot .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.wxd{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.wxd .wt{font:700 26px/1 "Barlow Condensed",sans-serif;white-space:nowrap}.wxd small{grid-column:2/-1;color:var(--mute);font-size:13px}.wxd.open .wv{color:var(--ok);font-weight:600}.wxd.part .wv{color:var(--gold);font-weight:600}
+@media(max-width:600px){.wxd{grid-template-columns:5.4em minmax(0,1fr) auto}}
+.wxtip{border-left:6px solid var(--gold);background:var(--paper);padding:14px 18px;margin:0 0 20px}.wxtip.hot{border-color:var(--ok)}.wxtip b{display:block;font:700 24px/1.15 "Barlow Condensed",sans-serif}.wxtip ul{margin:8px 0 0;padding-left:20px}.wxtip a{color:inherit}
 .legal p{max-width:70ch}.legal h3{margin:22px 0 8px}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
 #report{display:none}
@@ -190,10 +194,11 @@ button.pri{background:var(--red);border-color:var(--red);color:#fff}
 <div class="bkban" id="bkBan" role="status" hidden><p id="bkTxt"></p><div class="row"><button class="pri" id="bkNow" data-t="bkNow"></button><button class="ghost" id="bkLater" data-t="bkLater"></button></div></div>
 <section class="band hero" id="hero" aria-live="polite"></section>
 <nav class="tabs" aria-label="Menu">
-<a href="#analiza" data-t="tA"></a><a href="#costuri" data-t="tC"></a><a href="#retete" data-t="tR"></a><a href="#inventar" data-t="tI"></a><a href="#ai" data-t="tAI"></a><a href="#date" data-t="tD"></a>
+<a href="#analiza" data-t="tA"></a><a href="#costuri" data-t="tC"></a><a href="#retete" data-t="tR"></a><a href="#inventar" data-t="tI"></a><a href="#meteo" data-t="tW"></a><a href="#ai" data-t="tAI"></a><a href="#date" data-t="tD"></a>
 </nav>
 <main>
 <section class="band" id="analiza"><div class="wrap">
+<div id="wxHome"></div>
 <div class="row" style="justify-content:space-between;align-items:center;margin:0 0 8px"><h2 data-t="hAn" style="margin:0"></h2><button class="pri" id="repBtn" data-t="repBtn"></button></div>
 <p class="note" id="repHint" data-t="repHint" style="margin-top:0"></p>
 <div id="bars"></div>
@@ -291,6 +296,20 @@ button.pri{background:var(--red);border-color:var(--red);color:#fff}
 </div>
 <h3 data-t="iLogH" style="margin:24px 0 8px"></h3>
 <div id="iLog"></div>
+</div></section>
+<section class="band" id="meteo" hidden><div class="wrap form">
+<h2 data-t="wxH"></h2>
+<p class="note" data-t="wxNote"></p>
+<div id="wxTip" aria-live="polite"></div>
+<div id="wxDays"></div>
+<p class="note" id="wxMsg" role="status"></p>
+<div class="card" style="margin-top:20px"><h3 data-t="wxSet"></h3>
+<form class="row" id="wxF" style="align-items:end"><label for="wxQ" style="flex:1 1 200px"><span data-t="wxTown"></span><input id="wxQ" autocomplete="off"></label><button class="pri" data-t="wxFind"></button></form>
+<div id="wxRes" class="row"></div><p id="wxPl"></p>
+<div class="grid4"><label for="wxMin"><span data-t="wxMinL"></span><span class="in"><input id="wxMin" inputmode="decimal"><em>°C</em></span></label>
+<label for="wxO"><span data-t="wxOpen"></span><input id="wxO" type="time"></label><label for="wxC"><span data-t="wxClose"></span><input id="wxC" type="time"></label></div>
+<p class="note" data-t="wxMinN"></p></div>
+<p class="note"><span data-t="wxSrc"></span> <a href="https://open-meteo.com/" style="color:inherit">Open-Meteo</a> (GeoSphere Austria, DWD, ECMWF), CC BY 4.0.</p>
 </div></section>
 <section class="band" id="ai" hidden><div class="wrap form">
 <h2 data-t="hAI"></h2>
@@ -613,7 +632,7 @@ function renderVenues(){$('#prof').innerHTML=P.list.map(x=>`<option value="${x.i
 $('#prof').setAttribute('aria-label',t().venue);
 const cur=P.list.find(x=>x.id===P.cur);$('#pName').value=cur?cur.name:'';
 $('#pCty').innerHTML=Object.entries(CTY).map(([k,c])=>`<option value="${k}"${k===S.cfg.c?' selected':''}>${esc(c.n)} · ${c.cur}</option>`).join('')}
-function renderAll(){renderStatic();renderForm();renderRecipes();renderTop();renderUnits();renderStock();renderPhoto();renderKassa();renderPrices();if(typeof renderBackup==='function')renderBackup()}
+function renderAll(){renderStatic();renderForm();renderRecipes();renderTop();renderUnits();renderStock();renderPhoto();renderKassa();renderPrices();if(typeof renderBackup==='function')renderBackup();renderWx()}
 
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('margo-lang',lang)}catch(e){}renderAll()}));
 $('#mform').addEventListener('input',e=>{const k=e.target.dataset.m;if(!k)return;S.m[k]=e.target.value;save();renderTop()});
@@ -1174,21 +1193,86 @@ const LG={
 de:`<h3>Impressum</h3><p>[Vor- und Nachname]<br>[Adresse]<br>E-Mail: [E-Mail]<br>Unternehmensgegenstand: [Gewerbe]<br>UID: [falls vorhanden] · Gewerbebehörde: [Bezirkshauptmannschaft]<br>Mitglied der Wirtschaftskammer Oberösterreich</p>
 <h3>Datenschutz</h3><p>Margo speichert Ihre Daten (Rezepte, Kosten, Betriebe) nur im Browser dieses Geräts. Es gibt kein Benutzerkonto und kein Tracking.</p>
 <p>Nur wenn Sie eine KI-Funktion nutzen (Rezept aus Text, Rechnung lesen, Tagesmenü), werden der eingegebene Text bzw. das Rechnungsfoto an Anthropic (Claude) zur Verarbeitung gesendet – direkt mit Ihrem eigenen API-Schlüssel oder über den Margo-Server mit Zugangscode. Rechnungen können Namen und Adressen enthalten: übermitteln Sie nur, was nötig ist.</p>
-<p>Die App wird über GitHub Pages bereitgestellt; dabei verarbeitet GitHub technisch notwendige Zugriffsdaten (z. B. IP-Adresse). Schriften werden über Bunny Fonts (EU) geladen, ohne Cookies.</p>
+<p>Die App wird über GitHub Pages bereitgestellt; dabei verarbeitet GitHub technisch notwendige Zugriffsdaten (z. B. IP-Adresse). Schriften werden über Bunny Fonts (EU) geladen, ohne Cookies. Wenn Sie einen Ort für das Wetter festlegen, werden Ort und IP-Adresse an Open-Meteo übermittelt.</p>
 <p>Verantwortlich und Kontakt für Auskunft, Berichtigung und Löschung: siehe Impressum. Beschwerden: Österreichische Datenschutzbehörde.</p>`,
 en:`<h3>Legal notice</h3><p>[First and last name]<br>[Address]<br>Email: [email]<br>Business: [trade licence]<br>VAT ID: [if any]</p>
 <h3>Privacy</h3><p>Margo stores your data (recipes, costs, venues) only in this device’s browser. There is no user account and no tracking.</p>
 <p>Only when you use an AI feature (recipe from text, read invoice, daily menu) is the text or invoice photo you provide sent to Anthropic (Claude) for processing – directly with your own API key, or via the Margo server with an access code. Invoices can contain names and addresses: only send what is needed.</p>
-<p>The app is served via GitHub Pages, which processes technically necessary access data (e.g. IP address). Fonts are loaded from Bunny Fonts (EU), without cookies.</p>
+<p>The app is served via GitHub Pages, which processes technically necessary access data (e.g. IP address). Fonts are loaded from Bunny Fonts (EU), without cookies. If you set a town for the weather, the location and IP address are sent to Open-Meteo.</p>
 <p>Controller and contact for access, correction and deletion: see legal notice.</p>`,
 ro:`<h3>Impressum</h3><p>[Nume și prenume]<br>[Adresă]<br>E-mail: [e-mail]<br>Activitate: [Gewerbe]<br>UID: [dacă există]</p>
 <h3>Confidențialitate</h3><p>Margo păstrează datele tale (rețete, costuri, localuri) doar în browserul acestui dispozitiv. Nu există cont de utilizator și nici urmărire (tracking).</p>
 <p>Doar când folosești o funcție AI (rețetă din text, citire factură, meniul zilei), textul sau poza facturii sunt trimise la Anthropic (Claude) pentru prelucrare – direct cu cheia ta API sau prin serverul Margo, cu cod de acces. Facturile pot conține nume și adrese: trimite doar ce e necesar.</p>
-<p>Aplicația e găzduită pe GitHub Pages, care prelucrează datele tehnice necesare (de ex. adresa IP). Fonturile se încarcă de la Bunny Fonts (UE), fără cookie-uri.</p>
+<p>Aplicația e găzduită pe GitHub Pages, care prelucrează datele tehnice necesare (de ex. adresa IP). Fonturile se încarcă de la Bunny Fonts (UE), fără cookie-uri. Dacă alegi o localitate pentru meteo, locul și adresa IP sunt trimise la Open-Meteo.</p>
 <p>Operator și contact pentru acces, corectare și ștergere: vezi Impressum.</p>`};
 function renderLegal(){$('#lgBody').innerHTML=LG[lang]}
 
-const views=['analiza','costuri','retete','inventar','ai','date','legal'];
+// ---- Meteo și terasă: prognoza combinată din 3 modele -> verdict pe terasă și ce să pregătești
+const LW={
+de:{tW:'Wetter & Terrasse',wxH:'Wetter und Terrasse',wxNote:'Zeigt für jeden Tag, ob sich die Terrasse lohnt und was Sie vorbereiten sollten. Gerechnet wird nur mit Ihren Öffnungszeiten.',wxSet:'Einstellungen',wxTown:'Ort des Lokals',wxFind:'Suchen',wxMinL:'Terrasse ab (gefühlt)',wxOpen:'Öffnet',wxClose:'Schließt',wxMinN:'Ab dieser gefühlten Temperatur gilt die Terrasse als nutzbar.',wxSrc:'Wetterdaten:',
+wxAsk:'Suchen Sie unten den Ort Ihres Lokals, dann erscheint die Vorschau.',wxLoad:'Vorschau wird geladen …',wxErr:'Die Vorschau konnte nicht geladen werden. Internet prüfen und die Seite neu öffnen.',wxOld:d=>'Kein Internet. Stand: '+d,wxNo:'Ort nicht gefunden. Bitte anders schreiben.',wxAt:n=>'Aktueller Ort: '+n,
+today:'Heute',tom:'Morgen',vO:'Terrasse vorbereiten',vP:h=>'Terrasse nur '+h,vN:'Drinnen planen',rain:'Regen',dry:'trocken',gust:'Böen',unsure:'Modelle uneinig, am Vortag nochmals prüfen',far:'noch unsicher',sun:'Sonne',cld:'bewölkt',wet:'Regen',snow:'Schnee',
+tipO:(d,t,w)=>d+' '+t+'° und '+w+': Terrasse vorbereiten',tipC:(d,t)=>d+' nur '+t+'°: Gäste bleiben drinnen',tipN:'In den nächsten 7 Tagen kein Terrassentag',more:'Kalte Getränke großzügiger bestellen (Bier, Limonade, Mineralwasser).',soup:'Weniger Suppe und Eintopf ansetzen.',warm:'Mehr Suppe, Eintopf und Heißgetränke einplanen.',low:n=>'Jetzt unter Mindestbestand: '+n,dish:n=>'Kleinere Menge vorbereiten: '+n,dishW:n=>'Passt gut als Tagesgericht: '+n,staff:'Service für die Terrasse einteilen.',link:'Alle Tage ansehen'},
+en:{tW:'Weather & terrace',wxH:'Weather and terrace',wxNote:'Shows for each day whether the terrace is worth opening and what to prepare. Only your opening hours are counted.',wxSet:'Settings',wxTown:'Venue location',wxFind:'Search',wxMinL:'Terrace from (feels like)',wxOpen:'Opens',wxClose:'Closes',wxMinN:'From this feels-like temperature the terrace counts as usable.',wxSrc:'Weather data:',
+wxAsk:'Search for your venue’s town below to see the forecast.',wxLoad:'Loading forecast…',wxErr:'The forecast could not be loaded. Check your internet and reopen the page.',wxOld:d=>'No internet. As of '+d,wxNo:'Town not found. Try another spelling.',wxAt:n=>'Current location: '+n,
+today:'Today',tom:'Tomorrow',vO:'Prepare the terrace',vP:h=>'Terrace only '+h,vN:'Plan for indoors',rain:'rain',dry:'dry',gust:'gusts',unsure:'models disagree, check again the day before',far:'still uncertain',sun:'sun',cld:'cloudy',wet:'rain',snow:'snow',
+tipO:(d,t,w)=>d+' '+t+'° and '+w+': prepare the terrace',tipC:(d,t)=>d+' only '+t+'°: guests stay indoors',tipN:'No terrace day in the next 7 days',more:'Order more cold drinks (beer, soft drinks, mineral water).',soup:'Prepare less soup and stew.',warm:'Plan more soup, stew and hot drinks.',low:n=>'Below minimum stock now: '+n,dish:n=>'Prepare a smaller batch: '+n,dishW:n=>'Good as today’s special: '+n,staff:'Schedule service staff for the terrace.',link:'See all days'},
+ro:{tW:'Meteo și terasă',wxH:'Meteo și terasă',wxNote:'Arată pentru fiecare zi dacă merită terasa și ce să pregătești. Se iau în calcul doar orele tale de program.',wxSet:'Setări',wxTown:'Localitatea restaurantului',wxFind:'Caută',wxMinL:'Terasă de la (resimțit)',wxOpen:'Deschide',wxClose:'Închide',wxMinN:'De la această temperatură resimțită, terasa e considerată bună de folosit.',wxSrc:'Date meteo:',
+wxAsk:'Caută mai jos localitatea restaurantului și apare prognoza.',wxLoad:'Se încarcă prognoza…',wxErr:'Prognoza nu s-a putut încărca. Verifică internetul și redeschide pagina.',wxOld:d=>'Fără internet. Date de la '+d,wxNo:'Nu am găsit localitatea. Scrie-o altfel.',wxAt:n=>'Localitatea acum: '+n,
+today:'Azi',tom:'Mâine',vO:'Pregătește terasa',vP:h=>'Terasă doar '+h,vN:'Planifică interiorul',rain:'ploaie',dry:'uscat',gust:'rafale',unsure:'modelele nu sunt de acord, verifică din nou cu o zi înainte',far:'încă nesigur',sun:'soare',cld:'nori',wet:'ploaie',snow:'ninsoare',
+tipO:(d,t,w)=>d+', '+t+'° și '+w+': pregătește terasa',tipC:(d,t)=>d+', doar '+t+'°: clienții stau înăuntru',tipN:'Nicio zi de terasă în următoarele 7 zile',more:'Comandă mai multe băuturi reci (bere, sucuri, apă minerală).',soup:'Pregătește mai puțină ciorbă și tocană.',warm:'Pregătește mai multă supă, tocană și băuturi calde.',low:n=>'Acum sub stocul minim: '+n,dish:n=>'Fă o cantitate mai mică: '+n,dishW:n=>'Merge bine ca meniul zilei: '+n,staff:'Pune ospătari și pe terasă.',link:'Vezi toate zilele'}};
+for(const k in LW){const{tW,...x}=LW[k];L[k].tW=tW;Object.keys(x).filter(q=>q.startsWith('wx')).forEach(q=>L[k][q]=x[q])}
+// Open-Meteo e gratuit doar pentru uz necomercial. Înainte de primul client plătitor: abonament, cheia aici.
+const WX_KEY='';
+const WX_M=['geosphere_claef_austria','dwd_icon_seamless','ecmwf_ifs'];
+const wxU=(h,q)=>'https://'+(WX_KEY?'customer-':'')+h+'.open-meteo.com/v1/'+q+(WX_KEY?'&apikey='+WX_KEY:'');
+const wxC=()=>{const w=S.wx&&typeof S.wx==='object'?S.wx:{};return{...w,min:w.min==null||w.min===''?'18':w.min,o:w.o||'11:00',c:w.c||'22:00'}};
+let wxD=null,wxBusy='',wxFail='',wxFound=[];
+const wxK=w=>w.lat+','+w.lon;
+async function wxGet(u){const c=new AbortController(),k=setTimeout(()=>c.abort(),15000);try{const r=await fetch(u,{signal:c.signal,cache:'no-store'});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(k)}}
+async function wxLoad(){const w=wxC();if(w.lat==null)return;const k=wxK(w);
+if(!wxD||wxD.k!==k){const o=LS.get('margo-wx-'+k);wxD=o&&o.k===k?o:null;if(wxD)wxPaint()}
+if((wxD&&Date.now()-wxD.at<36e5)||wxBusy===k||(wxFail===k&&Date.now()-wxFail2<6e4))return;wxBusy=k;
+const R=await Promise.all(WX_M.map(m=>wxGet(wxU('api',`forecast?latitude=${w.lat}&longitude=${w.lon}&hourly=temperature_2m,apparent_temperature,precipitation,wind_gusts_10m,cloud_cover,snowfall&forecast_days=7&timezone=auto&models=${m}`)).then(r=>r.hourly).catch(()=>null)));
+wxBusy='';const g=R.filter(h=>h&&h.time);
+if(!g.length){wxFail=k;wxFail2=Date.now()}else{wxFail='';const n={k,at:Date.now(),g};LS.set('margo-wx-'+k,n);if(wxK(wxC())===k)wxD=n}
+wxPaint()}
+let wxFail2=0;
+// pe zi: orele de program; terasa merge într-o oră dacă e destul de cald, fără ploaie și fără vânt tare
+function wxDays(){const w=wxC();if(!wxD||wxD.k!==wxK(w))return[];const mn=num(w.min),o=+w.o.slice(0,2)||0;let c=+w.c.slice(0,2)||0;if(c<=o)c+=24;
+const by=new Map(),av=a=>a.reduce((x,y)=>x+y,0)/a.length;
+wxD.g.forEach((h,m)=>h.time.forEach((t,i)=>{if(!isFinite(h.temperature_2m[i])||h.temperature_2m[i]===null)return;(by.get(t)||by.set(t,[]).get(t)).push({T:h.temperature_2m[i],A:h.apparent_temperature?.[i]??h.temperature_2m[i],P:h.precipitation?.[i]??0,G:h.wind_gusts_10m?.[i]??0,C:h.cloud_cover?.[i]??50,S:h.snowfall?.[i]??0})}));
+const td=new Date(),pad=x=>String(x).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),out=[];
+for(let i=0;i<7;i++){const d=new Date(td.getFullYear(),td.getMonth(),td.getDate()+i,12),H=[];
+for(let h=o;h<c;h++){const dd=new Date(d.getFullYear(),d.getMonth(),d.getDate()+(h>23?1:0),12);if(i===0&&h<td.getHours())continue;const v=by.get(iso(dd)+'T'+pad(h%24)+':00');if(!v)continue;const wet=v.filter(x=>x.P>=.2).length/v.length;
+H.push({h:h%24,T:av(v.map(x=>x.T)),A:av(v.map(x=>x.A)),P:av(v.map(x=>x.P)),S:av(v.map(x=>x.S)),G:av(v.map(x=>x.G)),C:av(v.map(x=>x.C)),wet,sp:Math.max(...v.map(x=>x.T))-Math.min(...v.map(x=>x.T))})}
+if(!H.length)continue;H.forEach(x=>x.ok=x.A>=mn&&x.wet<.5&&x.G<45);
+let b=[],r=[];H.forEach(x=>{if(x.ok){r.push(x);if(r.length>b.length)b=r}else r=[]});
+const P=H.reduce((a,x)=>a+x.P,0),sn=H.reduce((a,x)=>a+x.S,0),day=H.filter(x=>x.h>=8&&x.h<20),C=av((day.length?day:H).map(x=>x.C)),k=H.filter(x=>x.ok).length/H.length;
+out.push({i,d,T:Math.round(Math.max(...H.map(x=>x.T))),P,G:Math.max(...H.map(x=>x.G)),v:k>=.6?'open':b.length>=3?'part':'no',span:b.length?b[0].h+'–'+((b[b.length-1].h+1)%24):'',w:sn>.3?'snow':P>=1?'wet':C<50?'sun':'cld',uns:av(H.map(x=>x.sp))>3||H.filter(x=>x.wet>0&&x.wet<1).length/H.length>.35})}
+return out}
+const wxDn=x=>{const W=LW[lang];if(x.i<2)return x.i?W.tom:W.today;const s=x.d.toLocaleDateString(lang==='en'?'en-GB':lang==='ro'?'ro-RO':'de-AT',{weekday:'long'});return s[0].toUpperCase()+s.slice(1)};
+function wxTip(ds){const W=LW[lang],hit=ds.find(x=>x.v==='open'&&x.T>=20)||ds.find(x=>x.v==='open'),names=(a,f)=>a.filter(f).map(x=>x.n).slice(0,4).join(', ');invOk();
+const SOUP=/supp|soup|ciorb|sup[aă]\b|gulasch|gulaș|eintopf|stew|tocan/i,soup=names(S.r,x=>SOUP.test(x.n)),low=names(S.inv,x=>x.c==='b'&&isLow(x));
+if(hit){const l=[W.staff];if(hit.T>=22){l.push(W.more);if(low)l.push(W.low(low));l.push(soup?W.dish(soup):W.soup)}return{hot:1,h:W.tipO(wxDn(hit),hit.T,W[hit.w]),l}}
+const cold=ds.find(x=>x.T<=8);if(cold)return{h:W.tipC(wxDn(cold),cold.T),l:[W.warm,...(soup?[W.dishW(soup)]:[])]};
+return{h:W.tipN,l:[]}}
+function wxPaint(){const T=t(),W=LW[lang],w=wxC(),ds=wxDays(),tip=ds.length?wxTip(ds):null;
+const th=x=>tip?`<div class="wxtip${tip.hot?' hot':''}"><b>${esc(tip.h)}</b>${tip.l.length?`<ul>${tip.l.map(y=>`<li>${esc(y)}</li>`).join('')}</ul>`:''}${x}</div>`:'';
+$('#wxTip').innerHTML=th('');$('#wxHome').innerHTML=th(`<p style="margin:8px 0 0"><a href="#meteo">${W.link}</a></p>`);
+$('#wxDays').innerHTML=ds.map(x=>`<div class="wxd ${x.v}"><b>${wxDn(x)}</b><span class="wv">${x.v==='open'?W.vO:x.v==='part'?W.vP(x.span):W.vN}</span><span class="wt">${x.T}°</span><small>${W[x.w]}${x.P>=.2?', '+x.P.toLocaleString(CTY[S.cfg.c].loc,{maximumFractionDigits:1})+' mm':x.w==='wet'?'':', '+W.dry}${x.G>=45?', '+W.gust+' '+Math.round(x.G)+' km/h':''}${x.i>=5?', '+W.far:x.uns?', '+W.unsure:''}</small></div>`).join('');
+const old=wxD&&ds.length&&Date.now()-wxD.at>3*36e5;
+$('#wxMsg').textContent=w.lat==null?T.wxAsk:ds.length?(old?T.wxOld(new Date(wxD.at).toLocaleString(CTY[S.cfg.c].loc)):''):wxFail===wxK(w)?T.wxErr:T.wxLoad;
+$('#wxPl').textContent=w.n?T.wxAt(w.n):''}
+function renderWx(){const w=wxC();$('#wxMin').value=w.min;$('#wxO').value=w.o;$('#wxC').value=w.c;$('#wxRes').innerHTML='';wxPaint();wxLoad()}
+$('#wxF').addEventListener('submit',async e=>{e.preventDefault();const q=$('#wxQ').value.trim();if(!q)return;const T=t();$('#wxRes').textContent='…';
+try{const r=await wxGet(wxU('geocoding-api','search?count=5&language='+lang+'&name='+encodeURIComponent(q)));wxFound=r.results||[];
+$('#wxRes').innerHTML=wxFound.length?wxFound.map((x,i)=>`<button type="button" class="ghost" data-w="${i}">${esc([x.name,x.admin1,x.country].filter(Boolean).join(', '))}</button>`).join(''):T.wxNo}catch(e){$('#wxRes').textContent=T.wxErr}});
+$('#wxRes').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const x=wxFound[+b.dataset.w];S.wx={...wxC(),n:x.name,lat:+x.latitude.toFixed(3),lon:+x.longitude.toFixed(3)};save();$('#wxQ').value='';wxFail='';renderWx()});
+[['#wxMin','min'],['#wxO','o'],['#wxC','c']].forEach(([q,k])=>$(q).addEventListener('change',e=>{if(k!=='min'&&!e.target.value)return;S.wx={...wxC(),[k]:e.target.value};save();wxPaint()}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wxLoad()});
+
+const views=['analiza','costuri','retete','inventar','meteo','ai','date','legal'];
 function show(){const h=location.hash.slice(1),v=views.includes(h)?h:'analiza';views.forEach(x=>{$('#'+x).hidden=x!==v;$(`nav a[href="#${x}"]`)?.setAttribute('aria-current',x===v?'page':'false')});
 const a=$(`nav a[href="#${v}"]`);if(a){const n=$('nav.tabs');n.scrollTo({left:Math.max(0,a.offsetLeft-16),behavior:'smooth'})}}
 addEventListener('hashchange',show);

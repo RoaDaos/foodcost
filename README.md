@@ -8,6 +8,7 @@ Aplicație web (PWA) în germană, engleză și română: https://roadaos.github
 - **Mai multe localuri**: fiecare restaurant cu datele lui; țară și monedă pe local (EUR / RON, TVA implicit).
 - **Raport PDF** pentru patron (butonul din Analiză → „Salvează ca PDF”).
 - **Inventar**: stoc pe produs, împărțit pe Bucătărie și Bar, cu − / +, stoc minim cu listă „de comandat”, marfă primită pe rânduri (nume; cantitate; unitate) sau citită de AI din poză (Lieferschein, factură, listă scrisă de mână), istoric și listă de inventar de printat; vânzările din casa de marcat (CSV sau poză cu Z-Bericht) se scad din stoc după ce legi o dată fiecare articol; prețuri pe furnizor din facturi, cu cel mai ieftin furnizor pe lista de cumpărături și alertă la scumpiri; stocul trece direct în „meniul zilei”.
+- **Meteo și terasă**: prognoză din 3 modele (Open-Meteo), verdict pe terasă pentru orele de program și ce să pregătești. Gratuit doar necomercial: înainte de primul client plătitor, abonament Open-Meteo și cheia în `WX_KEY`.
 - **Asistent AI**: rețetă din text, factură citită din poză/PDF, meniul zilei din stoc.
 - **Backup** ca fișier (toate localurile) și restaurare.
 - **Reminder de backup**: dacă n-ai făcut backup de 7 zile, apare un banner sus („Fă backup acum” / „Mai târziu”, amânare 3 zile).
@@ -20,6 +21,7 @@ Aplicație web (PWA) în germană, engleză și română: https://roadaos.github
 | `index.html` | Toată aplicația |
 | `sw.js` | Funcționare offline (la fiecare versiune nouă crește `CACHE`) |
 | `manifest.webmanifest` + iconițe | Instalare pe telefon |
+| `meteo/` | Aplicația personală „Vremea mea”: https://roadaos.github.io/foodcost/meteo/ |
 | `worker/margo-ai.js` | Serverul AI (Cloudflare Worker) pentru codurile de acces ale clienților |
 
 ## AI: două moduri

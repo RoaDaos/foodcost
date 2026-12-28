@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vremea mea</title>
+<meta name="theme-color" content="#17415f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=familjen-grotesk:400,500,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e6edf1,#0f2230);--panel:light-dark(#f7fafb,#173144);--ink:light-dark(#14283b,#e7eff4);--mute:light-dark(#4d6476,#9db3c2);
+--line:light-dark(#c5d3dc,#2b4a60);--sky:#17415f;--warm:light-dark(#c4481c,#ff9566);--rain:light-dark(#2676b8,#6cb6f0);--sun:light-dark(#b98500,#ffc93c);--ok:light-dark(#23714a,#6fd09c)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Familjen Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.w{max-width:760px;margin:0 auto;padding:0 16px}
+header{background:var(--sky);color:#fff;padding:14px 0 26px}
+.places{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+button,input{font:inherit;color:inherit;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--panel);padding:6px 14px}
+button{cursor:pointer;font-weight:500}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.places button{flex:none;background:transparent;border-color:#ffffff66;color:#fff}
+.places button[aria-pressed=true]{background:#fff;color:#14283b;border-color:#fff}
+.now{display:flex;align-items:center;gap:18px;margin:20px 0 8px}
+.now b{font-size:clamp(68px,20vw,104px);line-height:.9;font-weight:700;letter-spacing:-.03em}
+.now svg{width:72px;height:72px}
+header p{margin:6px 0 0;max-width:52ch}.say{font-size:21px;line-height:1.35}
+header .src{color:#c9dbe7;font-size:15px}
+section{padding:26px 0 6px}
+h2{font-size:22px;line-height:1.2;margin:0 0 10px}
+.note{color:var(--mute);font-size:15px;margin:8px 0}
+.ice{border-left:8px solid var(--ok);background:var(--panel);padding:14px 16px;margin-bottom:10px}
+.ice.l1{border-color:var(--sun)}.ice.l2{border-color:var(--warm)}
+.ice strong{display:block;font-size:19px}
+.q{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;height:52px;align-items:end;border-bottom:2px solid var(--line)}
+.q i{background:var(--rain);min-height:0}
+.ax{display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
+.hrs{display:flex;overflow-x:auto;gap:2px;background:var(--panel);padding:12px 6px}
+.hrs div{flex:0 0 58px;text-align:center}.hrs svg{width:30px;height:30px;display:block;margin:4px auto}
+.hrs small{display:block;color:var(--mute);font-size:14px}.hrs b{display:block;font-size:19px}.hrs .r{color:var(--rain);font-weight:500}
+.chart{background:var(--panel);padding:10px 8px}.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--mute);font-size:20px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;color:var(--mute);margin-top:8px}.leg i{display:inline-block;width:20px;height:0;border-top:2px solid;margin-right:6px;vertical-align:middle}
+.day{display:grid;grid-template-columns:5.6em 34px 1fr auto;gap:2px 10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.day svg{width:32px;height:32px}.day .t{font-weight:700;font-size:19px;white-space:nowrap}.day .t span{font-weight:400;color:var(--mute)}
+.day .r{color:var(--rain)}.day small{grid-column:3/-1;color:var(--mute);font-size:14px}
+.day b{font-weight:500}
+.acc{display:grid;grid-template-columns:1fr auto;gap:4px 14px;max-width:520px}.acc b{text-align:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.row input{flex:1 1 180px}
+ul.pl{list-style:none;margin:0;padding:0}ul.pl li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.warn{background:light-dark(#fff1c4,#4a3b10);padding:10px 14px;margin:14px 0 0}
+footer{padding:24px 0 48px;color:var(--mute);font-size:14px}footer a{color:inherit}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div class="places" id="places" role="group" aria-label="Locuri"></div>
+<div class="now"><b id="nowT">–</b><span id="nowI"></span></div>
+<p class="say" id="say">Se încarcă prognoza…</p>
+<p class="src" id="src"></p>
+</div></header>
+<main class="w">
+<div class="warn" id="warn" role="status" hidden></div>
+<div id="body" hidden>
+<section><h2 id="iceH">Polei la plecare</h2><div id="ice"></div><p class="note">Estimare din temperatură, umezeală și ploaie, nu avertizare oficială. Podurile și pădurea îngheață primele.</p></section>
+<section><h2>Ploaia în următoarele 3 ore</h2><div class="q" id="q"></div><div class="ax" id="qax"></div><p class="note" id="qs"></p></section>
+<section><h2>Următoarele 24 de ore</h2><div class="hrs" id="hrs" tabindex="0" aria-label="Prognoza pe ore"></div></section>
+<section><h2>Cât se înțeleg modelele, 48 de ore</h2><div class="chart" id="chart"></div><div class="leg" id="leg"></div><p class="note">Linia groasă e prognoza ta. Unde liniile subțiri se depărtează, prognoza e nesigură.</p></section>
+<section><h2>7 zile</h2><div id="days"></div></section>
+<section><h2>Cât de bine a nimerit</h2><div id="acc"></div></section>
+</div>
+<section><h2>Locurile tale</h2><ul class="pl" id="pl"></ul>
+<form class="row" id="find"><input id="q1" placeholder="Localitate, de ex. Linz" aria-label="Caută localitate"><button>Caută</button><button type="button" id="gps">Folosește locația mea</button></form>
+<div id="res"></div>
+<div class="row"><label>Plec la <input id="dep" type="time" style="flex:none"></label><button id="ref" type="button">Actualizează acum</button></div>
+</section>
+<footer>Prognoze: <a href="https://open-meteo.com/">Open-Meteo</a> (GeoSphere Austria, DWD, ECMWF, Météo-France), CC BY 4.0. Măsurători: <a href="https://data.hub.geosphere.at/">GeoSphere Austria</a>, CC BY 4.0. Date combinate și corectate de aplicație. Pentru avertizări oficiale: <a href="https://warnungen.geosphere.at/">GeoSphere</a>.</footer>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),H=3600,TZ='Europe/Vienna';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const st={get(k,d){try{return JSON.parse(localStorage.getItem('meteo-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('meteo-'+k,JSON.stringify(v))}catch(e){}}};
+const n1=x=>x.toLocaleString('ro-RO',{minimumFractionDigits:1,maximumFractionDigits:1}),deg=x=>(Math.round(x)||0).toString().replace('-','−')+'°';
+const ok=x=>typeof x==='number'&&isFinite(x),mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const MODELS=[{id:'geosphere_claef_austria',n:'GeoSphere (1 km)',c:'#2f9e6e'},{id:'dwd_icon_seamless',n:'DWD ICON',c:'#8a63c9'},{id:'ecmwf_ifs',n:'ECMWF',c:'#2f86d1'},{id:'meteofrance_seamless',n:'Météo-France',c:'#c98a12'}];
+const ST0=[{id:'11012',n:'Kremsmünster',lat:48.055,lon:14.1311},{id:'11010',n:'Linz-Hörsching',lat:48.2353,lon:14.1881},{id:'11059',n:'Wels',lat:48.1628,lon:14.0714},{id:'11060',n:'Linz',lat:48.2964,lon:14.2856}];
+let places=st.get('places',[{n:'Neuhofen an der Krems',lat:48.139,lon:14.227}]),cur=0,D=null,busy=false;
+const km=(a,b)=>{const r=Math.PI/180;return Math.hypot((a.lat-b.lat)*111.2,(a.lon-b.lon)*111.2*Math.cos(a.lat*r))};
+// ora locală a unui timp unix
+const pf=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'});
+const loc=t=>{const o={};pf.formatToParts(t*1000).forEach(p=>o[p.type]=p.value);return{d:o.year+'-'+o.month+'-'+o.day,h:+o.hour}};
+const hm=t=>new Date(t*1000).toLocaleTimeString('ro-RO',{timeZone:TZ,hour:'2-digit',minute:'2-digit'});
+async function j(u,ms=15000){const c=new AbortController(),k=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal,cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(k)}}
+const arr=x=>Array.isArray(x)?x:[x];
+const co=p=>'latitude='+p.map(x=>x.lat.toFixed(4)).join()+'&longitude='+p.map(x=>x.lon.toFixed(4)).join();
+const ser=(h,k)=>{const m=new Map();if(h&&h[k])h.time.forEach((t,i)=>{if(ok(h[k][i]))m.set(t,h[k][i])});return m};
+
+// ---- corecție: prognoza făcută cu o zi înainte vs. ce a măsurat stația, pe ore ale zilei
+// samples: {m:index model, day, b:bloc de 3 ore, t, f:prognoză, o:măsurat}
+function calib(samples,skip){
+ const c=MODELS.map(()=>({b:Array(8).fill(0),w:1,n:0}));
+ MODELS.forEach((_,m)=>{const s=samples.filter(x=>x.m===m&&x.day!==skip);if(s.length<48)return;c[m].n=s.length;
+  for(let b=0;b<8;b++){const e=s.filter(x=>x.b===b);if(!e.length)continue;const days=new Set(e.map(x=>x.day)).size;c[m].b[b]=mean(e.map(x=>x.f-x.o))*days/(days+3)}
+  const mae=mean(s.map(x=>Math.abs(x.f-c[m].b[x.b]-x.o)));c[m].w=1/(mae*mae+.25)});
+ const k=c.filter(x=>x.n).map(x=>x.w);if(k.length)c.forEach(x=>{if(!x.n)x.w=Math.min(...k)});
+ return c}
+function score(samples){ // fiecare zi e verificată cu o corecție care NU a văzut ziua aceea
+ const days=[...new Set(samples.map(x=>x.day))];let e=[],raw=MODELS.map(()=>[]);
+ for(const d of days){const c=calib(samples,d),g=new Map();samples.filter(x=>x.day===d).forEach(x=>{raw[x.m].push(Math.abs(x.f-x.o));const k=x.s+'|'+x.t;(g.get(k)||g.set(k,[]).get(k)).push(x)});
+  g.forEach(a=>{const W=a.reduce((s,x)=>s+c[x.m].w,0);e.push(Math.abs(a.reduce((s,x)=>s+c[x.m].w*(x.f-c[x.m].b[x.b]),0)/W-a[0].o))})}
+ return{days:days.length,mine:e.length?mean(e):NaN,raw:raw.map(r=>r.length>=48?mean(r):NaN)}}
+const blk=t=>Math.floor(((t/H)%24)/3);
+function merge(models,cal,t,t0,nud,use){ // o oră, un loc
+ const lead=(t-t0)/H,f=lead<=48?1:.6,v=[];
+ models.forEach((s,m)=>{const x=s&&s.T.get(t);if(ok(x))v.push({m,x:x-(use?cal[m].b[blk(t)]*f:0),w:cal[m].w})});
+ if(!v.length)return null;const W=v.reduce((a,x)=>a+x.w,0);
+ const T=v.reduce((a,x)=>a+x.w*x.x,0)/W+(use&&lead>=-1?nud*Math.exp(-Math.max(0,lead)/3):0);
+ const g=k=>models.map(s=>s&&s[k].get(t)).filter(ok);
+ const P=g('P'),G=g('G'),C=g('C'),Dw=g('D');
+ return{t,T,v,lo:Math.min(...v.map(x=>x.x)),hi:Math.max(...v.map(x=>x.x)),P:P.length?mean(P):0,wet:P.length?P.filter(x=>x>=.1).length/P.length:0,G:G.length?mean(G):NaN,C:C.length?mean(C):NaN,D:Dw.length?mean(Dw):NaN,n:v.length}}
+
+async function stations(home){
+ let L=st.get('stl',null);
+ if(!L||Date.now()-L.at>30*864e5){try{const r=await j('https://dataset.api.hub.geosphere.at/v1/station/current/tawes-v1-10min/metadata');
+  const a=(r.stations||[]).filter(x=>x.is_active!==false&&ok(+x.lat)).map(x=>({id:String(x.id),n:x.name.toLowerCase().replace(/(^|[\s/-])\S/g,c=>c.toUpperCase()),lat:+x.lat,lon:+x.lon}));
+  if(a.length>20){L={at:Date.now(),a};st.set('stl',L)}}catch(e){}}
+ return((L&&L.a)||ST0).map(s=>({...s,k:km(s,home)})).filter(s=>s.k<=35).sort((a,b)=>a.k-b.k).slice(0,3)}
+
+async function load(){
+ const warn=[],S=await stations(places[0]),pts=[...places,...S],np=places.length,now=Math.floor(Date.now()/1000);
+ const fc='https://api.open-meteo.com/v1/forecast?timeformat=unixtime&timezone=GMT&forecast_days=8&past_days=1&';
+ const pv='https://previous-runs-api.open-meteo.com/v1/forecast?timeformat=unixtime&timezone=GMT&past_days=14&forecast_days=1&hourly=temperature_2m_previous_day1&';
+ const iso=t=>new Date(t*1000).toISOString().slice(0,16),gs='https://dataset.api.hub.geosphere.at/v1/station/',ids=S.map(s=>s.id).join();
+ const no=()=>null;
+ const [best,ms,pr,ob,cu]=await Promise.all([
+  j(fc+co(places)+'&hourly=weather_code,precipitation_probability,is_day,soil_temperature_0cm&minutely_15=precipitation&forecast_minutely_15=13').then(arr).catch(no),
+  Promise.all(MODELS.map(m=>j(fc+co(pts)+'&hourly=temperature_2m,precipitation,wind_gusts_10m,cloud_cover,dew_point_2m&models='+m.id).then(arr).catch(no))),
+  S.length?Promise.all(MODELS.map(m=>j(pv+co(S)+'&models='+m.id).then(arr).catch(no))):[],
+  S.length?j(gs+'historical/tawes-v1-10min?parameters=TL&station_ids='+ids+'&start='+iso(now-14*864e2)+'&end='+iso(now),25000).catch(no):null,
+  S.length?j(gs+'current/tawes-v1-10min?parameters=TL&station_ids='+ids).catch(no):null]);
+ if(!ms.some(Boolean))throw new Error('fără prognoză');
+ ms.forEach((m,i)=>{if(!m)warn.push(MODELS[i].n+' nu răspunde acum')});
+ const pack=(m,i)=>m&&m[i]&&m[i].hourly?{T:ser(m[i].hourly,'temperature_2m'),P:ser(m[i].hourly,'precipitation'),G:ser(m[i].hourly,'wind_gusts_10m'),C:ser(m[i].hourly,'cloud_cover'),D:ser(m[i].hourly,'dew_point_2m')}:null;
+ // măsurători
+ const obs=new Map();if(ob&&ob.features)ob.features.forEach(f=>{const id=String(f.properties.station),a=f.properties.parameters.TL.data,m=new Map();ob.timestamps.forEach((t,i)=>{const u=Date.parse(t)/1000;if(u%H===0&&ok(a[i]))m.set(u,a[i])});obs.set(id,m)});
+ const smp=[];(pr||[]).forEach((r,m)=>{if(!r)return;S.forEach((s,i)=>{const o=obs.get(s.id);if(!o||!r[i]||!r[i].hourly)return;ser(r[i].hourly,'temperature_2m_previous_day1').forEach((f,t)=>{const y=o.get(t);if(ok(y))smp.push({m,s:s.id,t,day:Math.floor(t/86400),b:blk(t),f,o:y})})})});
+ const cal=calib(smp),good=cal.some(x=>x.n),sc=good?score(smp):null;
+ if(!good)warn.push('măsurătorile stațiilor nu s-au putut citi, deci prognoza e combinată, dar necorectată local');
+ // ce e măsurat acum + corecție scurtă pentru orele imediate
+ const t0=Math.floor(now/H)*H,live=[];let nud=[];
+ if(cu&&cu.features){const T=Date.parse(cu.timestamps[cu.timestamps.length-1])/1000;S.forEach((s,i)=>{const f=cu.features.find(x=>String(x.properties.station)===s.id),v=f&&f.properties.parameters.TL.data.at(-1);if(!ok(v)||now-T>5400)return;live.push({...s,v,t:T});
+  const md=ms.map(m=>pack(m,np+i)),b0=Math.floor(T/H)*H,a=merge(md,cal,b0,t0,0,good),b=merge(md,cal,b0+H,t0,0,good);if(a&&b)nud.push(v-(a.T+(b.T-a.T)*(T-b0)/H))})}
+ const nudge=nud.length?Math.max(-5,Math.min(5,mean(nud))):0;
+ const P=places.map((p,i)=>{const near=S.length&&km(p,places[0])<=40,md=ms.map(m=>pack(m,i)),bh=best&&best[i]&&best[i].hourly,code=ser(bh,'weather_code'),pp=ser(bh,'precipitation_probability'),dy=ser(bh,'is_day'),sf=ser(bh,'soil_temperature_0cm'),hr=[];
+  for(let t=t0-15*H;t<t0+7.5*24*H;t+=H){const x=merge(md,cal,t,t0,near?nudge:0,good&&near);if(!x)continue;const q=pp.get(t);x.pp=Math.round(ok(q)?(q+x.wet*100)/2:x.wet*100);x.code=code.get(t);x.day=dy.get(t)??1;x.sf=sf.get(t);Object.assign(x,{l:loc(t)});hr.push(x)}
+  const m15=best&&best[i]&&best[i].minutely_15;
+  return{n:p.n,near,hr,m15:m15?m15.time.map((t,k)=>({t,p:m15.precipitation[k]||0})).filter(x=>x.t>now-900).slice(0,12):[],live:live.map(s=>({...s,k:km(s,p)})).sort((a,b)=>a.k-b.k)}});
+ return{at:Date.now(),t0,warn,P,sc,good,st:S.map(s=>s.n),pl:JSON.stringify(places)}}
+
+// ---- iconițe
+function ico(c,day,C){const sun='<circle cx="24" cy="24" r="9" fill="#ffc93c"/><g stroke="#ffc93c" stroke-width="3" stroke-linecap="round"><path d="M24 6v4M24 38v4M6 24h4M38 24h4M11 11l3 3M34 34l3 3M37 11l-3 3M14 34l-3 3"/></g>',moon='<path d="M31 32A14 14 0 0 1 18 12a14 14 0 1 0 18 18 14 14 0 0 1-5 2z" fill="#d9c77a"/>';
+ const cl=(y=0,f='#9fb4c3')=>`<path transform="translate(0 ${y})" d="M14 34a8 8 0 0 1 0-16 11 11 0 0 1 21-1 8.5 8.5 0 0 1 0 17z" fill="${f}"/>`,dr=(k,x)=>`<g stroke="${k}" stroke-width="3" stroke-linecap="round">${x}</g>`;
+ let s,l;if(!ok(c))c=C>80?3:C>35?2:0;
+ if(c<=1){s=day?sun:moon;l=day?'senin':'noapte senină'}else if(c===2){s=`<g transform="translate(-5 -7) scale(.85)">${day?sun:moon}</g>`+cl(6);l='parțial noros'}else if(c===3){s=cl();l='noros'}
+ else if(c===45||c===48){s=cl(-5)+dr('#9fb4c3','<path d="M10 36h28M14 42h20"/>');l='ceață'}
+ else if([56,57,66,67].includes(c)){s=cl(-6)+dr('#ff7a45','<path d="M16 33l-2 7M25 33l-2 7M34 33l-2 7"/>');l='ploaie care îngheață'}
+ else if((c>=71&&c<=77)||c===85||c===86){s=cl(-6)+dr('#7fc4f5','<path d="M16 36v.1M25 40v.1M33 36v.1"/>').replace(/width="3"/,'width="5"');l='ninsoare'}
+ else if(c>=95){s=cl(-6,'#7d93a3')+'<path d="M26 28l-7 9h5l-2 8 8-11h-5z" fill="#ffc93c"/>';l='furtună'}
+ else{s=cl(-6)+dr('#4d9fe0','<path d="M16 33l-2 7M25 33l-2 7M34 33l-2 7"/>');l=c<60?'burniță':'ploaie'}
+ return{s:`<svg viewBox="0 0 48 48" role="img" aria-label="${l}">${s}</svg>`,l}}
+
+// ---- polei
+function iceFor(p,dayKey,dep){const h=p.hr.filter(x=>x.l.d===dayKey&&x.l.h>=dep-1&&x.l.h<=dep+1);if(!h.length)return null;
+ const t=h[0].t,T=Math.min(...h.map(x=>x.T)),sf=h.map(x=>x.sf).filter(ok),s=sf.length?Math.min(...sf):T-1,wet=p.hr.filter(x=>x.t>=t-12*H&&x.t<=h.at(-1).t).reduce((a,x)=>a+x.P,0),gap=Math.min(...h.map(x=>ok(x.D)?x.T-x.D:9)),fz=p.hr.some(x=>x.t>=t-3*H&&x.t<=h.at(-1).t&&[56,57,66,67].includes(x.code));
+ let l=0,w='Drumul ar trebui să fie fără gheață.';
+ if(fz){l=2;w='Ploaie care îngheață. Amână plecarea dacă poți.'}
+ else if(T<=.5&&wet>=.3){l=2;w=`A plouat sau a nins (${n1(wet)} mm în 12 ore) și temperatura ajunge la ${deg(T)}.`}
+ else if(Math.min(T,s)<=1&&wet>=.2){l=1;w='Drum umed și aproape de îngheț. Atenție pe poduri.'}
+ else if(Math.min(T,s)<=0&&gap<=1.2){l=1;w='Aer umed și sol rece: posibilă brumă sau polei.'}
+ else if(T<=0){w='Frig, dar uscat. Lasă 5 minute pentru parbriz.'}
+ return{l,w,T}}
+const LV=['Risc mic','Posibil polei','Risc mare de polei'];
+function conf(h,lead){const a=h.filter(x=>x.n>1);if(!a.length)return{k:0,s:'o singură sursă, orientativ'};const sp=mean(a.map(x=>x.hi-x.lo)),rn=h.map(x=>x.wet),dis=mean(rn.map(x=>Math.min(x,1-x)))*2;
+ let k=sp<2&&dis<.3?2:sp<4&&dis<.6?1:0;if(lead>=4)k=Math.min(k,1);if(lead>=6)k=0;return{k,s:['nesigur','destul de sigur','sigur'][k]+', diferență de '+n1(sp)+'° între surse'}}
+const dn=(d,i)=>i===0?'Azi':i===1?'Mâine':new Date(d+'T12:00Z').toLocaleDateString('ro-RO',{weekday:'long',timeZone:'UTC'}).replace(/^./,c=>c.toUpperCase());
+
+function render(){
+ $('#places').innerHTML=places.map((p,i)=>`<button data-p="${i}" aria-pressed="${i===cur}">${esc(p.n)}</button>`).join('');
+ $('#pl').innerHTML=places.map((p,i)=>`<li><span>${esc(p.n)}${i===0?' (acasă)':''}</span>${places.length>1?`<button data-del="${i}" aria-label="Șterge ${esc(p.n)}">Șterge</button>`:''}</li>`).join('');
+ $('#dep').value=st.get('dep','08:00');if(!D)return;
+ const p=D.P[cur];if(!p||!p.hr.length)return;const now=Math.floor(Date.now()/H/1000)*H,hr=p.hr,f=hr.filter(x=>x.t>=now),c=f[0];if(!c){$('#say').textContent='Prognoza salvată e prea veche. Conectează-te la internet și actualizează.';return}
+ const I=ico(c.code,c.day,c.C);$('#nowT').textContent=deg(c.T);$('#nowI').innerHTML=I.s;
+ const n12=f.slice(0,12),r=n12.find(x=>x.pp>=50&&x.P>=.1),mx=n12.reduce((a,x)=>x.T>a.T?x:a),mn=n12.reduce((a,x)=>x.T<a.T?x:a);
+ const zz=I.l[0].toUpperCase()+I.l.slice(1);
+ $('#say').textContent=zz+'. '+(r?(r===c?'Precipitații probabile chiar acum. ':'Precipitații probabile de pe la ora '+r.l.h+'. '):'Fără precipitații importante în 12 ore. ')+`Între ${deg(mn.T)} și ${deg(mx.T)}.`;
+ const L=p.live[0];$('#src').textContent=(L&&L.k<60?`Măsurat ${n1(L.v)}° la ${L.n} (${Math.round(L.k)} km), ora ${hm(L.t)}. `:'')+'Prognoză actualizată la '+hm(D.at/1000)+'.';
+ const w=[...D.warn];if(Date.now()-D.at>3*36e5)w.unshift('date vechi, de la '+new Date(D.at).toLocaleString('ro-RO'));if(D.good&&!p.near)w.push('locul e departe de stațiile de acasă, deci aici prognoza nu e corectată');
+ $('#warn').hidden=!w.length;$('#warn').textContent=w.length?'De știut: '+w.join('; ')+'.':'';$('#body').hidden=false;
+ // polei: următoarea plecare
+ const dep=parseInt(st.get('dep','08:00'))||0,nl=loc(Date.now()/1000),ds=[...new Set(f.map(x=>x.l.d))],di=nl.h>dep?1:0;$('#iceH').textContent='Polei la plecare, '+(di?'mâine':'azi')+' în jur de '+st.get('dep','08:00');
+ $('#ice').innerHTML=D.P.map(q=>{const r=iceFor(q,ds[di],dep);return r?`<div class="ice l${r.l}"><strong>${esc(q.n)}: ${LV[r.l].toLowerCase()}, ${deg(r.T)}</strong>${r.w}</div>`:''}).join('');
+ // 3 ore
+ const m=p.m15.filter(x=>x.t>Date.now()/1000-900),M=Math.max(.5,...m.map(x=>x.p));$('#q').innerHTML=m.map(x=>`<i style="height:${Math.round(x.p/M*100)}%"></i>`).join('');
+ $('#qax').innerHTML=m.length?`<span>${hm(m[0].t)}</span><span>${hm(m[m.length-1].t)}</span>`:'';const sm=m.reduce((a,x)=>a+x.p,0),fr=m.find(x=>x.p>=.05);$('#qs').textContent=!m.length?'Nu sunt date la 15 minute acum.':sm<.1?'Uscat.':`Începe pe la ${hm(fr.t)}, în total ${n1(sm)} mm.`;
+ $('#hrs').innerHTML=f.slice(0,24).map(x=>`<div><small>${x.l.h}:00</small>${ico(x.code,x.day,x.C).s}<b>${deg(x.T)}</b><small class="r">${x.pp>=10?x.pp+'%':'&nbsp;'}</small></div>`).join('');
+ // grafic
+ const g=f.slice(0,48),all=g.flatMap(x=>[x.lo,x.hi,x.T]),lo=Math.floor(Math.min(...all)-1),hi=Math.ceil(Math.max(...all)+1),X=i=>50+i/47*540,Y=v=>14+(hi-v)/(hi-lo)*170,ln=a=>a.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('');
+ const step=hi-lo>14?5:hi-lo>7?2:1;let s='';for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)s+=`<path d="M50 ${Y(v)}H590" stroke="var(--line)"/><text x="42" y="${Y(v)+7}" text-anchor="end">${deg(v)}</text>`;
+ const RM=Math.max(1,...g.map(x=>x.P));g.forEach((x,i)=>{if(x.P>=.05)s+=`<rect x="${X(i)-4}" y="${230-34*x.P/RM}" width="8" height="${34*x.P/RM}" fill="var(--rain)"/>`;if(x.l.h%12===0&&i>1&&i<46)s+=`<text x="${X(i)}" y="256" text-anchor="middle">${x.l.h}:00</text>`});
+ MODELS.forEach((o,k)=>{const a=g.map((x,i)=>{const v=x.v.find(y=>y.m===k);return v?[X(i),Y(v.x)]:0}).filter(Boolean);if(a.length>1)s+=`<path d="${ln(a)}" fill="none" stroke="${o.c}" stroke-width="1.5" opacity=".8"/>`});
+ s+=`<path d="${ln(g.map((x,i)=>[X(i),Y(x.T)]))}" fill="none" stroke="var(--warm)" stroke-width="4.5" stroke-linejoin="round"/>`;
+ $('#chart').innerHTML=`<svg viewBox="0 0 600 264" role="img" aria-label="Temperatura pe 48 de ore, de la ${deg(lo+1)} la ${deg(hi-1)}">${s}</svg>`;
+ $('#leg').innerHTML='<span><i style="border-color:var(--warm);border-width:4px"></i>prognoza ta</span>'+MODELS.filter((_,k)=>g.some(x=>x.v.some(y=>y.m===k))).map(o=>`<span><i style="border-color:${o.c}"></i>${o.n}</span>`).join('')+'<span style="color:var(--rain)">ploaie jos, în mm</span>';
+ // 7 zile
+ $('#days').innerHTML=ds.slice(0,7).map((d,i)=>{const h=(i?hr:f).filter(x=>x.l.d===d),dd=h.filter(x=>x.l.h>=8&&x.l.h<=20),u=dd.length?dd:h,T=h.map(x=>x.T),R=h.reduce((a,x)=>a+x.P,0),pp=Math.max(...h.map(x=>x.pp)),wet=u.filter(x=>x.code>=51),mid=(wet.length>=2?wet:u).slice().sort((a,b)=>(a.code??0)-(b.code??0))[Math.floor((wet.length>=2?wet:u).length/2)],G=Math.max(...h.map(x=>ok(x.G)?x.G:0)),cf=conf(h,i);
+  return`<div class="day"><b>${dn(d,i)}</b>${ico(mid.code,1,mid.C).s}<span class="r">${pp>=15&&R>=.1?pp+'%, '+n1(R)+' mm':'uscat'}</span><span class="t">${deg(Math.max(...T))} <span>${deg(Math.min(...T))}</span></span><small>${cf.s}${G>=50?', rafale '+Math.round(G)+' km/h':''}</small></div>`}).join('');
+ const a=D.sc;$('#acc').innerHTML=a?`<p class="note">Eroarea medie la temperatură, pentru prognoza făcută cu o zi înainte, în ultimele ${a.days} zile, la ${esc(D.st.join(', '))}. Mai mic e mai bine.</p><div class="acc"><strong>Prognoza ta</strong><b>${n1(a.mine)}°</b>${MODELS.map((o,k)=>ok(a.raw[k])?`<span>${o.n}, necorectat</span><b style="font-weight:400">${n1(a.raw[k])}°</b>`:'').join('')}</div>`:'<p class="note">Apare după ce aplicația poate citi măsurătorile de la stații.</p>'}
+
+async function go(force){if(busy)return;const old=st.get('data',null);if(old&&old.pl===JSON.stringify(places)&&!D)D=old;render();
+ if(!force&&D&&D.pl===JSON.stringify(places)&&Date.now()-D.at<15*6e4)return;busy=true;$('#ref').textContent='Se actualizează…';
+ try{D=await load();st.set('data',D)}catch(e){if(D&&D.pl!==JSON.stringify(places))D=null;$('#warn').hidden=false;$('#warn').textContent='Prognoza nu s-a putut încărca. Verifică internetul și apasă „Actualizează acum”.';if(!D){$('#say').textContent='Nu am date de afișat.';$('#body').hidden=true}busy=false;$('#ref').textContent='Actualizează acum';return}
+ busy=false;$('#ref').textContent='Actualizează acum';render()}
+function setP(){st.set('places',places);cur=Math.min(cur,places.length-1);D=null;$('#body').hidden=true;$('#say').textContent='Se încarcă prognoza…';go(true)}
+function addP(p){if(places.length>=4){$('#res').textContent='Poți avea cel mult 4 locuri. Șterge unul întâi.';return}places.push(p);cur=places.length-1;$('#res').innerHTML='';$('#q1').value='';setP()}
+$('#places').onclick=e=>{const b=e.target.closest('[data-p]');if(b){cur=+b.dataset.p;render()}};
+$('#pl').onclick=e=>{const b=e.target.closest('[data-del]');if(b&&!busy){places.splice(+b.dataset.del,1);setP()}};
+let found=[];$('#find').onsubmit=async e=>{e.preventDefault();const q=$('#q1').value.trim();if(!q)return;$('#res').textContent='Caut…';
+ try{const r=await j('https://geocoding-api.open-meteo.com/v1/search?count=6&language=ro&name='+encodeURIComponent(q));found=(r.results||[]).map(x=>({n:x.name,x:[x.admin1,x.country].filter(Boolean).join(', '),lat:x.latitude,lon:x.longitude}));
+ $('#res').innerHTML=found.length?'<div class="row">'+found.map((x,i)=>`<button data-f="${i}">${esc(x.n)}, ${esc(x.x)}</button>`).join('')+'</div>':'Nu am găsit localitatea. Încearcă numele în germană.'}catch(e){$('#res').textContent='Căutarea nu merge fără internet.'}};
+$('#res').onclick=e=>{const b=e.target.closest('[data-f]');if(b&&!busy){const x=found[+b.dataset.f];addP({n:x.n,lat:x.lat,lon:x.lon})}};
+$('#gps').onclick=()=>{if(!navigator.geolocation){$('#res').textContent='Telefonul nu oferă locația.';return}$('#res').textContent='Caut locația…';navigator.geolocation.getCurrentPosition(g=>{if(!busy)addP({n:'Aici',lat:g.coords.latitude,lon:g.coords.longitude})},()=>{$('#res').textContent='Nu am primit locația. Permite accesul din setările browserului.'},{timeout:12000})};
+$('#dep').onchange=e=>{if(e.target.value){st.set('dep',e.target.value);render()}};
+$('#ref').onclick=()=>go(true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});
+go();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body></html>

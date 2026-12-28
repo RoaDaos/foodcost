@@ -1,4 +1,4 @@
-# Margo – food cost și cheltuieli pentru restaurante
+# Rechenkoch – food cost și cheltuieli pentru restaurante
 
 Aplicație web (PWA) în germană, engleză și română: https://roadaos.github.io/foodcost
 
@@ -23,22 +23,23 @@ Aplicație web (PWA) în germană, engleză și română: https://roadaos.github
 | `sw.js` | Funcționare offline (la fiecare versiune nouă crește `CACHE`) |
 | `manifest.webmanifest` + iconițe | Instalare pe telefon |
 | `meteo/` | Aplicația personală „Vremea mea”: https://roadaos.github.io/foodcost/meteo/ |
+| `start/` | Pagina de prezentare: https://roadaos.github.io/foodcost/start/ |
 | `worker/margo-ai.js` | Serverul AI (Cloudflare Worker) pentru codurile de acces ale clienților |
 
 ## AI: două moduri
 1. **Cheie proprie** (`sk-ant-…`) de pe console.anthropic.com – pentru tine și teste.
-2. **Cod de acces Margo** (ex. `MARGO-LUGER`) – pentru clienți, fără cheie proprie. Cere serverul de mai jos.
+2. **Cod de acces Rechenkoch** (ex. `RK-LUGER`) – pentru clienți, fără cheie proprie. Cere serverul de mai jos.
 
 ### Pornirea serverului AI (gratuit, ~20 min)
 1. Cont pe https://dash.cloudflare.com → Workers & Pages → Create → Worker → numele `margo-ai`.
 2. Edit code → lipești tot conținutul din `worker/margo-ai.js` → Deploy.
 3. Settings → Variables and Secrets:
    - `ANTHROPIC_KEY` (Secret) = cheia ta `sk-ant-…`
-   - `CODES` (Text) = `MARGO-TEST,MARGO-LUGER` (un cod pe client, separate prin virgulă)
+   - `CODES` (Text) = `RK-TEST,RK-LUGER` (un cod pe client, separate prin virgulă)
    - `ORIGIN` (Text) = `https://roadaos.github.io`
    - opțional: KV namespace legat ca `USAGE` + `DAILY_LIMIT` = `50` (limită pe zi și cod)
 4. Copiezi adresa worker-ului (ex. `https://margo-ai.<nume>.workers.dev`) în `index.html` la `const MARGO_AI_URL=''`.
-5. Clientul scrie codul lui în căsuța „Cheie API Claude sau cod de acces Margo”. Când nu mai plătește, îi scoți codul din `CODES`.
+5. Clientul scrie codul lui în căsuța „Cheie API Claude sau cod de acces Rechenkoch”. Când nu mai plătește, îi scoți codul din `CODES`.
 
 ## Pașii următori
 ### Acum (decembrie)
@@ -51,7 +52,7 @@ Aplicație web (PWA) în germană, engleză și română: https://roadaos.github
 - [ ] Gewerbe (WKO OÖ), verificare dacă e voie pe lângă job.
 - [ ] Pornire server AI (mai sus) → coduri de acces pentru clienți.
 - [ ] Primul client plătitor; contract de prelucrare a datelor (AVV).
-- [ ] Verificare nume/marcă „Margo” și, opțional, domeniu propriu.
+- [ ] Verificare nume/marcă „Rechenkoch” și, opțional, domeniu propriu. (Fost „Margo”; cheile interne `margo-…` rămân, ca să nu se piardă datele de pe telefoane.)
 
 ### Primăvara (cu PC)
 - [ ] Conturi și sincronizare în cloud (ex. Supabase) – date pe server, acces de pe orice dispozitiv.

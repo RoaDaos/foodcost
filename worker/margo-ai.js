@@ -1,13 +1,13 @@
-// Margo AI server – Cloudflare Worker (plan gratuit).
-// Ține cheia ta Anthropic ascunsă; clienții folosesc doar un cod de acces (ex. MARGO-GASTHAUS-LUGER).
+// Rechenkoch AI server – Cloudflare Worker (plan gratuit).
+// Ține cheia ta Anthropic ascunsă; clienții folosesc doar un cod de acces (ex. RK-GASTHAUS).
 //
 // Setări în Cloudflare (Worker → Settings → Variables and Secrets):
 //   ANTHROPIC_KEY  (Secret)  = cheia ta sk-ant-...
-//   CODES          (Text)    = coduri valide, separate prin virgulă: MARGO-LUGER,MARGO-KORFU
+//   CODES          (Text)    = coduri valide, separate prin virgulă: RK-TEST1,RK-TEST2
 //   ORIGIN         (Text)    = https://roadaos.github.io
 // Apoi pui adresa worker-ului în index.html la MARGO_AI_URL.
 
-const MODELS = ['claude-haiku-5-5', 'claude-sonnet-5-5']; // doar modelele folosite de Margo
+const MODELS = ['claude-haiku-5-5', 'claude-sonnet-5-5']; // doar modelele folosite de Rechenkoch
 const MAX_TOKENS = 4000;
 
 export default {

@@ -1,9 +1,9 @@
 "use strict";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];let lang="de";
-try{const s=localStorage.getItem("margo-lang"),q=new URLSearchParams(location.search).get("l");lang=[q,s].find(x=>x==="ro"||x==="de")||"de"}catch(e){}
+try{const s=sessionStorage.getItem("margo-site-lang"),q=new URLSearchParams(location.search).get("l");lang=[q,s].find(x=>x==="ro"||x==="de")||"de"}catch(e){}
 $$("[data-ro]").forEach(e=>e.dataset.de=e.textContent);
 function show(){document.documentElement.lang=lang;$$("[data-ro]").forEach(e=>e.textContent=e.dataset[lang]);$$("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));demo()}
-$$("[data-l]").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("margo-lang",lang)}catch(e){}show()});
+$$("[data-l]").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{sessionStorage.setItem("margo-site-lang",lang)}catch(e){}show()});
 // Spieß: 40 kg entnommen, Soll = Kebaps x 150 g, Toleranz 10 %
 function demo(){if(!$("#pan"))return;const n=+$("#so").value,l=+$("#le").value,f=(x,d=1)=>x.toLocaleString(lang==="ro"?"ro-RO":"de-AT",{maximumFractionDigits:d}),soll=n*.15,ist=40-l,d=ist-soll,p=d/soll*100,ok=Math.abs(p)<=10,s=(d>0?"+":"\u2212")+f(Math.abs(d))+" kg ("+(d>0?"+":"\u2212")+f(Math.abs(p),0)+" %)";
 $("#oso").textContent=n;$("#ole").textContent=f(l)+" kg";$("#pan").dataset.m=ok?"ok":"bad";const R=lang==="ro";

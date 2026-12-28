@@ -8,8 +8,8 @@
 <script>/* vizitator nou pe adresa principală: întâi site-ul; cine are deja date sau aplicația instalată intră direct */
 try{if(!location.hash&&!/[?&]app\b/.test(location.search)&&!localStorage.getItem('margo-profiles')&&!localStorage.getItem('foodcost1')&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)location.replace('start/')}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.bunny.net">
 <link href="https://fonts.bunny.net/css?family=barlow:400,500,600|barlow-condensed:600,700&display=swap" rel="stylesheet">
 <style>
@@ -31,7 +31,7 @@ h1,h2,h3,.fig-n{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.0
 h1{font-size:clamp(32px,5vw,48px)}h2{font-size:32px;margin-bottom:16px}h3{font-size:22px}
 .brand{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.logo svg{width:40px;height:40px;flex:none}
+.logo svg,.logo img{width:40px;height:40px;flex:none}
 .logo b{font:700 28px/1 "Barlow Condensed",sans-serif;letter-spacing:.01em}
 .logo small{display:block;font-size:13px;color:var(--mute);line-height:1.2}
 .lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -190,7 +190,7 @@ button.pri{background:var(--red);border-color:var(--red);color:#fff}
 <body>
 <div class="brand">
 <a class="logo" href="#analiza" aria-label="Rechenkoch">
-<svg class="chef" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#c83a25"/><g class="ch-hat"><g transform="translate(256 48) scale(1.12) translate(-256 0)"><path d="M160 196V150a58 58 0 0 1-8-114 66 66 0 0 1 62-22 62 62 0 0 1 84 0 66 66 0 0 1 62 22 58 58 0 0 1-8 114v46z" fill="#fffdf8"/><path d="M214 150v-34M256 150v-46M298 150v-34" stroke="#ead9cc" stroke-width="9" stroke-linecap="round"/></g></g><path class="ch-face" d="M150 262h212v70a106 106 0 0 1-212 0z" fill="#f6c9a4"/><rect x="142" y="246" width="228" height="26" rx="13" fill="#ead9cc"/><g stroke="#1d1a17" stroke-width="13"><circle cx="207" cy="316" r="27" fill="#fffdf8"/><circle cx="305" cy="316" r="27" fill="#fffdf8"/></g><g class="ch-lid" fill="#e8b48b"><circle cx="207" cy="316" r="21"/><circle cx="305" cy="316" r="21"/></g><path d="M288 288L224 344" stroke="#1d1a17" stroke-width="15" stroke-linecap="round"/><g class="ch-m"><path transform="translate(256 378) scale(.86)" d="M0 -8C-16 -34 -58 -34 -76 -8C-86 8 -104 8 -116 -6C-114 34 -72 48 -40 36C-20 30 -6 20 0 10C6 20 20 30 40 36C72 48 114 34 116 -6C104 8 86 8 76 -8C58 -34 16 -34 0 -8Z" fill="#1d1a17"/></g></svg>
+<img src="icon-192.png?v=2" alt="" width="40" height="40">
 <span><b>Rechenkoch</b><small data-t="tag"></small></span></a>
 <div class="pbar"><label for="prof" class="note" data-t="venue"></label><select id="prof"></select><button class="ghost" id="pNew" aria-label="+">+</button></div>
 <div class="lang" role="group" aria-label="Language"><button data-lang="de">DE</button><button data-lang="en">EN</button><button data-lang="ro">RO</button></div>
@@ -1010,7 +1010,7 @@ function invSet(i,q){const x=S.inv[i],nq=r3(Math.max(0,q)),was=isLow(x);invLog(x
 // alertă când un produs coboară la stocul minim (notificare pe telefon, dacă e permisă)
 const notifOn=()=>{try{return localStorage.getItem('margo-inotif')==='1'&&'Notification' in window&&Notification.permission==='granted'}catch(e){return false}};
 async function notifyLow(x){if(!notifOn())return;const T=t(),v=P.list.find(y=>y.id===P.cur);
-const title=T.iNotifT+(v?' · '+v.name:''),o={body:T.iNotifB(x.n,qf(num(x.q)),qf(num(x.min)),T.U[x.u]||''),icon:'icon-192.png',badge:'icon-192.png',tag:'margo-low-'+x.n,data:{url:'./#inventar'}};
+const title=T.iNotifT+(v?' · '+v.name:''),o={body:T.iNotifB(x.n,qf(num(x.q)),qf(num(x.min)),T.U[x.u]||''),icon:'icon-192.png?v=2',badge:'icon-192.png?v=2',tag:'margo-low-'+x.n,data:{url:'./#inventar'}};
 try{const r=await navigator.serviceWorker?.getRegistration();if(r)r.showNotification(title,o);else new Notification(title,o)}catch(e){}}
 function shopText(){const T=t(),v=P.list.find(y=>y.id===P.cur),lo=S.inv.filter(isLow),line=x=>'- '+x.n+' ('+T.iHave+': '+qf(num(x.q))+' '+(T.U[x.u]||'')+', min. '+qf(num(x.min))+')';
 if(lo.some(x=>phBest(x.n).length)){const g=new Map();lo.forEach(x=>{const b=phBest(x.n)[0],k=b?b.s:'';(g.get(k)||g.set(k,[]).get(k)).push({x,b})});

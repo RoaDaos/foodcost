@@ -13,5 +13,8 @@ const k=.2+.8*Math.sqrt(l/16);let h="";for(let i=0;i<20;i++){const y=62+i*19.5,w
 ["#so","#le"].forEach(s=>$(s)&&$(s).addEventListener("input",demo));
 const tb=$$("[role=tab]");function pick(i,fo){tb.forEach((b,j)=>{b.setAttribute("aria-selected",i===j);b.tabIndex=i===j?0:-1;$("#p"+j).hidden=i!==j});if(fo)tb[i].focus()}
 tb.forEach((b,i)=>{b.onclick=()=>pick(i);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick((i+d+tb.length)%tb.length,1)}}});
-if($("#fo"))$("#fo").addEventListener("submit",e=>{e.preventDefault();$("#fs").textContent=lang==="ro"?"Nu s-a trimis nimic: \u00eenscrierea nu e pornit\u0103 \u00eenc\u0103. Po\u021bi folosi aplica\u021bia direct.":"Es wurde nichts gesendet: Die Anmeldung ist noch nicht aktiv. Die App k\u00f6nnen Sie direkt nutzen."});
+if($("#fo"))$("#fo").addEventListener("submit",e=>{e.preventDefault();const R=lang==="ro",v=i=>$(i).value.trim();if(!v("#fn")){$("#fs").textContent=R?"Scrie-ți întâi numele.":"Bitte zuerst den Namen eintragen.";$("#fn").focus();return}
+const z=["Name: "+v("#fn"),"Betrieb und Ort: "+v("#fb"),"E-Mail: "+v("#fm"),"Handy: "+v("#fp"),"","Zuerst prüfen:",v("#ft")].map(encodeURIComponent).join("%0D%0A");
+location.href="mailto:margofoodcost@outlook.com?subject="+encodeURIComponent("Rechenkoch testen: "+v("#fn"))+"&body="+z;
+$("#fs").textContent=R?"S-a deschis aplicația ta de e-mail. Apasă acolo pe Trimite, abia atunci ajunge la noi. Dacă nu s-a deschis nimic, scrie-ne la adresa de mai jos.":"Ihr E-Mail-Programm wurde geöffnet. Bitte dort auf Senden tippen, erst dann kommt die Anmeldung bei uns an. Falls sich nichts öffnet, schreiben Sie uns an die Adresse unten."});
 const cur=$(".tabs [aria-current]");if(cur)cur.parentNode.scrollLeft=cur.offsetLeft-60;show();

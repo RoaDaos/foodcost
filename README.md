@@ -5,6 +5,7 @@ Aplicație web (PWA) în germană, engleză și română: https://roadaos.github
 ## Ce face
 - **Analiză lunară**: food cost, băuturi, personal, energie, chirie, risipă, comparate cu reperele din branșă; arată câți bani se pierd pe lună.
 - **Rețete**: cost pe porție, food cost %, marjă, preț recomandat, analiza meniului (vedete / de scos).
+- **Alergeni**: cele 14 grupe (literele A–R folosite în Austria) pe fiecare rețetă, propuse după numele ingredientelor și confirmate de om; dacă se schimbă ingredientele, rețeta trebuie verificată din nou; listă de printat.
 - **Mai multe localuri**: fiecare restaurant cu datele lui; țară și monedă pe local (EUR / RON, TVA implicit).
 - **Raport PDF** pentru patron (butonul din Analiză → „Salvează ca PDF”).
 - **Inventar**: stoc pe produs, împărțit pe Bucătărie și Bar, cu − / +, stoc minim cu listă „de comandat”, marfă primită pe rânduri (nume; cantitate; unitate) sau citită de AI din poză (Lieferschein, factură, listă scrisă de mână), istoric și listă de inventar de printat; vânzările din casa de marcat (CSV sau poză cu Z-Bericht) se scad din stoc după ce legi o dată fiecare articol; prețuri pe furnizor din facturi, cu cel mai ieftin furnizor pe lista de cumpărături și alertă la scumpiri; stocul trece direct în „meniul zilei”.

@@ -164,6 +164,8 @@ button.pri{background:var(--red);border-color:var(--red);color:#fff}
 .wxd .wt{font:700 26px/1 "Barlow Condensed",sans-serif;white-space:nowrap}.wxd small{grid-column:2/-1;color:var(--mute);font-size:13px}.wxd.open .wv{color:var(--ok);font-weight:600}.wxd.part .wv{color:var(--gold);font-weight:600}
 @media(max-width:600px){.wxd{grid-template-columns:5.4em minmax(0,1fr) auto}}
 .wxtip{border-left:6px solid var(--gold);background:var(--paper);padding:14px 18px;margin:0 0 20px}.wxtip.hot{border-color:var(--ok)}.wxtip b{display:block;font:700 24px/1.15 "Barlow Condensed",sans-serif}.wxtip ul{margin:8px 0 0;padding-left:20px}.wxtip a{color:inherit}
+.alg{margin:14px 0 0;border-top:1px solid var(--line)}.alg summary{cursor:pointer;padding:12px 0;min-height:44px;font-weight:600}.alg summary span{font-weight:400}.alg summary .ok{color:var(--ok)}.alg summary .warn{color:var(--gold)}
+.alc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.alc button{min-height:44px;padding:6px 12px;background:transparent;color:var(--ink);border-color:var(--line);font-weight:500}.alc button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}.alc button.sug[aria-pressed=false]{border:2px dashed var(--gold)}
 .legal p{max-width:70ch}.legal h3{margin:22px 0 8px}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
 #report{display:none}
@@ -216,6 +218,7 @@ button.pri{background:var(--red);border-color:var(--red);color:#fff}
 <p class="note" style="margin:0;max-width:46ch" data-t="targetNote"></p></div>
 <h3 style="margin-bottom:10px" data-t="hMenu"></h3>
 <div id="menu"></div>
+<div class="row" style="align-items:center"><button class="ghost" id="alPrint" data-t="alPrint"></button><span id="alMsg" class="note" role="status"></span></div>
 <div id="rlist"></div>
 <div class="row"><button class="add" id="addR" data-t="addR"></button><button class="add" id="aiR" data-t="aiR" aria-expanded="false" aria-controls="aiP"></button><button class="add" id="rxR" data-t="rxR" aria-expanded="false" aria-controls="rxP"></button></div>
 <div class="card" id="rxP" hidden>
@@ -613,12 +616,13 @@ ${(r.i||[]).map((x,ii)=>`<div class="irow" data-i="${ii}"><input class="iname" d
 <label><span class="ml">${T.yld}</span><input inputmode="decimal" data-k="y" value="${esc(x.y)}" aria-label="${T.yld}"></label>
 <span class="num icost" id="ic${ri}_${ii}"></span><button class="x idel" data-del-i="${ri}_${ii}" aria-label="${T.delI}">×</button></div>`).join('')}
 <button class="add" data-add-i="${ri}">${T.addI}</button>
+<details class="alg"><summary id="als${ri}"></summary><div id="alb${ri}"></div></details>
 <div class="ro" id="ro${ri}"></div></article>`).join('')||`<p>${T.none}</p>`;
 updRecipes()}
 
 function updRecipes(){const T=t(),all=S.r.map(rc);
 S.r.forEach((r,ri)=>{(r.i||[]).forEach((x,ii)=>{const e=$(`#ic${ri}_${ii}`);if(e)e.textContent=fe2.format(num(x.q)/1000*num(x.pr)/(Math.max(num(x.y),1)/100))});
-const k=all[ri],e=$('#ro'+ri);if(e)e.innerHTML=`<div><small>${T.cpp}</small><b>${fe2.format(k.cost)}</b></div><div><small>${T.fc}</small><b class="${st(k.fc)}">${fp(k.fc)}</b></div><div><small>${T.mpp}</small><b>${fe2.format(k.mg)}</b></div><div><small>${T.pfor(fp(num(S.tf)||30))}</small><b>${fe2.format(k.rec)}</b></div>`});
+updAl(ri);const k=all[ri],e=$('#ro'+ri);if(e)e.innerHTML=`<div><small>${T.cpp}</small><b>${fe2.format(k.cost)}</b></div><div><small>${T.fc}</small><b class="${st(k.fc)}">${fp(k.fc)}</b></div><div><small>${T.mpp}</small><b>${fe2.format(k.mg)}</b></div><div><small>${T.pfor(fp(num(S.tf)||30))}</small><b>${fe2.format(k.rec)}</b></div>`});
 const sold=all.filter(x=>x.sold>0),n=sold.length,ts=sold.reduce((a,x)=>a+x.sold,0),am=ts?sold.reduce((a,x)=>a+x.mg*x.sold,0)/ts:0;
 const cat=x=>{if(!n||!x.sold)return'–';const pop=x.sold>=.7*ts/n,pro=x.mg>=am;return T.vd[pop&&pro?0:pop?1:pro?2:3]};
 const rows=S.r.map((r,i)=>({r,k:all[i]})).sort((a,b)=>b.k.mg*b.k.sold-a.k.mg*a.k.sold),H=T.mh;
@@ -704,7 +708,7 @@ function rxNorm(r){if(!r||typeof r!=='object')return null;const name=String(r.n?
 if(!name||!Array.isArray(ings))return null;
 const i=ings.map(x=>({n:String(x?.n??x?.name??'').trim().slice(0,80),q:String(num(x?.q??x?.grams??x?.grams_per_portion)),pr:String(x?.pr??x?.price_kg??''),y:String(x?.y??x?.yield??100)})).filter(x=>x.n);
 if(!i.length)return null;
-return{n:name.slice(0,120),p:String(r.p??r.price??''),t:String(r.t??r.vat??CTY[S.cfg.c].vat),v:'',i}}
+return{n:name.slice(0,120),p:String(r.p??r.price??''),t:String(r.t??r.vat??CTY[S.cfg.c].vat),v:'',i,al:(Array.isArray(r.al)?r.al:[]).filter(x=>ALK.includes(x))}}
 function rxParse(s){s=s.trim();const m=s.match(/rx=([A-Za-z0-9_\-+/=]+)/);if(m)s=b64d(m[1]);
 const d=JSON.parse(s),arr=Array.isArray(d)?d:Array.isArray(d.recipes)?d.recipes:[d];return arr.map(rxNorm).filter(Boolean)}
 $('#rxGo').addEventListener('click',()=>{const T=t(),txt=$('#rxT').value.trim(),msg=$('#rxMsg');
@@ -908,12 +912,12 @@ if(v===''||v==null)return '';return '<c r="'+ref+'" t="inlineStr"'+st+'><is><t x
 const cols='<cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols>';
 return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'+cols+'<sheetData>'+r+'</sheetData></worksheet>'}
 function buildXlsx(){const T=t(),H=T.xh,N=T.xs,c=calc();
-const rec=[H.r],ing=[H.i];
-S.r.forEach(r=>{const k=rc(r);rec.push([r.n||'',num(r.p),num(r.t),k.cost,k.fc,k.mg,k.rec,k.sold,k.mg*k.sold]);
+const rec=[[...H.r,T.al,T.alYes]],ing=[H.i];
+S.r.forEach(r=>{const k=rc(r);rec.push([r.n||'',num(r.p),num(r.t),k.cost,k.fc,k.mg,k.rec,k.sold,k.mg*k.sold,alGet(r).join(', '),alOk(r)?T.xYes:T.alNo]);
 (r.i||[]).forEach(x=>{if(!x.n&&!num(x.q))return;ing.push([r.n||'',x.n||'',num(x.q),num(x.pr),num(x.y),num(x.q)/1000*num(x.pr)/(Math.max(num(x.y),1)/100)])})});
 const inv=[H.v];(S.inv||[]).forEach(x=>{const m=x.min===''||x.min==null?NaN:num(x.min);inv.push([x.n,(T.CAT||{})[x.c]||x.c,num(x.q),x.u||'',m,isFinite(m)&&num(x.q)<=m?T.xYes:''])});
 const an=[H.a];c.cats.forEach(x=>an.push([(T.cn||{})[x.k]||x.k,x.v,x.b,x.p,x.lo,x.hi,x.sum?NaN:x.x]));
-const sh=[[N.r,rec,[34,12,8,14,15,14,15,14,14]],[N.i,ing,[30,30,14,12,13,12]],[N.v,inv,[30,14,12,10,15,14]],[N.a,an,[34,14,14,10,15,15,22]]];
+const sh=[[N.r,rec,[34,12,8,14,15,14,15,14,14,20,16]],[N.i,ing,[30,30,14,12,13,12]],[N.v,inv,[30,14,12,10,15,14]],[N.a,an,[34,14,14,10,15,15,22]]];
 const wb='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sh.map((x,i)=>'<sheet name="'+xe(x[0].slice(0,31))+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>';
 const wbr='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sh.map((x,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId'+(sh.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
 const ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sh.map((x,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>';
@@ -1271,6 +1275,59 @@ $('#wxRes').innerHTML=wxFound.length?wxFound.map((x,i)=>`<button type="button" c
 $('#wxRes').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const x=wxFound[+b.dataset.w];S.wx={...wxC(),n:x.name,lat:+x.latitude.toFixed(3),lon:+x.longitude.toFixed(3)};save();$('#wxQ').value='';wxFail='';renderWx()});
 [['#wxMin','min'],['#wxO','o'],['#wxC','c']].forEach(([q,k])=>$(q).addEventListener('change',e=>{if(k!=='min'&&!e.target.value)return;S.wx={...wxC(),[k]:e.target.value};save();wxPaint()}));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)wxLoad()});
+
+// ---- Alergeni: 14 grupe, literele folosite în Austria. Aplicația doar propune; valabil e abia ce confirmă omul.
+const ALK=['A','B','C','D','E','F','G','H','L','M','N','O','P','R'];
+const LAL={
+de:{al:'Allergene',alYes:'Geprüft',alNo:'nicht geprüft',alNone:'keine der 14',alPrint:'Allergenliste drucken / PDF',alT:'Allergenliste',alEmpty:'Noch keine Rezepte.',
+alSug:'Vorschlag aus den Zutaten',alTake:'Vorschlag übernehmen',alConf:'Als geprüft bestätigen',alHelp:'Der Vorschlag erkennt nur Zutatennamen und kann Allergene übersehen. Prüfen Sie die Etiketten Ihrer Lieferanten, auch bei Saucen, Suppenwürze und Fertigprodukten.',alMiss:'Vorgeschlagen, aber nicht angekreuzt:',alDone:'Geprüft. Wenn Sie Zutaten oder Allergene ändern, muss neu geprüft werden.',
+alWarn:n=>n+(n===1?' Gericht ist':' Gerichte sind')+' noch nicht geprüft. Liste erst danach an Gäste geben.',alLeg:'Legende',alFt:'Spuren anderer Allergene sind durch die gemeinsame Zubereitung möglich. Bitte fragen Sie unser Personal.',
+alN:{A:'Gluten (Getreide)',B:'Krebstiere',C:'Ei',D:'Fisch',E:'Erdnuss',F:'Soja',G:'Milch / Laktose',H:'Schalenfrüchte',L:'Sellerie',M:'Senf',N:'Sesam',O:'Sulfite',P:'Lupinen',R:'Weichtiere'}},
+en:{al:'Allergens',alYes:'Checked',alNo:'not checked',alNone:'none of the 14',alPrint:'Print allergen list / PDF',alT:'Allergen list',alEmpty:'No recipes yet.',
+alSug:'Suggested from ingredients',alTake:'Use suggestion',alConf:'Confirm as checked',alHelp:'The suggestion only recognises ingredient names and can miss allergens. Check your suppliers’ labels, including sauces, stock and ready-made products.',alMiss:'Suggested but not ticked:',alDone:'Checked. If you change ingredients or allergens, it needs checking again.',
+alWarn:n=>n+(n===1?' dish is':' dishes are')+' not checked yet. Do not give this list to guests before that.',alLeg:'Key',alFt:'Traces of other allergens are possible because dishes are prepared in the same kitchen. Please ask our staff.',
+alN:{A:'Gluten (cereals)',B:'Crustaceans',C:'Egg',D:'Fish',E:'Peanut',F:'Soya',G:'Milk / lactose',H:'Tree nuts',L:'Celery',M:'Mustard',N:'Sesame',O:'Sulphites',P:'Lupin',R:'Molluscs'}},
+ro:{al:'Alergeni',alYes:'Verificat',alNo:'neverificat',alNone:'niciunul din cei 14',alPrint:'Printează lista de alergeni / PDF',alT:'Listă de alergeni',alEmpty:'Încă nu ai rețete.',
+alSug:'Propuneri după ingrediente',alTake:'Preia propunerile',alConf:'Confirmă că e verificat',alHelp:'Propunerea recunoaște doar numele ingredientelor și poate scăpa alergeni. Verifică etichetele furnizorilor, și la sosuri, supe concentrate și semipreparate.',alMiss:'Propuse, dar nebifate:',alDone:'Verificat. Dacă schimbi ingredientele sau alergenii, trebuie verificat din nou.',
+alWarn:n=>n+(n===1?' fel nu e verificat':' feluri nu sunt verificate')+' încă. Nu da lista clienților înainte.',alLeg:'Legendă',alFt:'Sunt posibile urme de alți alergeni, deoarece totul se prepară în aceeași bucătărie. Întrebați personalul.',
+alN:{A:'Gluten (cereale)',B:'Crustacee',C:'Ou',D:'Pește',E:'Arahide',F:'Soia',G:'Lapte / lactoză',H:'Nuci și alune',L:'Țelină',M:'Muștar',N:'Susan',O:'Sulfiți',P:'Lupin',R:'Moluște'}}};
+for(const k in LAL)Object.assign(L[k],LAL[k]);
+// numele e adus la litere mici fără diacritice; AL_X = cuvinte care seamănă, dar nu conțin alergenul
+const alNorm=s=>String(s||'').toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const AL_X={A:/buchweizen|buckwheat|hrisca|(reis|mais|kartoffel|kichererbsen|mandel|kokos)mehl|(rice|corn|potato|chickpea|almond|coconut) flour|faina de (orez|porumb|cartofi|naut|migdale|cocos)|(reis|glas)nudel|rice noodle|taitei de orez|(tomato|curry|chil+i|garlic|sesame) paste|glutenfrei|gluten.?free|fara gluten/g,
+C:/eggplant/g,D:/tintenfisch|shellfish/g,
+G:/kokos(nuss)?milch|coconut (milk|cream)|(lapte|crema) de cocos|(mandel|hafer|soja|reis|erdnuss)(milch|butter)|(almond|oat|soy|soya|rice) (milk|cream)|lapte de (migdale|ovaz|soia|orez)|peanut butter|(cocoa|cacao) butter|kakaobutter|unt de (arahide|cacao)|butternut|butterlettuce|buttersalat|butterkurbis|cream of tartar/g,
+H:/erdnuss\w*|muskatnuss|kokosnuss\w*|alune de pamant|butternuss|nucsoara|nuca de cocos/g,O:/schwein\w*|weintraube\w*|weinblatt\w*/g,R:/austernpilz\w*|austernseitling\w*|oyster mushroom|muschelnudel\w*/g};
+const AL_R={A:/mehl|weizen|dinkel|roggen|gerste|hafer|brot|semmel|brosel|toast|nudel|pasta\b|spag+het|penne|lasagn|tagliatel|makkaron|macaron|knodel|spatzle|nockerl|gnocchi|teig|griess|couscous|cuscus|bulgur|seitan|flour|wheat|bread|\brye\b|barley|\boats?\b|spelt|dough|noodle|baguette|croissant|tortilla|pizza|burger ?bun|\bbuns?\b|faina|\bgrau|paine|pesmet|taitei|\bpaste\b|aluat|\bgris\b|\borz|secara|ovaz|chifl|bier(?!schinken)|\bbeer|\bbere\b|malz|malt|panier|\bpane\b|sojasauce|sojasosse|soya? sauce|sos de soia|bechamel|mehlschwitze/,
+B:/garnele|krebs|hummer|scampi|shrimp|prawn|crevet|krabbe|\bcrab|lobster|langust|\braci?\b|\bhomar|surimi/,
+C:/\bei\b|eier|eigelb|eiklar|eiweiss|vollei|\beggs?\b|\boua\b|\bou\b|galbenus|\balbus|mayo|maio|remoulade|hollandaise|aioli|tartar(e)? sauce|sauce tartar|baiser|meringue|bezea|biskuit|spatzle/,
+D:/fisch|lachs|forelle|zander|sardelle|sardine|anchov|ansoa|kabeljau|dorsch|karpfen|saibling|makrele|hering|dorade|pangasius|kaviar|\bfish|salmon|\btuna|trout|\bcod\b|herring|mackerel|caviar|\bpeste\b|somon|\bton\b|pastrav|\bcrap\b|macrou|sardin|\bicre|worcester|surimi/,
+E:/erdnuss|peanut|arahid|alune de pamant|satay/,F:/soja|\bsoy|soia|tofu|edamame|miso\b|teriyaki|tempeh/,
+G:/milch|milk|lapte|butter|kase|cheese|sahne|obers|rahm|cream|joghurt|yog?h?urt|iaurt|topfen|quark|molke|whey|\bzer\b|mozzarella|parmesan|parmigian|grana\b|gouda|emmental|feta|ricotta|mascarpone|gorgonzola|cheddar|camembert|schmand|creme|branza|cascaval|telemea|smantana|frisca|\bunt\b|kefir|ghee|\beis\b|eiscreme|inghetata|schoko|chocolat|ciocolat|bechamel|hollandaise|pesto|nutella|nougat|tzatziki/,
+H:/nuss|mandel|pistazi|cashew|walnut|hazelnut|almond|pecan|pistach|\bnuts?\b|macadamia|marzipan|martipan|nougat|migdal|\balune|\bnuci\b|\bnuca\b|fistic|praline|nutella|pesto|krokant/,
+L:/sellerie|celery|celeriac|telina|suppengrun|wurzelgemuse|suppenwurze|suppenwurfel|bruhe|bouillon|stock cube|supa concentrat|cub de supa|vegeta\b/,
+M:/senf|mustard|mustar\b|mayo|maio|remoulade|vinaigrette/,N:/sesam|susan|tahin|hum+us|halva/,
+O:/wein|\bwine|\bvin\b|sekt\b|prosecco|champag|sampanie|balsam|trockenfrucht|dorrobst|rosine|raisin|stafide|dried fruit|fructe uscate|marillen getrocknet/,
+P:/lupin/,R:/muschel|calamar|kalmar|tintenfisch|oktopus|octopus|squid|mussel|\bclam|oyster|auster|scallop|scoici|midii|caracatit|sepia|schnecke|\bsnail|melci|vongole/};
+// {literă: ingredientul din cauza căruia e propusă}
+function alSug(r){const o={};(r.i||[]).forEach(x=>{const n=alNorm(x.n);if(n.trim())ALK.forEach(k=>{if(!o[k]&&AL_R[k].test(AL_X[k]?n.replace(AL_X[k],' '):n))o[k]=x.n})});return o}
+const alGet=r=>ALK.filter(k=>Array.isArray(r.al)&&r.al.includes(k));
+const alSig=r=>alGet(r).join('')+'|'+(r.i||[]).map(x=>alNorm(x.n).trim()).filter(Boolean).sort().join(';');
+const alOk=r=>!!r.alc&&r.alc===alSig(r);
+function updAl(ri){const s=$('#als'+ri),b=$('#alb'+ri),r=S.r[ri];if(!s||!b)return;const T=t(),a=alGet(r),g=alSug(r),gk=Object.keys(g),miss=gk.filter(k=>!a.includes(k)),ok=alOk(r);
+s.innerHTML=`${T.al}: <span>${a.length?a.join(', '):ok?T.alNone:'–'} · <span class="${ok?'ok':'warn'}">${ok?'✓ '+T.alYes:T.alNo}</span></span>`;
+b.innerHTML=`<div class="alc" role="group" aria-label="${T.al}">${ALK.map(k=>`<button type="button" data-al="${k}" aria-pressed="${a.includes(k)}"${g[k]?' class="sug"':''}>${k} · ${T.alN[k]}</button>`).join('')}</div>
+${miss.length?`<p class="note">${a.length?T.alMiss:T.alSug+':'} ${miss.map(k=>`<b>${k}</b> (${esc(g[k])})`).join(', ')}</p>`:''}<p class="note">${ok?T.alDone:T.alHelp}</p>
+${ok?'':`<div class="row">${miss.length?`<button type="button" class="ghost" data-altake>${T.alTake}</button>`:''}<button type="button" class="pri" data-alconf>${T.alConf}</button></div>`}`}
+$('#rlist').addEventListener('click',e=>{const b=e.target.closest('.alg button');if(!b)return;const ri=+b.closest('[data-r]').dataset.r,r=S.r[ri],k=b.dataset.al,a=alGet(r);
+if(k)r.al=a.includes(k)?a.filter(x=>x!==k):[...a,k];else if(b.dataset.altake!==undefined)r.al=[...new Set([...a,...Object.keys(alSug(r))])];else{r.al=a;r.alc=alSig(r)}
+save();updAl(ri);(k?$(`#alb${ri} [data-al="${k}"]`):$(`#alb${ri} [data-alconf]`)||$('#als'+ri))?.focus({preventScroll:true})});
+function alReport(){const T=t(),v=P.list.find(x=>x.id===P.cur),bad=S.r.filter(r=>!alOk(r)).length;
+return`<div class="hd"><div><h1>${T.alT}</h1><div><b>${esc(v?v.name:'')}</b></div></div><div>${new Date().toLocaleDateString(CTY[S.cfg.c].loc)}</div></div>
+${bad?`<p class="bad">${T.alWarn(bad)}</p>`:''}<table><thead><tr><th>${T.mh[0]}</th><th>${T.al}</th></tr></thead><tbody>${S.r.map(r=>{const a=alGet(r),ok=alOk(r);return`<tr><td>${esc(r.n)}</td><td>${a.length?`<b>${a.join(', ')}</b> (${a.map(k=>T.alN[k]).join(', ')})`:ok?T.alNone:''}${ok?'':` <span class="bad">${T.alNo}</span>`}</td></tr>`}).join('')}</tbody></table>
+<h2>${T.alLeg}</h2><p>${ALK.map(k=>`<b>${k}</b> ${T.alN[k]}`).join(' · ')}</p><p class="ft">${T.alFt}</p>`}
+$('#alPrint').addEventListener('click',()=>{const T=t(),bad=S.r.filter(r=>!alOk(r)).length;if(!S.r.length){$('#alMsg').textContent=T.alEmpty;return}
+$('#alMsg').textContent=bad?T.alWarn(bad):'';$('#report').innerHTML=alReport();const old=document.title;document.title=T.alT+' '+new Date().toISOString().slice(0,10);window.print();setTimeout(()=>{document.title=old},500)});
 
 const views=['analiza','costuri','retete','inventar','meteo','ai','date','legal'];
 function show(){const h=location.hash.slice(1),v=views.includes(h)?h:'analiza';views.forEach(x=>{$('#'+x).hidden=x!==v;$(`nav a[href="#${x}"]`)?.setAttribute('aria-current',x===v?'page':'false')});

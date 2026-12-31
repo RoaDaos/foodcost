@@ -270,6 +270,8 @@ button.pri{background:var(--red);border-color:var(--red);color:#fff}
 <div class="seg" id="iSeg" role="group"></div>
 <input id="iSearch" type="search" autocomplete="off">
 <div id="iList"></div>
+<div class="row"><button class="ghost x" id="iClr" data-t="iClr" hidden></button></div>
+<p id="iClrMsg" class="note" aria-live="polite"></p>
 <div class="card" style="margin-top:24px">
 <h3 data-t="iAddH" style="margin-bottom:10px"></h3>
 <div class="grid4">
@@ -512,7 +514,7 @@ iSearch:'Artikel suchen',iEmpty:'Noch keine Artikel. Fügen Sie unten einen Arti
 iLowH:'Nachbestellen',iLowNone:'Alles über dem Mindestbestand.',iOf:'von',
 iRecvH:'Wareneingang',iRecvHelp:'Eine Zeile pro Artikel: Name; Menge; Einheit. Vorhandene Artikel werden aufgestockt, neue werden angelegt.',iRecvPh:'Pizzamehl; 500; kg\nCoca-Cola; 10x24; Dosen\nOregano; 5; Beutel',
 iRecvGo:'Zum Bestand buchen',iRecvDone:(a,b)=>a+' Artikel aufgestockt, '+b+' neu angelegt.',iRecvBad:n=>' Nicht erkannte Zeilen: '+n+'.',iRecvEmpty:'Bitte zuerst Zeilen eingeben.',
-iLogH:'Letzte Bewegungen',iLogNone:'Noch keine Bewegungen.',iPrint:'Inventurliste drucken / PDF',iRepT:'Inventurliste',iCount:'Gezählt',iChk:'Geprüft von',iSig:'Unterschrift',
+iLogH:'Letzte Bewegungen',iLogNone:'Noch keine Bewegungen.',iPrint:'Inventurliste drucken / PDF',iClr:'Ganzes Inventar löschen',iClr2:n=>'Nochmals tippen: alle '+n+' Produkte löschen',iClrOk:'Inventar gelöscht. Rezepte, Preise und Kosten bleiben erhalten.',iRepT:'Inventurliste',iCount:'Gezählt',iChk:'Geprüft von',iSig:'Unterschrift',
 iDel:'Löschen',iDel2:'Nochmals tippen',iToMenu:'Aus dem Inventar übernehmen',iToMenuNone:'Im Inventar ist nichts auf Lager.',
 phH:'Preise je Lieferant',phHelp:'Kommen automatisch aus gescannten Rechnungen (Tab KI-Assistent oder Foto im Inventar). Sie können Preise auch selbst eintragen, z. B. aus einem Prospekt. Die Einkaufsliste nennt für jeden Artikel den günstigsten Lieferanten.',phEmpty:'Noch keine Preise. Scannen Sie eine Rechnung oder tragen Sie unten einen Preis ein.',phBest:'am günstigsten',
 phUp:'Preiserhöhungen',phUpL:(n,s,a,b,p)=>n+' bei '+s+': '+a+' → '+b+' (+'+p+' %)',phAddH:'Preis eintragen',phSup:'Lieferant',phPr:'Preis netto',phPer:'pro',phAdd:'+ Preis speichern',phNeed:'Artikel, Lieferant und Preis ausfüllen.',phSavedOne:'Preis gespeichert.',phSaved:n=>n?' '+n+' Preis(e) für den Lieferantenvergleich gespeichert.':'',phNoPrice:'Ohne Preis',phStock:n=>'Inventar: '+n,
@@ -531,7 +533,7 @@ iSearch:'Search items',iEmpty:'No items yet. Add one below or book a whole deliv
 iLowH:'To reorder',iLowNone:'Everything is above its minimum.',iOf:'of',
 iRecvH:'Goods received',iRecvHelp:'One line per item: name; quantity; unit. Existing items are topped up, new ones are created.',iRecvPh:'Pizza flour; 500; kg\nCoca-Cola; 10x24; cans\nOregano; 5; bags',
 iRecvGo:'Add to stock',iRecvDone:(a,b)=>a+' item(s) topped up, '+b+' new.',iRecvBad:n=>' Lines not understood: '+n+'.',iRecvEmpty:'Enter some lines first.',
-iLogH:'Recent movements',iLogNone:'No movements yet.',iPrint:'Print stock list / PDF',iRepT:'Stock list',iCount:'Counted',iChk:'Checked by',iSig:'Signature',
+iLogH:'Recent movements',iLogNone:'No movements yet.',iPrint:'Print stock list / PDF',iClr:'Clear the whole stock list',iClr2:n=>'Tap again to delete all '+n+' products',iClrOk:'Stock list cleared. Recipes, prices and costs are kept.',iRepT:'Stock list',iCount:'Counted',iChk:'Checked by',iSig:'Signature',
 iDel:'Delete',iDel2:'Tap again',iToMenu:'Take from stock',iToMenuNone:'Nothing is in stock yet.',
 phH:'Prices by supplier',phHelp:'Filled in automatically from scanned invoices (AI assistant tab or photo in Stock). You can also type prices in yourself, e.g. from a flyer. The shopping list names the cheapest supplier for each item.',phEmpty:'No prices yet. Scan an invoice or add a price below.',phBest:'cheapest',
 phUp:'Price increases',phUpL:(n,s,a,b,p)=>n+' at '+s+': '+a+' → '+b+' (+'+p+' %)',phAddH:'Add a price',phSup:'Supplier',phPr:'Net price',phPer:'per',phAdd:'+ Save price',phNeed:'Fill in item, supplier and price.',phSavedOne:'Price saved.',phSaved:n=>n?' Saved '+n+' price(s) for the supplier comparison.':'',phNoPrice:'No price',phStock:n=>'Stock: '+n,
@@ -550,7 +552,7 @@ iSearch:'Caută produs',iEmpty:'Încă nu ai produse. Adaugă unul mai jos sau t
 iLowH:'De comandat',iLowNone:'Totul e peste stocul minim.',iOf:'din',
 iRecvH:'Marfă primită',iRecvHelp:'Câte un rând pe produs: nume; cantitate; unitate. Produsele existente se completează, cele noi se creează.',iRecvPh:'Pizzamehl; 500; kg\nCoca-Cola; 10x24; doze\nOregano; 5; pungi',
 iRecvGo:'Adaugă în stoc',iRecvDone:(a,b)=>a+' produse completate, '+b+' noi.',iRecvBad:n=>' Rânduri neînțelese: '+n+'.',iRecvEmpty:'Scrie întâi rândurile.',
-iLogH:'Ultimele mișcări',iLogNone:'Încă nu sunt mișcări.',iPrint:'Printează lista de inventar / PDF',iRepT:'Listă de inventar',iCount:'Numărat',iChk:'Verificat de',iSig:'Semnătură',
+iLogH:'Ultimele mișcări',iLogNone:'Încă nu sunt mișcări.',iPrint:'Printează lista de inventar / PDF',iClr:'Golește tot inventarul',iClr2:n=>'Apasă din nou ca să ștergi toate cele '+n+' produse',iClrOk:'Inventarul e gol. Rețetele, prețurile și cheltuielile au rămas.',iRepT:'Listă de inventar',iCount:'Numărat',iChk:'Verificat de',iSig:'Semnătură',
 iDel:'Șterge',iDel2:'Apasă din nou',iToMenu:'Preia din inventar',iToMenuNone:'Nu ai nimic pe stoc în inventar.',
 phH:'Prețuri pe furnizor',phHelp:'Se completează singure din facturile scanate (tab-ul Asistent AI sau poza din Inventar). Poți pune și tu prețuri, de exemplu dintr-un pliant. Lista de cumpărături îți spune la fiecare produs furnizorul cel mai ieftin.',phEmpty:'Încă nu ai prețuri. Scanează o factură sau pune un preț mai jos.',phBest:'cel mai ieftin',
 phUp:'Scumpiri',phUpL:(n,s,a,b,p)=>n+' la '+s+': '+a+' → '+b+' (+'+p+' %)',phAddH:'Adaugă un preț',phSup:'Furnizor',phPr:'Preț net',phPer:'per',phAdd:'+ Salvează prețul',phNeed:'Completează produsul, furnizorul și prețul.',phSavedOne:'Preț salvat.',phSaved:n=>n?' Am salvat '+n+' prețuri pentru comparația între furnizori.':'',phNoPrice:'Fără preț',phStock:n=>'Inventar: '+n,
@@ -1028,6 +1030,7 @@ $('#iList').innerHTML=!S.inv.length?`<p class="note">${T.iEmpty}</p>`:!rows.leng
 <div><b>${esc(x.n)}</b><label class="skm"><span>${T.iMin}</span><input data-f="min" inputmode="decimal" value="${esc(x.min||'')}"><span>${U[x.u]||''}</span><select data-f="c" aria-label="${T.iCat} ${esc(x.n)}">${CATS.map(c=>`<option value="${c}"${c===x.c?' selected':''}>${T.CAT[c]}</option>`).join('')}</select></label></div>
 <div class="skq"><button class="ghost" data-d="-1" aria-label="−1 ${esc(x.n)}">−</button><span class="in"><input data-f="q" inputmode="decimal" value="${esc(qf(num(x.q)))}" aria-label="${T.iQty} ${esc(x.n)}"><em>${U[x.u]||''}</em></span><button class="ghost" data-d="1" aria-label="+1 ${esc(x.n)}">+</button></div>
 <button class="x" data-del="${i}" aria-label="${T.iDel} ${esc(x.n)}">✕</button></div>`).join('');
+$('#iClr').hidden=!S.inv.length;$('#iClr').textContent=T.iClr;delete $('#iClr').dataset.arm;
 renderLow();renderLog();renderPrices()}
 function renderLow(){const T=t(),lo=S.inv.filter(isLow);
 $('#iLow').hidden=!S.inv.length;
@@ -1076,6 +1079,9 @@ let up=0,nw=0;const bad=[];
 lines.forEach(l=>{const r=parseLine(l);if(!r){bad.push(l);return}const i=invFind(r.n);
 if(i>=0){invSet(i,num(S.inv[i].q)+r.q);up++}else{S.inv.push({n:r.n,u:r.u||'pcs',c:guessCat(r.n,r.u),q:String(r.q),min:''});invLog(r.n,r.q);nw++}});
 save();$('#iR').value=bad.join('\n');msg.textContent=T.iRecvDone(up,nw)+(bad.length?T.iRecvBad(bad.length):'');renderStock()});
+// golește tot inventarul (două apăsări); rețetele, prețurile și cheltuielile rămân
+$('#iClr').addEventListener('click',e=>{const T=t(),b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm='1';b.textContent=T.iClr2(S.inv.length);$('#iClrMsg').textContent='';return}
+S.inv=[];S.ilog=[];save();renderStock();$('#iClrMsg').textContent=T.iClrOk});
 $('#iPrint').addEventListener('click',()=>{invOk();const T=t(),R=T.rep,v=P.list.find(x=>x.id===P.cur),loc=CTY[S.cfg.c].loc;
 const all=[...S.inv].sort((a,b)=>a.n.localeCompare(b.n,loc)),lo=all.filter(isLow);
 $('#report').innerHTML=`<div class="hd"><div><h1>${T.iRepT}</h1><div>${R.for}: <b>${esc(v?v.name:'')}</b></div></div><div>${R.date}: ${new Date().toLocaleDateString(loc)}<br><b>Rechenkoch</b></div></div>

@@ -1,4 +1,4 @@
-const CACHE = 'foodcost-v24';
+const CACHE = 'foodcost-v25';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png?v=2', 'icon-512.png?v=2', 'icon-maskable-512.png?v=2', 'apple-touch-icon.png?v=2'];
 
 self.addEventListener('install', e => {
